@@ -39,7 +39,7 @@
     if (!config.platformName) errors.push('缺少平台名稱');
     if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(config.serviceEndpoint)) errors.push('服事平台 GAS 網址不正確');
     if (!/^[0-9]+-[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/.test(config.googleClientId)) errors.push('Google OAuth Client ID 不正確');
-    if (!config.defaultBranch) errors.push('缺少預設堂區');
+    if (!config.defaultBranch) errors.push('缺少預設分堂');
     return { ok: errors.length === 0, errors: errors };
   }
 

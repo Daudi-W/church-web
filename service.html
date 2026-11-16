@@ -403,7 +403,7 @@
     var brs = slotBranches(BOARD.slots);
     var filtered = BOARD.slots.filter(function (s) { return BOARD.br === '全部' || (s.branch || DEFAULT_BRANCH) === BOARD.br; });
     var h = '<div class="pk-h"><i class="ti ti-calendar"></i> 全教會服事表</div>' + branchTabs(brs, BOARD.br);
-    h += boardHtml(filtered) || '<div class="empty">此堂區未來沒有服事資料。</div>';
+    h += boardHtml(filtered) || '<div class="empty">這個分堂／分點未來沒有服事資料。</div>';
     h += '<div class="pk-btns"><button onclick="closePicker()">關閉</button></div>';
     b.innerHTML = h;
     bindBranchTabs(b, setBoardBr);
@@ -810,7 +810,7 @@
     if (s.indexOf('第三堂') !== -1) return '11:00–13:00';
     return '';
   }
-  // 同一天的服事：先按 堂次+堂區 分組，同一堂的多個角色用頓號併在一起
+  // 同一天的服事：先按 堂次+分堂／分點 分組，同一堂的多個角色用頓號併在一起
   function sessionLinesHtml(items) {
     var bySes = {}, sorder = [];
     items.forEach(function (s) {
@@ -859,7 +859,7 @@
       return '<div class="big daylink" style="margin-top:8px;cursor:pointer" onclick="openDayBoard(\'' + safeDayKey(d) + '\')">' + esc(d) + '（' + esc(g.weekday) + '）<i class="ti ti-chevron-right" style="font-size:15px;color:var(--tl-600)"></i></div>' +
         '<div class="what">' + sessionLinesHtml(g.items) + '</div>';
     }).join('');
-    // 場數以「不重複的堂」計（日期＋堂區＋堂次），同一堂多崗位只算一場
+    // 場數以「不重複的堂」計（日期＋分堂／分點＋堂次），同一堂多崗位只算一場
     var seenSes = {}, sesCnt = 0;
     group.forEach(function (s) {
       var k = s.date + '｜' + (s.branch || DEFAULT_BRANCH) + '｜' + (s.session || '');
@@ -1493,9 +1493,9 @@
     }).join('');
     p.querySelector('.pk-body').innerHTML =
       '<div class="pk-h"><i class="ti ti-table-share"></i> 公告服事表</div>' +
-      '<div class="hint-s">選擇堂區與公告週。系統會先預覽，再補齊公告表日期欄、同步內容，最後才設定發布水位。第一次公告不會逐人發異動通知。</div>' +
+      '<div class="hint-s">選擇分堂／分點與公告週。系統會先預覽，再補齊公告表日期欄、同步內容，最後才設定發布水位。第一次公告不會逐人發異動通知。</div>' +
       '<div class="lv-form">' +
-      '<label>堂區 <select id="pubBranch">' + opts + '</select></label>' +
+      '<label>分堂／分點 <select id="pubBranch">' + opts + '</select></label>' +
       '<label>公告至哪一週 <select id="pubDate"></select></label></div>' +
       '<div id="pubCurrent" class="hint-s"></div>' +
       '<div class="pk-btns"><button onclick="previewPublish()">產生公告預覽</button><button onclick="closePicker()">取消</button></div>';
@@ -1989,7 +1989,7 @@
     });
     var text = blocks.join('\n\n') || '（未來沒有排班資料）';
     var h = '<div class="pk-h"><i class="ti ti-speakerphone"></i> 服事公告</div>' + branchTabs(brs, ANN.br) +
-      '<div class="hint-s">各堂區最近一週，可直接複製貼到 LINE。</div>' +
+      '<div class="hint-s">各分堂／分點最近一週，可直接複製貼到 LINE。</div>' +
       '<textarea class="draft tall" readonly>' + esc(text) + '</textarea>' +
       '<div class="pk-btns"><button onclick="copyDraft(this)"><i class="ti ti-copy"></i> 複製</button><button onclick="closePicker()">關閉</button></div>';
     b.innerHTML = h;
