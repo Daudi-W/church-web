@@ -30,7 +30,22 @@
     url.search = ''; url.hash = 'folder=' + encodeURIComponent(id);
     return url.href;
   }
-  if (typeof module === 'object' && module.exports) module.exports = { formatBytes: formatBytes, chunkRange: chunkRange, apiBase: apiBase, folderLink: folderLink, canPreview: canPreview };
+  // 依 Drive 回傳的 mimeType 判斷類型；mimeType 籠統（如 octet-stream）時再看副檔名。
+  function fileKind(file) {
+    var mime = String(file && file.mimeType || '').toLowerCase();
+    var ext = (String(file && file.name || '').toLowerCase().match(/\.([a-z0-9]+)$/) || [])[1] || '';
+    if (mime === 'application/vnd.google-apps.folder') return 'folder';
+    if (mime === 'application/pdf' || ext === 'pdf') return 'pdf';
+    if (/wordprocessing|msword|google-apps\.document|opendocument\.text/.test(mime) || /^(docx?|odt|pages|rtf)$/.test(ext)) return 'word';
+    if (/presentation|powerpoint/.test(mime) || /^(pptx?|ppsx?|key|odp)$/.test(ext)) return 'ppt';
+    if (/spreadsheet|ms-excel/.test(mime) || /^(xlsx?|csv|numbers|ods)$/.test(ext)) return 'excel';
+    if (mime.indexOf('video/') === 0 || /^(mp4|mov|m4v|avi|mkv|webm|wmv)$/.test(ext)) return 'video';
+    if (mime.indexOf('image/') === 0 || /^(jpe?g|png|gif|webp|heic|svg)$/.test(ext)) return 'image';
+    if (mime.indexOf('audio/') === 0 || /^(mp3|m4a|wav|aac|flac)$/.test(ext)) return 'audio';
+    if (/zip|rar|7z|compressed/.test(mime) || /^(zip|rar|7z)$/.test(ext)) return 'zip';
+    return 'other';
+  }
+  if (typeof module === 'object' && module.exports) module.exports = { formatBytes: formatBytes, chunkRange: chunkRange, apiBase: apiBase, folderLink: folderLink, canPreview: canPreview, fileKind: fileKind };
   if (typeof document === 'undefined') return;
 
   var $ = function (id) { return document.getElementById(id); };
@@ -39,6 +54,34 @@
   var me, currentId, items = [], nextPage = '', rootFolders = [], requestVersion = 0, busy = false, uploadJobs = [], toastTimer, manageAction;
   var previewFolders = ['小幼苗製作 SOP', '兒童歡慶教案', '主日活動照片與影片', '老師教育訓練', '教會主要活動教案', '季會議', '注音字型'];
   var sampleFolders = previewFolders.map(function (name, index) { return { id: 'preview-folder-' + index, name: name, mimeType: FOLDER, modifiedTime: '2026-11-02T04:00:00Z' }; });
+  // 檔案類型小圖：文件類顯示文字標籤，影片／圖片／音訊／資料夾畫圖形。顏色沿用各軟體的辨識色。
+  var KIND_STYLE = {
+    folder: ['#4d7c69', '資料夾'], pdf: ['#c5221f', 'PDF'], word: ['#2b579a', 'Word'], ppt: ['#c43e1c', 'PPT'], excel: ['#217346', 'Excel'],
+    video: ['#6f4bc8', '影片'], image: ['#0b7f86', '圖片'], audio: ['#b55d00', '音訊'], zip: ['#5f6b7a', '壓縮'], other: ['#7b8794', '檔案']
+  };
+  var GLYPH = {
+    video: 'M15.5 21.5v11l9.5-5.5z',
+    image: 'M10 33l6.5-8 4.5 5 3-3.5 6 6.5zM26 19.5a2.5 2.5 0 1 1 0 .01z',
+    audio: 'M18 32.5a3 3 0 1 1-1.5-2.6V20l9-2.5v12a3 3 0 1 1-1.5-2.6v-6.6l-6 1.7z'
+  };
+  function svgNode(tag, attrs) {
+    var node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.keys(attrs).forEach(function (k) { node.setAttribute(k, attrs[k]); }); return node;
+  }
+  function kindIcon(kind) {
+    var style = KIND_STYLE[kind] || KIND_STYLE.other, svg = svgNode('svg', { viewBox: '0 0 40 44', focusable: 'false' });
+    var wrap = el('span', 'file-icon kind-' + kind); wrap.setAttribute('aria-hidden', 'true'); wrap.title = style[1];
+    if (kind === 'folder') {
+      svg.append(svgNode('path', { d: 'M3 10a3 3 0 0 1 3-3h10l4 4h14a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z', fill: style[0] }));
+      svg.append(svgNode('path', { d: 'M3 15h34', stroke: '#fff', 'stroke-opacity': '.35', 'stroke-width': '1.5' }));
+    } else {
+      svg.append(svgNode('path', { d: 'M8 2h18l10 10v28a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z', fill: style[0] }));
+      svg.append(svgNode('path', { d: 'M26 2v8a2 2 0 0 0 2 2h8z', fill: '#fff', 'fill-opacity': '.4' }));
+      if (GLYPH[kind]) svg.append(svgNode('path', { d: GLYPH[kind], fill: '#fff' }));
+      else { var text = svgNode('text', { x: '21', y: '32', 'text-anchor': 'middle', fill: '#fff', 'font-size': style[1].length > 3 ? '9.5' : '11', 'font-weight': '700' }); text.textContent = style[1]; svg.append(text); }
+    }
+    wrap.append(svg); return wrap;
+  }
   function el(tag, className, text) {
     var node = document.createElement(tag); if (className) node.className = className;
     if (text !== undefined) node.textContent = text; return node;
@@ -84,7 +127,13 @@
         var parent = sampleFolders.find(function (f) { return f.id === id; });
         var list = id === 'preview-root' ? sampleFolders : [
           { id: 'preview-file-1', name: '本週教案.pdf', mimeType: 'application/pdf', size: 2480000, modifiedTime: '2026-11-01T06:00:00Z' },
-          { id: 'preview-file-2', name: '同工預備事項.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', size: 142000, modifiedTime: '2026-10-28T06:00:00Z' }
+          { id: 'preview-file-2', name: '同工預備事項.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', size: 142000, modifiedTime: '2026-10-28T06:00:00Z' },
+          { id: 'preview-file-3', name: '主日課程簡報.pptx', mimeType: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', size: 8650000, modifiedTime: '2026-10-27T06:00:00Z' },
+          { id: 'preview-file-4', name: '詩歌帶動跳.mp4', mimeType: 'video/mp4', size: 186000000, modifiedTime: '2026-10-26T06:00:00Z' },
+          { id: 'preview-file-5', name: '出席點名表.xlsx', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', size: 32000, modifiedTime: '2026-10-25T06:00:00Z' },
+          { id: 'preview-file-6', name: '活動照片.jpg', mimeType: 'image/jpeg', size: 3200000, modifiedTime: '2026-10-24T06:00:00Z' },
+          { id: 'preview-file-7', name: '背景音樂.mp3', mimeType: 'audio/mpeg', size: 4100000, modifiedTime: '2026-10-23T06:00:00Z' },
+          { id: 'preview-file-8', name: '手工材料清單.zip', mimeType: 'application/zip', size: 920000, modifiedTime: '2026-10-22T06:00:00Z' }
         ];
         var search = query.get('search') || '';
         return { path: [{ id: 'preview-root', name: '全部資料夾' }].concat(parent ? [{ id: parent.id, name: parent.name }] : []),
@@ -189,8 +238,7 @@
     if (!items.length) $('fileList').append(el('div', 'empty', nextPage ? '這批沒有符合的項目，可以載入更多。' : $('searchInput').value.trim() ? '這個資料夾裡找不到符合的檔案。' : '這個資料夾目前沒有檔案。'));
     items.forEach(function (file) {
       var isFolder = file.mimeType === FOLDER; var row = el('div', 'file-row');
-      var label = isFolder ? '▰' : file.mimeType === 'application/pdf' ? 'PDF' : file.mimeType.indexOf('video/') === 0 ? '影片' : '檔案';
-      var icon = el('span', 'file-icon' + (isFolder ? '' : ' document'), label); icon.setAttribute('aria-hidden', 'true'); row.append(icon);
+      row.append(kindIcon(isFolder ? 'folder' : fileKind(file)));
       var info = el('div'); info.append(button(file.name, 'file-name', function () { if (isFolder) navigate(file.id); else openFile(file, canPreview(file.mimeType)); }));
       var date = file.modifiedTime ? new Date(file.modifiedTime).toLocaleDateString('zh-TW', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }) : '';
       info.append(el('div', 'file-meta', [isFolder ? '資料夾' : formatBytes(file.size), date].filter(Boolean).join(' · '))); row.append(info);

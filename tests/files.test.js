@@ -36,3 +36,26 @@ test('只預覽 PDF 與安全點陣圖片，文件簡報影片仍下載', () => 
   for (const mime of ['application/pdf','image/jpeg','image/png','image/gif','image/webp']) assert.equal(canPreview(mime), true);
   for (const mime of ['text/html','image/svg+xml','video/mp4','application/msword','application/vnd.google-apps.document',undefined]) assert.equal(canPreview(mime), false);
 });
+
+test('檔案類型圖示依 mimeType 判斷，籠統類型再看副檔名', () => {
+  const { fileKind } = require('../files.js');
+  const cases = [
+    [{ mimeType: 'application/vnd.google-apps.folder', name: '教案' }, 'folder'],
+    [{ mimeType: 'application/pdf', name: 'a.pdf' }, 'pdf'],
+    [{ mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', name: 'a.docx' }, 'word'],
+    [{ mimeType: 'application/msword', name: 'a.doc' }, 'word'],
+    [{ mimeType: 'application/vnd.google-apps.document', name: '線上文件' }, 'word'],
+    [{ mimeType: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', name: 'a.pptx' }, 'ppt'],
+    [{ mimeType: 'application/vnd.google-apps.presentation', name: '線上簡報' }, 'ppt'],
+    [{ mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', name: 'a.xlsx' }, 'excel'],
+    [{ mimeType: 'video/quicktime', name: 'a.mov' }, 'video'],
+    [{ mimeType: 'image/heic', name: 'a.heic' }, 'image'],
+    [{ mimeType: 'audio/mpeg', name: 'a.mp3' }, 'audio'],
+    [{ mimeType: 'application/zip', name: 'a.zip' }, 'zip'],
+    [{ mimeType: 'application/octet-stream', name: '舊教案.PPT' }, 'ppt'],
+    [{ mimeType: 'application/octet-stream', name: '點名.key.mp4' }, 'video'],
+    [{ mimeType: 'text/plain', name: '說明.txt' }, 'other'],
+    [{}, 'other'], [undefined, 'other']
+  ];
+  for (const [file, kind] of cases) assert.equal(fileKind(file), kind, JSON.stringify(file));
+});
