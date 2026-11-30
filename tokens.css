@@ -1,0 +1,87 @@
+/* 桃園旌旗事工系統 — 共用設計 Token（對齊 DESIGN.md） */
+:root {
+  /* 主色 */
+  --primary: #0F6E56;
+  --primary-pressed: #085041;
+  --primary-deep: #04342C;
+  --primary-soft: #5DCAA5;
+  --primary-pale: #9FE1CB;
+  --primary-tint: #E1F5EE;
+  --on-primary: #ffffff;
+
+  /* 表面與線條 */
+  --canvas: #f4f6f8;
+  --surface: #ffffff;
+  --sunken: #e9eef3;
+  --surface-sunken: #e9eef3;
+  --hair: #e3e9ef;
+  --hairline: #e3e9ef;
+  --hair-strong: #c9d3dd;
+  --hairline-strong: #c9d3dd;
+
+  /* 文字 */
+  --ink: #1f2d3d;
+  --ink-body: #34465a;
+  --muted: #6b7a8d;
+  --hint: #9aa7b4;
+  --on-dark: #ffffff;
+  --on-dark-muted: #9FE1CB;
+
+  /* 語意色 */
+  --danger: #c0392b;
+  --danger-tint: #fdecea;
+  --warn: #b26a00;
+  --warn-tint: #fff4e5;
+  --success: #0F6E56;
+  --success-tint: #E1F5EE;
+  --info: #6a4b9e;
+  --info-tint: #f3edff;
+
+  /* 遮罩與陰影（全站單一層級陰影） */
+  --scrim: rgba(31, 45, 61, 0.45);
+  --shadow: 0 2px 8px rgba(31, 45, 61, 0.06);
+
+  /* 圓角（8 / 12 / 16 / 999 / 50%） */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* 字型 */
+  --font: system-ui, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+
+  /* 既有變數別名（向下相容） */
+  --tl-900: var(--primary-deep);
+  --tl-800: var(--primary-pressed);
+  --tl-600: var(--primary);
+  --tl-200: var(--primary-soft);
+  --tl-100: var(--primary-pale);
+  --tl-50: var(--primary-tint);
+  --mut: var(--muted);
+  --bg: var(--canvas);
+  --line: var(--hair);
+  --bd: var(--hair);
+  --red: var(--danger);
+  --platform-green-900: var(--primary-deep);
+  --platform-green-800: var(--primary-pressed);
+  --platform-green-600: var(--primary);
+  --platform-green-200: var(--primary-soft);
+  --platform-green-100: var(--primary-pale);
+  --platform-green-50: var(--primary-tint);
+  --platform-ink: var(--ink);
+  --platform-muted: var(--muted);
+  --platform-bg: var(--canvas);
+  --platform-line: var(--hair);
+  --platform-danger: var(--danger);
+
+  color-scheme: light;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}

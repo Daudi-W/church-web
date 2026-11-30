@@ -9,7 +9,7 @@
   // 樣式放在 progress.css：有些頁面（兒童檔案）的安全設定不允許程式臨時加 <style>，外部樣式檔則都允許
   (function loadCss() {
     if (typeof document === 'undefined' || document.querySelector('link[data-cp]')) return;
-    var link = document.createElement('link'); link.rel = 'stylesheet'; link.href = 'progress.css?v=1'; link.setAttribute('data-cp', '');
+    var link = document.createElement('link'); link.rel = 'stylesheet'; link.href = 'progress.css?v=2'; link.setAttribute('data-cp', '');
     (document.head || document.documentElement).appendChild(link);
   })();
   var bar = null, slowEl = null, active = [], timer = null, shownAt = 0;

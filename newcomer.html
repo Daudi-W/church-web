@@ -5,25 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0F6E56">
 <title>新人跟進｜教會服事平台</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="tokens.css?v=1">
+<link rel="stylesheet" href="platform-module.css?v=4">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --primary: #0F6E56;
-  --primary-light: #15876a;
-  --green: #22c55e;
-  --yellow: #f59e0b;
-  --red: #ef4444;
-  --gray: #94a3b8;
-  --bg: #f4f6f8;
-  --card: #ffffff;
+  --primary-light: var(--primary-pressed);
+  --green: var(--primary);
+  --yellow: var(--warn);
+  --gray: var(--muted);
+  --card: var(--surface);
   --radius: 16px;
 }
 
 body {
-  font-family: system-ui, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-  background: var(--bg);
-  color: #1f2d3d;
+  font-family: var(--font);
+  background: var(--canvas);
+  color: var(--ink);
   min-height: 100vh;
   -webkit-tap-highlight-color: transparent;
 }
@@ -34,9 +34,8 @@ button {
   border: none;
   cursor: pointer;
   font-family: inherit;
-  transition: opacity 0.15s, transform 0.1s;
 }
-button:active { opacity: 0.75; transform: scale(0.97); }
+button:active { opacity: 0.85; }
 
 .topbar {
   background: var(--primary);
@@ -69,18 +68,18 @@ body.large-font #btn-font { background: #0F6E56; color: #fff; }
   justify-content: center;
   min-height: 80vh;
   gap: 16px;
-  color: #64748b;
+  color: var(--muted);
   font-size: 15px;
 }
 .big-spinner {
   width: 40px; height: 40px;
-  border: 3px solid #e2e8f0;
+  border: 3px solid var(--hair);
   border-top-color: var(--primary);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
 
-#screen-main { padding: 14px; }
+#screen-main { padding: 16px; }
 
 .stats-row {
   display: grid;
@@ -89,14 +88,14 @@ body.large-font #btn-font { background: #0F6E56; color: #fff; }
   margin-bottom: 14px;
 }
 .stat-chip {
-  background: white;
+  background: var(--surface);
+  border: 1px solid var(--hair);
   border-radius: 12px;
   padding: 12px 8px;
   text-align: center;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
-.stat-num { font-size: 22px; font-weight: 700; color: var(--primary); }
-.stat-lbl { font-size: 13px; color: #94a3b8; margin-top: 1px; }
+.stat-num { font-size: 22px; font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; }
+.stat-lbl { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
 .filter-row {
   display: flex;
@@ -108,16 +107,20 @@ body.large-font #btn-font { background: #0F6E56; color: #fff; }
 }
 .filter-row::-webkit-scrollbar { display: none; }
 .filter-btn {
-  padding: 6px 14px;
-  border-radius: 16px;
-  font-size: 13px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--hair-strong);
+  font-size: 15px;
   font-weight: 700;
   white-space: nowrap;
-  background: white;
-  color: #64748b;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  background: var(--surface);
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
-.filter-btn.active { background: var(--primary); color: white; }
+.filter-btn.active { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 
 .sort-row {
   display: flex;
@@ -126,32 +129,33 @@ body.large-font #btn-font { background: #0F6E56; color: #fff; }
   gap: 6px;
   margin-bottom: 10px;
   font-size: 13px;
-  color: #64748b;
+  color: var(--muted);
 }
-.sort-label { font-size: 13px; color: #94a3b8; }
+.sort-label { font-size: 13px; color: var(--muted); }
 .btn-sort {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 5px 12px;
-  border-radius: 16px;
-  font-size: 13px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 15px;
   font-weight: 700;
   background: var(--primary);
-  color: white;
+  color: var(--on-primary);
 }
 
-#screen-district { padding: 14px; }
+#screen-district { padding: 16px; }
 
 .district-header {
-  background: white;
+  background: var(--surface);
+  border: 1px solid var(--hair);
   border-radius: var(--radius);
   padding: 16px;
   margin-bottom: 14px;
-  box-shadow: 0 1px 6px rgba(0,0,0,0.07);
 }
-.district-header h2 { font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
-.district-header p  { font-size: 13px; color: #94a3b8; }
+.district-header h2 { font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+.district-header p  { font-size: 15px; color: var(--muted); }
 
 .district-stats {
   display: grid;
@@ -162,12 +166,11 @@ body.large-font #btn-font { background: #0F6E56; color: #fff; }
 .district-stats .stat-chip .stat-num { font-size: 22px; }
 
 .leader-card {
-  background: white;
+  background: var(--surface);
+  border: 1px solid var(--hair);
   border-radius: var(--radius);
   padding: 16px;
   margin-bottom: 12px;
-  box-shadow: 0 1px 6px rgba(0,0,0,0.07);
-  border-left: 5px solid var(--primary);
 }
 .leader-card-top {
   display: flex;
@@ -179,20 +182,21 @@ body.large-font #btn-font { background: #0F6E56; color: #fff; }
 .leader-badges { display: flex; gap: 6px; flex-wrap: wrap; }
 .badge {
   font-size: 13px; font-weight: 700;
-  padding: 3px 9px; border-radius: 16px;
+  padding: 3px 10px; border-radius: 999px;
 }
-.badge-total { background: #e0e7ff; color: #3730a3; }
-.badge-done  { background: #dcfce7; color: #14532d; }
+.badge-total { background: var(--info-tint); color: var(--info); }
+.badge-done  { background: var(--sunken); color: var(--muted); font-weight: 400; }
 
 .btn-expand {
   width: 100%;
+  min-height: 44px;
   margin-top: 10px;
-  padding: 9px;
+  padding: 10px;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
-  background: #f1f5f9;
-  color: #0F6E56;
+  background: var(--sunken);
+  color: var(--primary);
   text-align: center;
 }
 
@@ -200,39 +204,39 @@ body.large-font #btn-font { background: #0F6E56; color: #fff; }
 .mini-member {
   padding: 10px 12px;
   border-radius: 8px;
-  background: #f8fafc;
+  background: var(--canvas);
   margin-bottom: 6px;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 .mini-member-left .mini-name { font-size: 15px; font-weight: 700; }
-.mini-member-left .mini-sub  { font-size: 13px; color: #94a3b8; margin-top: 2px; }
+.mini-member-left .mini-sub  { font-size: 13px; color: var(--muted); margin-top: 2px; }
 .mini-dots { display: flex; gap: 4px; }
 .mini-dot {
-  width: 22px; height: 22px;
+  width: 24px; height: 24px;
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   font-size: 13px; font-weight: 700;
 }
-.dot-empty    { background: #f1f5f9; color: #cbd5e0; border: 1.5px dashed #e2e8f0; }
-.dot-跟進中   { background: #fef9c3; color: #92400e; border: 1.5px solid #fbbf24; }
-.dot-聯絡不上 { background: #fee2e2; color: #991b1b; border: 1.5px solid #f87171; }
-.dot-加入小組 { background: #dcfce7; color: #14532d; border: 1.5px solid #4ade80; }
-.dot-沒興趣   { background: #f1f5f9; color: #64748b; border: 1.5px solid #cbd5e0; }
-.dot-其他     { background: #ede9fe; color: #6b21a8; border: 1.5px solid #c4b5fd; }
+.dot-empty    { background: var(--sunken); color: var(--hint); border: 1.5px dashed var(--hair-strong); }
+.dot-跟進中   { background: var(--warn-tint); color: var(--warn); border: 1.5px solid var(--warn); }
+.dot-聯絡不上 { background: var(--danger-tint); color: var(--danger); border: 1.5px solid var(--danger); }
+.dot-加入小組 { background: var(--primary-tint); color: var(--primary-pressed); border: 1.5px solid var(--primary); }
+.dot-沒興趣   { background: var(--sunken); color: var(--muted); border: 1.5px solid var(--hair-strong); }
+.dot-其他     { background: var(--info-tint); color: var(--info); border: 1.5px solid var(--info); }
 
 /* ── 區牧選區畫面 ── */
-#screen-pastor { padding: 14px; }
+#screen-pastor { padding: 16px; }
 
 .pastor-summary {
-  background: white;
+  background: var(--surface);
+  border: 1px solid var(--hair);
   border-radius: var(--radius);
   padding: 16px;
   margin-bottom: 14px;
-  box-shadow: 0 1px 6px rgba(0,0,0,0.07);
 }
-.pastor-summary h2 { font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 12px; }
+.pastor-summary h2 { font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 12px; }
 
 .pastor-total-stats {
   display: grid;
@@ -244,33 +248,31 @@ body.large-font #btn-font { background: #0F6E56; color: #fff; }
 
 /* 未分配新人警示卡片 */
 .unassigned-card {
-  background: linear-gradient(135deg, #fff7ed 0%, #fef2f2 100%);
-  border: 2px solid #f97316;
-  border-left: 6px solid #ef4444;
+  background: var(--danger-tint);
+  border: 1px solid var(--danger);
   border-radius: var(--radius);
   padding: 14px 16px;
   margin-bottom: 14px;
-  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.15);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  transition: transform 0.1s;
 }
-.unassigned-card:active { transform: scale(0.99); }
+.unassigned-card:active { opacity: 0.9; }
 .unassigned-card-left { display: flex; align-items: center; gap: 12px; flex: 1; }
-.unassigned-icon { font-size: 28px; line-height: 1; }
-.unassigned-text-title { font-size: 15px; font-weight: 700; color: #991b1b; }
-.unassigned-text-sub   { font-size: 13px; color: #b45309; margin-top: 2px; }
+.unassigned-icon { font-size: 22px; line-height: 1; color: var(--danger); }
+.unassigned-text-title { font-size: 16px; font-weight: 700; color: var(--danger); }
+.unassigned-text-sub   { font-size: 13px; color: var(--ink-body); margin-top: 2px; }
 .unassigned-count {
-  font-size: 28px;
+  font-size: 22px;
   font-weight: 700;
-  color: #ef4444;
+  color: var(--danger);
   min-width: 36px;
   text-align: right;
+  font-variant-numeric: tabular-nums;
 }
-.unassigned-arrow { font-size: 22px; color: #ef4444; font-weight: 700; }
+.unassigned-arrow { font-size: 22px; color: var(--danger); font-weight: 700; }
 body.large-font .unassigned-text-title { font-size: 18px; }
 body.large-font .unassigned-text-sub   { font-size: 15px; }
 body.large-font .unassigned-count      { font-size: 28px; }
@@ -279,29 +281,28 @@ body.large-font .unassigned-icon       { font-size: 28px; }
 /* View 切換 tabs (區長/區牧畫面用) */
 .view-tabs {
   display: flex;
-  gap: 6px;
-  background: white;
+  gap: 4px;
+  background: var(--sunken);
   border-radius: 12px;
-  padding: 4px;
+  padding: 3px;
   margin-bottom: 14px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
 .view-tab {
   flex: 1;
+  min-height: 44px;
   padding: 9px 8px;
   border-radius: 8px;
   background: transparent;
-  color: #64748b;
-  font-size: 13px;
-  font-weight: 700;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 400;
   border: none;
   cursor: pointer;
-  transition: all 0.15s;
 }
 .view-tab.active {
-  background: var(--primary);
-  color: white;
-  box-shadow: 0 1px 3px rgba(26,82,118,0.3);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
 }
 body.large-font .view-tab { font-size: 18px; padding: 12px 10px; }
 
@@ -313,46 +314,46 @@ body.large-font .view-tab { font-size: 18px; padding: 12px 10px; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #ede9fe;
-  color: #5b21b6;
+  background: var(--info-tint);
+  color: var(--info);
   border-radius: 8px;
-  padding: 7px 12px;
+  padding: 8px 12px;
   margin-bottom: 8px;
-  border-left: 3px solid #a78bfa;
   cursor: pointer;
+  min-height: 44px;
 }
-.flat-group-header:active { background: #ddd6fe; }
-.flat-group-title { font-size: 13px; font-weight: 700; color: #5b21b6; }
+.flat-group-header:active { opacity: 0.85; }
+.flat-group-title { font-size: 15px; font-weight: 700; color: var(--info); }
 .flat-group-badges { display: flex; gap: 5px; align-items: center; }
 .flat-group-badges .badge {
-  background: rgba(255,255,255,0.7);
-  color: #5b21b6;
+  background: var(--surface);
+  color: var(--info);
   font-weight: 700;
   font-size: 13px;
-  padding: 2px 7px;
+  padding: 2px 8px;
 }
-.flat-group-toggle { font-size: 13px; color: #7c3aed; margin-left: 2px; font-weight: 700; }
+.flat-group-toggle { font-size: 13px; color: var(--info); margin-left: 2px; font-weight: 700; }
 body.large-font .flat-group-title { font-size: 15px; }
 body.large-font .flat-group-badges .badge { font-size: 13px; padding: 3px 9px; }
 
-/* 「我的小組長」標示 — 用一個小金徽章 */
+/* 「我的小組長」標示 */
 .flat-group-self-tag {
-  background: #fbbf24;
-  color: #78350f;
+  background: var(--warn-tint);
+  color: var(--warn);
   font-size: 13px;
   font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
   margin-left: 6px;
   vertical-align: middle;
 }
 body.large-font .flat-group-self-tag { font-size: 13px; padding: 3px 10px; }
 
-/* 區的分界(區牧依新人視圖)— 顯眼的橫條樣式 */
+/* 區的分界(區牧依新人視圖) */
 .district-group {
   margin-bottom: 22px;
   padding-bottom: 12px;
-  border-bottom: 1px dashed #cbd5e0;
+  border-bottom: 1px dashed var(--hair-strong);
 }
 .district-group:last-child { border-bottom: none; }
 
@@ -360,30 +361,29 @@ body.large-font .flat-group-self-tag { font-size: 13px; padding: 3px 10px; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #dbeafe;
-  color: var(--primary);
+  background: var(--primary-tint);
+  color: var(--primary-pressed);
   border-radius: 8px;
   padding: 9px 14px;
   margin-bottom: 10px;
-  border-left: 4px solid var(--primary-light);
   cursor: pointer;
+  min-height: 44px;
 }
-.district-group-header:active { background: #bfdbfe; }
+.district-group-header:active { opacity: 0.85; }
 .district-group-title {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
-  color: var(--primary);
-  letter-spacing: 0.3px;
+  color: var(--primary-deep);
 }
 .district-group-badges { display: flex; gap: 5px; align-items: center; }
 .district-group-badges .badge {
-  background: rgba(255,255,255,0.75);
+  background: var(--surface);
   color: var(--primary);
   font-weight: 700;
   font-size: 13px;
   padding: 2px 8px;
 }
-.district-group-toggle { font-size: 13px; color: var(--primary-light); margin-left: 2px; font-weight: 700; }
+.district-group-toggle { font-size: 13px; color: var(--primary); margin-left: 2px; font-weight: 700; }
 
 /* 區內的小組長子分節 */
 .district-leader-sub {
@@ -391,16 +391,15 @@ body.large-font .flat-group-self-tag { font-size: 13px; padding: 3px 10px; }
   align-items: center;
   gap: 8px;
   margin: 14px 2px 8px;
-  padding: 7px 12px;
-  font-size: 13px;
-  color: #5b21b6;
+  padding: 8px 12px;
+  font-size: 15px;
+  color: var(--info);
   font-weight: 700;
-  background: #ede9fe;
-  border-left: 3px solid #a78bfa;
+  background: var(--info-tint);
   border-radius: 8px;
 }
-.district-leader-sub-name { color: #5b21b6; }
-.district-leader-sub-count { color: #7c3aed; font-weight: 700; margin-left: auto; font-size: 13px; background: rgba(255,255,255,0.6); padding: 2px 8px; border-radius: 12px; }
+.district-leader-sub-name { color: var(--info); }
+.district-leader-sub-count { color: var(--info); font-weight: 700; margin-left: auto; font-size: 13px; background: var(--surface); padding: 2px 8px; border-radius: 999px; font-variant-numeric: tabular-nums; }
 
 body.large-font .district-group-title { font-size: 18px; }
 body.large-font .district-group-badges .badge { font-size: 13px; padding: 3px 10px; }
@@ -410,46 +409,46 @@ body.large-font .district-leader-sub-count { font-size: 15px; }
 
 /* 進入此區按鈕 */
 .btn-enter-district {
-  background: #0F6E56;
-  color: white;
+  background: var(--primary);
+  color: var(--on-primary);
   border: none;
   border-radius: 8px;
-  padding: 6px 12px;
-  font-size: 13px;
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   margin-left: 6px;
   white-space: nowrap;
 }
-.btn-enter-district:active { opacity: 0.8; }
+.btn-enter-district:active { background: var(--primary-pressed); }
 body.large-font .btn-enter-district { font-size: 15px; padding: 8px 14px; }
 
-/* 「進入 ›」按鈕(嵌在藍色區標題列中,白色半透明風格) */
+/* 「進入 ›」按鈕 */
 .btn-enter-district-inline {
-  background: var(--primary);
-  color: white;
-  border: none;
+  background: var(--surface);
+  color: var(--primary-pressed);
+  border: 1px solid var(--primary-soft);
   border-radius: 8px;
-  padding: 4px 9px;
-  font-size: 13px;
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.15s;
 }
-.btn-enter-district-inline:hover { background: var(--primary-light); }
-.btn-enter-district-inline:active { transform: scale(0.97); }
+.btn-enter-district-inline:active { background: var(--primary-tint); }
 body.large-font .btn-enter-district-inline { font-size: 15px; padding: 6px 11px; }
 
 /* 在依新人卡片上顯示「所屬小組長 / 區」的小標籤 */
 .member-belongs {
   display: inline-block;
-  background: #eef2ff;
-  color: #4338ca;
+  background: var(--info-tint);
+  color: var(--info);
   font-size: 13px;
   font-weight: 700;
   padding: 2px 8px;
-  border-radius: 12px;
+  border-radius: 999px;
   margin-left: 6px;
   vertical-align: middle;
 }
@@ -457,22 +456,14 @@ body.large-font .member-belongs { font-size: 13px; padding: 3px 10px; }
 
 /* 「依新人」精簡列卡片 */
 .flat-row {
-  background: white;
+  background: var(--surface);
+  border: 1px solid var(--hair);
   border-radius: 12px;
-  padding: 10px 12px;
+  padding: 12px;
   margin-bottom: 8px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-  border-left: 4px solid #e2e8f0;
 }
-.flat-row[data-last="跟進中"]   { border-left-color: var(--yellow); }
-.flat-row[data-last="聯絡不上"] { border-left-color: var(--red); }
-.flat-row[data-last="加入小組"] { border-left-color: var(--green); }
-.flat-row[data-last="沒興趣"]   { border-left-color: var(--gray); }
-.flat-row[data-last="未開始"]   { border-left-color: #93c5fd; }
-.flat-row.concluded             { border-left-color: var(--green); }
 .flat-row.new-this-week {
-  border-left-color: #f97316 !important;
-  background: linear-gradient(to right, #fff7ed 0%, white 60px);
+  border-left: 4px solid var(--primary);
 }
 
 .flat-row-top {
@@ -505,79 +496,79 @@ body.large-font .member-belongs { font-size: 13px; padding: 3px 10px; }
   font-size: 13px; font-weight: 700;
   flex-shrink: 0;
 }
-.flat-row-mini-dot.dot-empty    { background: #f1f5f9; color: #cbd5e0; border: 1.5px dashed #e2e8f0; }
-.flat-row-mini-dot.dot-跟進中   { background: #fef9c3; color: #92400e; border: 1.5px solid #fbbf24; }
-.flat-row-mini-dot.dot-聯絡不上 { background: #fee2e2; color: #991b1b; border: 1.5px solid #f87171; }
-.flat-row-mini-dot.dot-加入小組 { background: #dcfce7; color: #14532d; border: 1.5px solid #4ade80; }
-.flat-row-mini-dot.dot-沒興趣   { background: #f1f5f9; color: #64748b; border: 1.5px solid #cbd5e0; }
-.flat-row-mini-dot.dot-其他     { background: #ede9fe; color: #6b21a8; border: 1.5px solid #c4b5fd; }
+.flat-row-mini-dot.dot-empty    { background: var(--sunken); color: var(--hint); border: 1.5px dashed var(--hair-strong); }
+.flat-row-mini-dot.dot-跟進中   { background: var(--warn-tint); color: var(--warn); border: 1.5px solid var(--warn); }
+.flat-row-mini-dot.dot-聯絡不上 { background: var(--danger-tint); color: var(--danger); border: 1.5px solid var(--danger); }
+.flat-row-mini-dot.dot-加入小組 { background: var(--primary-tint); color: var(--primary-pressed); border: 1.5px solid var(--primary); }
+.flat-row-mini-dot.dot-沒興趣   { background: var(--sunken); color: var(--muted); border: 1.5px solid var(--hair-strong); }
+.flat-row-mini-dot.dot-其他     { background: var(--info-tint); color: var(--info); border: 1.5px solid var(--info); }
 .flat-row-status-mini {
   font-size: 13px;
   font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 12px;
+  padding: 2px 10px;
+  border-radius: 999px;
   white-space: nowrap;
 }
 .flat-row-icon-btn {
-  background: #f1f5f9;
+  background: var(--sunken);
   border: none;
   border-radius: 8px;
   width: 44px; height: 44px; padding: 0;
-  font-size: 15px;
+  font-size: 16px;
   cursor: pointer;
   flex-shrink: 0;
   display: inline-flex; align-items: center; justify-content: center;
+  color: var(--ink-body);
 }
-.flat-row-icon-btn.btn-write { background: #e0e7ff; }
+.flat-row-icon-btn.btn-write { background: var(--primary-tint); color: var(--primary); }
 .flat-row-icon-btn:active { opacity: 0.7; }
 .flat-row-sub {
   font-size: 13px;
-  color: #94a3b8;
+  color: var(--muted);
   margin-top: 4px;
   display: flex;
   align-items: center;
   gap: 6px;
   flex-wrap: wrap;
 }
-.flat-row-sub a { color: #0F6E56; font-weight: 700; text-decoration: none; }
+.flat-row-sub a { color: var(--primary); font-weight: 700; text-decoration: none; }
 
 /* ─── 新增:flat 卡片底部最新一週備註預覽 ─── */
 .flat-row-latest {
   margin-top: 8px;
-  padding: 7px 10px;
+  padding: 8px 10px;
   border-radius: 8px;
-  font-size: 13px;
-  line-height: 1.45;
-  border-left: 3px solid;
+  font-size: 15px;
+  line-height: 1.5;
+  border-left: 3px solid var(--hair-strong);
   display: flex;
   gap: 6px;
   align-items: flex-start;
+  background: var(--canvas);
 }
 .flat-row-latest .latest-tag {
   font-size: 13px;
   font-weight: 700;
-  padding: 1px 6px;
+  padding: 1px 8px;
   border-radius: 8px;
   flex-shrink: 0;
   white-space: nowrap;
-  letter-spacing: 0.3px;
 }
 .flat-row-latest .latest-text {
-  color: #374151;
+  color: var(--ink-body);
   flex: 1;
   word-break: break-word;
 }
-/* 顏色:跟進中=黃,聯絡不上=紅,加入小組=綠,沒興趣=灰,其他=紫 */
-.flat-row-latest[data-st="跟進中"]   { background: #fffbeb; border-left-color: #fbbf24; }
-.flat-row-latest[data-st="跟進中"]   .latest-tag { background: #fef3c7; color: #92400e; }
-.flat-row-latest[data-st="聯絡不上"] { background: #fef2f2; border-left-color: #f87171; }
-.flat-row-latest[data-st="聯絡不上"] .latest-tag { background: #fee2e2; color: #991b1b; }
-.flat-row-latest[data-st="加入小組"] { background: #f0fdf4; border-left-color: #4ade80; }
-.flat-row-latest[data-st="加入小組"] .latest-tag { background: #dcfce7; color: #14532d; }
-.flat-row-latest[data-st="沒興趣"]   { background: #f8fafc; border-left-color: #cbd5e0; }
-.flat-row-latest[data-st="沒興趣"]   .latest-tag { background: #e2e8f0; color: #475569; }
-.flat-row-latest[data-st="其他"]     { background: #faf5ff; border-left-color: #c4b5fd; }
-.flat-row-latest[data-st="其他"]     .latest-tag { background: #ede9fe; color: #6b21a8; }
+.flat-row-latest[data-st="跟進中"]   { background: var(--warn-tint); border-left-color: var(--warn); }
+.flat-row-latest[data-st="跟進中"]   .latest-tag { background: var(--surface); color: var(--warn); }
+.flat-row-latest[data-st="聯絡不上"] { background: var(--danger-tint); border-left-color: var(--danger); }
+.flat-row-latest[data-st="聯絡不上"] .latest-tag { background: var(--surface); color: var(--danger); }
+.flat-row-latest[data-st="加入小組"] { background: var(--sunken); border-left-color: var(--muted); }
+.flat-row-latest[data-st="加入小組"] .latest-tag { background: var(--surface); color: var(--muted); }
+.flat-row-latest[data-st="沒興趣"]   { background: var(--sunken); border-left-color: var(--muted); }
+.flat-row-latest[data-st="沒興趣"]   .latest-tag { background: var(--surface); color: var(--muted); }
+.flat-row-latest[data-st="其他"]     { background: var(--info-tint); border-left-color: var(--info); }
+.flat-row-latest[data-st="其他"]     .latest-tag { background: var(--surface); color: var(--info); }
 
 body.large-font .flat-row-latest { font-size: 16px; padding: 9px 12px; }
 body.large-font .flat-row-latest .latest-tag { font-size: 13px; padding: 2px 8px; }
@@ -592,12 +583,12 @@ body.large-font .flat-row-latest .latest-tag { font-size: 13px; padding: 2px 8px
 
 /* 未分配新人 — 指派按鈕 */
 .btn-assign {
-  width: 100%; background: #f97316; color: white;
-  padding: 11px; border-radius: 12px;
-  font-size: 15px; font-weight: 700; margin-top: 10px;
+  width: 100%; min-height: 48px; background: var(--primary); color: var(--on-primary);
+  padding: 12px; border-radius: 12px;
+  font-size: 16px; font-weight: 700; margin-top: 10px;
   border: none; cursor: pointer;
 }
-.btn-assign:active { opacity: 0.85; }
+.btn-assign:active { background: var(--primary-pressed); }
 body.large-font .btn-assign { font-size: 18px; padding: 14px; }
 
 /* 指派 modal 內的選項列 */
@@ -605,39 +596,40 @@ body.large-font .btn-assign { font-size: 18px; padding: 14px; }
 .assign-district-list {
   display: flex; flex-wrap: wrap; gap: 6px;
   max-height: 140px; overflow-y: auto;
-  padding: 4px; background: #f8fafc; border-radius: 12px;
+  padding: 6px; background: var(--canvas); border-radius: 12px;
 }
 .assign-chip {
-  padding: 7px 13px; border-radius: 16px;
-  border: 2px solid #e2e8f0; background: white;
-  font-size: 13px; font-weight: 700; color: #475569;
+  min-height: 44px;
+  padding: 8px 14px; border-radius: 999px;
+  border: 1px solid var(--hair-strong); background: var(--surface);
+  font-size: 15px; font-weight: 700; color: var(--ink-body);
   cursor: pointer;
 }
 .assign-chip.selected {
-  border-color: var(--primary); background: var(--primary); color: white;
+  border-color: var(--primary); background: var(--primary-tint); color: var(--primary-deep);
 }
 .assign-leader-list {
   max-height: 240px; overflow-y: auto;
-  background: #f8fafc; border-radius: 12px; padding: 6px;
+  background: var(--canvas); border-radius: 12px; padding: 6px;
 }
 .assign-leader-row {
-  padding: 10px 14px; border-radius: 8px;
-  background: white; margin-bottom: 5px;
+  padding: 12px 14px; border-radius: 8px;
+  background: var(--surface); margin-bottom: 5px;
   cursor: pointer;
-  border: 2px solid transparent;
+  border: 1px solid var(--hair);
 }
 .assign-leader-row.selected {
-  border-color: var(--primary); background: #eff6ff;
+  border: 2px solid var(--primary); background: var(--primary-tint);
 }
-.assign-leader-row .lname { font-size: 15px; font-weight: 700; color: #1f2d3d; }
-.assign-leader-row .lgroup { font-size: 13px; color: #94a3b8; margin-top: 2px; }
+.assign-leader-row .lname { font-size: 15px; font-weight: 700; color: var(--ink); }
+.assign-leader-row .lgroup { font-size: 13px; color: var(--muted); margin-top: 2px; }
 body.large-font .assign-chip { font-size: 16px; padding: 9px 16px; }
 body.large-font .assign-leader-row .lname { font-size: 18px; }
 body.large-font .assign-leader-row .lgroup { font-size: 15px; }
 
 .assign-empty {
   text-align: center; padding: 20px;
-  color: #94a3b8; font-size: 13px;
+  color: var(--muted); font-size: 15px;
 }
 body.large-font .flat-row-name { font-size: 18px; }
 body.large-font .flat-row-sub { font-size: 15px; }
@@ -663,12 +655,11 @@ body.large-font .flat-row-right {
 }
 
 .pastor-district-block {
-  background: white;
+  background: var(--surface);
+  border: 1px solid var(--hair);
   border-radius: var(--radius);
   margin-bottom: 12px;
-  box-shadow: 0 1px 6px rgba(0,0,0,0.07);
   overflow: hidden;
-  border-left: 5px solid var(--primary);
 }
 .pastor-district-header {
   display: flex;
@@ -677,37 +668,31 @@ body.large-font .flat-row-right {
   padding: 14px 16px;
   cursor: pointer;
 }
-.pastor-district-header:active { background: #f8fafc; }
+.pastor-district-header:active { background: var(--canvas); }
 .pastor-district-name { font-size: 16px; font-weight: 700; color: var(--primary); }
 .pastor-district-badges { display: flex; gap: 6px; align-items: center; }
-.pastor-district-body { padding: 0 16px 14px; border-top: 1px solid #f1f5f9; }
+.pastor-district-body { padding: 0 16px 14px; border-top: 1px solid var(--hair); }
 
 .pastor-leader-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 10px 0;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--hair);
 }
 .pastor-leader-row:last-child { border-bottom: none; }
 .pastor-leader-name { font-size: 15px; font-weight: 700; }
-.pastor-leader-sub  { font-size: 13px; color: #94a3b8; margin-top: 2px; }
+.pastor-leader-sub  { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
 /* 新人卡片 */
 .member-card {
-  background: white;
+  background: var(--surface);
+  border: 1px solid var(--hair);
   border-radius: var(--radius);
   padding: 16px;
   margin-bottom: 12px;
-  box-shadow: 0 1px 6px rgba(0,0,0,0.07);
-  border-left: 5px solid #e2e8f0;
 }
-.member-card[data-last="跟進中"]   { border-left-color: var(--yellow); }
-.member-card[data-last="聯絡不上"] { border-left-color: var(--red); }
-.member-card[data-last="加入小組"] { border-left-color: var(--green); }
-.member-card[data-last="沒興趣"]   { border-left-color: var(--gray); }
-.member-card[data-last="未開始"]   { border-left-color: #93c5fd; }
-.member-card.concluded             { border-left-color: var(--green); opacity: 0.7; }
+.member-card.concluded             { opacity: 0.78; }
 
 .card-top {
   display: flex;
@@ -716,25 +701,25 @@ body.large-font .flat-row-right {
   margin-bottom: 10px;
 }
 .card-name { font-size: 22px; font-weight: 700; }
-.card-sub  { font-size: 13px; color: #64748b; margin-top: 4px; line-height: 1.6; }
+.card-sub  { font-size: 15px; color: var(--muted); margin-top: 4px; line-height: 1.6; }
 
 .status-pill {
   font-size: 13px; font-weight: 700;
-  padding: 6px 14px; border-radius: 16px;
+  padding: 4px 12px; border-radius: 999px;
   white-space: nowrap; flex-shrink: 0;
 }
-.pill-跟進中   { background: #fef9c3; color: #92400e; }
-.pill-聯絡不上 { background: #fee2e2; color: #991b1b; }
-.pill-加入小組 { background: #dcfce7; color: #14532d; }
-.pill-沒興趣   { background: #f1f5f9; color: #64748b; }
-.pill-未開始   { background: #dbeafe; color: #1e40af; }
-.pill-已結案   { background: #dcfce7; color: #14532d; }
+.pill-跟進中   { background: var(--warn-tint); color: var(--warn); }
+.pill-聯絡不上 { background: var(--danger-tint); color: var(--danger); }
+.pill-加入小組 { background: var(--sunken); color: var(--muted); font-weight: 400; }
+.pill-沒興趣   { background: var(--sunken); color: var(--muted); }
+.pill-未開始   { background: var(--info-tint); color: var(--info); }
+.pill-已結案   { background: var(--sunken); color: var(--muted); font-weight: 400; }
 
 .progress-row {
   display: flex; align-items: center;
   gap: 8px; margin: 10px 0;
 }
-.prog-label { font-size: 13px; color: #94a3b8; width: 32px; flex-shrink: 0; }
+.prog-label { font-size: 13px; color: var(--muted); width: 32px; flex-shrink: 0; }
 .dots { display: flex; gap: 6px; }
 .dot {
   width: 34px; height: 34px;
@@ -744,48 +729,53 @@ body.large-font .flat-row-right {
 }
 
 .note-box {
-  background: #f8fafc;
+  background: var(--canvas);
   border-radius: 8px;
   padding: 12px 14px;
   margin-top: 8px;
   font-size: 15px;
   line-height: 1.6;
-  color: #374151;
+  color: var(--ink-body);
   white-space: pre-wrap;
   word-wrap: break-word;
 }
-.note-tag { font-size: 13px; font-weight: 700; color: #94a3b8; letter-spacing: 0.5px; margin-bottom: 6px; }
+.note-tag { font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
 .info-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 6px; margin: 10px 0;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px; margin: 10px 0;
 }
-.info-item { background: #f8fafc; border-radius: 8px; padding: 8px 10px; }
-.info-item .lbl { font-size: 13px; color: #94a3b8; font-weight: 700; margin-bottom: 2px; }
-.info-item .val { font-size: 13px; font-weight: 700; color: #1f2d3d; }
-.note-warn  { background: #fff7ed; border-left: 3px solid #f97316; }
-.note-alert { background: #fff1f2; border-left: 3px solid #f43f5e; }
+@media (max-width: 420px) {
+  .info-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.info-item { background: var(--canvas); border-radius: 8px; padding: 8px 10px; }
+.info-item .lbl { font-size: 13px; color: var(--muted); font-weight: 700; margin-bottom: 2px; }
+.info-item .val { font-size: 15px; font-weight: 700; color: var(--ink); }
+.note-warn  { background: var(--warn-tint); border-left: 3px solid var(--warn); }
+.note-alert { background: var(--danger-tint); border-left: 3px solid var(--danger); }
 
 .btn-contact {
-  flex: 1; min-width: 120px;
-  padding: 9px 12px; border-radius: 8px;
-  font-size: 13px; font-weight: 700;
-  display: flex; align-items: center; justify-content: center; gap: 5px;
+  flex: 1; min-width: 120px; min-height: 44px;
+  padding: 10px 12px; border-radius: 12px;
+  font-size: 15px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
 }
-.btn-tel { background: #0F6E56; color: white; font-size: 15px; font-weight: 700; }
+.btn-tel { background: var(--primary); color: var(--on-primary); font-size: 15px; font-weight: 700; }
 
 .btn-report {
-  width: 100%; background: var(--primary); color: white;
-  padding: 10px 8px; border-radius: 12px;
-  font-size: 13px; font-weight: 700;
+  width: 100%; min-height: 48px; background: var(--primary); color: var(--on-primary);
+  padding: 12px 10px; border-radius: 12px;
+  font-size: 16px; font-weight: 700;
   display: flex; align-items: center; justify-content: center; gap: 4px;
 }
+.btn-report:active { background: var(--primary-pressed); }
 .btn-conclude {
-  width: 100%; background: white; color: var(--primary);
-  border: 2px solid var(--primary);
-  padding: 9px 8px; border-radius: 12px;
-  font-size: 13px; font-weight: 700;
+  width: 100%; min-height: 48px; background: var(--surface); color: var(--primary-pressed);
+  border: 1px solid var(--primary-soft);
+  padding: 12px 10px; border-radius: 12px;
+  font-size: 16px; font-weight: 700;
 }
+.btn-conclude:active { background: var(--primary-tint); }
 
 .detail-trigger {
   width: 44px; height: 44px;
@@ -795,21 +785,20 @@ body.large-font .flat-row-right {
   display: inline-flex; align-items: center; justify-content: center;
   font-size: 18px; line-height: 1;
   cursor: pointer; vertical-align: middle;
-  transition: background 0.15s, transform 0.15s;
 }
-.detail-trigger:active { background: #e2e8f0; transform: scale(0.94); }
+.detail-trigger:active { background: var(--sunken); }
 
 .detail-grid {
   display: grid; grid-template-columns: 1fr 1fr;
   gap: 8px; margin-bottom: 12px;
 }
-.detail-item { background: #f8fafc; border-radius: 8px; padding: 10px 12px; }
+.detail-item { background: var(--canvas); border-radius: 8px; padding: 10px 12px; }
 .detail-item.full { grid-column: 1 / -1; }
-.detail-item .lbl { font-size: 13px; color: #94a3b8; font-weight: 700; margin-bottom: 3px; }
-.detail-item .val { font-size: 15px; font-weight: 700; color: #1f2d3d; line-height: 1.5; white-space: pre-wrap; word-wrap: break-word; }
+.detail-item .lbl { font-size: 13px; color: var(--muted); font-weight: 700; margin-bottom: 3px; }
+.detail-item .val { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.5; white-space: pre-wrap; word-wrap: break-word; }
 .detail-section-title {
-  font-size: 13px; font-weight: 700; color: #64748b;
-  letter-spacing: 0.5px; margin: 14px 0 6px;
+  font-size: 13px; font-weight: 700; color: var(--muted);
+  margin: 14px 0 6px;
 }
 
 /* ─── 新增:詳細 Modal 內的四週紀錄區塊 ─── */
@@ -820,17 +809,17 @@ body.large-font .flat-row-right {
   margin-bottom: 12px;
 }
 .detail-week-row {
-  background: #f8fafc;
+  background: var(--canvas);
   border-radius: 8px;
   padding: 10px 12px;
-  border-left: 3px solid #cbd5e0;
+  border-left: 3px solid var(--hair-strong);
 }
-.detail-week-row[data-st="跟進中"]   { background: #fffbeb; border-left-color: #fbbf24; }
-.detail-week-row[data-st="聯絡不上"] { background: #fef2f2; border-left-color: #f87171; }
-.detail-week-row[data-st="加入小組"] { background: #f0fdf4; border-left-color: #4ade80; }
-.detail-week-row[data-st="沒興趣"]   { background: #f8fafc; border-left-color: #cbd5e0; }
-.detail-week-row[data-st="其他"]     { background: #faf5ff; border-left-color: #c4b5fd; }
-.detail-week-row[data-st=""]         { background: #f8fafc; border-left-color: #e2e8f0; border-left-style: dashed; }
+.detail-week-row[data-st="跟進中"]   { background: var(--warn-tint); border-left-color: var(--warn); }
+.detail-week-row[data-st="聯絡不上"] { background: var(--danger-tint); border-left-color: var(--danger); }
+.detail-week-row[data-st="加入小組"] { background: var(--sunken); border-left-color: var(--muted); }
+.detail-week-row[data-st="沒興趣"]   { background: var(--sunken); border-left-color: var(--muted); }
+.detail-week-row[data-st="其他"]     { background: var(--info-tint); border-left-color: var(--info); }
+.detail-week-row[data-st=""]         { background: var(--canvas); border-left-color: var(--hair); border-left-style: dashed; }
 .detail-week-top {
   display: flex;
   align-items: center;
@@ -840,31 +829,30 @@ body.large-font .flat-row-right {
 .detail-week-label {
   font-size: 13px;
   font-weight: 700;
-  color: #475569;
-  letter-spacing: 0.5px;
+  color: var(--ink-body);
 }
 .detail-week-status {
   font-size: 13px;
   font-weight: 700;
   padding: 2px 8px;
-  border-radius: 12px;
+  border-radius: 999px;
 }
-.detail-week-row[data-st="跟進中"]   .detail-week-status { background: #fef3c7; color: #92400e; }
-.detail-week-row[data-st="聯絡不上"] .detail-week-status { background: #fee2e2; color: #991b1b; }
-.detail-week-row[data-st="加入小組"] .detail-week-status { background: #dcfce7; color: #14532d; }
-.detail-week-row[data-st="沒興趣"]   .detail-week-status { background: #e2e8f0; color: #475569; }
-.detail-week-row[data-st="其他"]     .detail-week-status { background: #ede9fe; color: #6b21a8; }
-.detail-week-row[data-st=""]         .detail-week-status { background: #f1f5f9; color: #94a3b8; font-style: italic; }
+.detail-week-row[data-st="跟進中"]   .detail-week-status { background: var(--surface); color: var(--warn); }
+.detail-week-row[data-st="聯絡不上"] .detail-week-status { background: var(--surface); color: var(--danger); }
+.detail-week-row[data-st="加入小組"] .detail-week-status { background: var(--surface); color: var(--muted); font-weight: 400; }
+.detail-week-row[data-st="沒興趣"]   .detail-week-status { background: var(--surface); color: var(--muted); }
+.detail-week-row[data-st="其他"]     .detail-week-status { background: var(--surface); color: var(--info); }
+.detail-week-row[data-st=""]         .detail-week-status { background: var(--sunken); color: var(--hint); font-style: italic; }
 .detail-week-note {
   font-size: 15px;
-  color: #1f2d3d;
+  color: var(--ink);
   line-height: 1.55;
   white-space: pre-wrap;
   word-wrap: break-word;
   margin-top: 4px;
 }
 .detail-week-note.empty {
-  color: #94a3b8;
+  color: var(--hint);
   font-style: italic;
   font-size: 13px;
 }
@@ -875,40 +863,35 @@ body.large-font .detail-week-note.empty { font-size: 15px; }
 
 .modal-overlay {
   position: fixed; inset: 0;
-  background: rgba(0,0,0,0.5);
-  z-index: 200;
+  background: var(--scrim);
+  z-index: 1000;
   display: flex; align-items: flex-end; justify-content: center;
 }
 .modal {
-  background: white;
+  background: var(--surface);
   border-radius: 16px 16px 0 0;
   padding: 20px 20px 36px;
-  width: 100%; max-width: 480px;
-  max-height: 90vh; overflow-y: auto;
+  width: 100%; max-width: 580px;
+  max-height: 85vh; overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
-  animation: slideUp 0.3s ease;
-}
-@keyframes slideUp {
-  from { transform: translateY(100%); }
-  to   { transform: translateY(0); }
 }
 .modal-handle {
   width: 40px; height: 4px;
-  background: #e2e8f0; border-radius: 8px;
+  background: var(--hair-strong); border-radius: 8px;
   margin: 0 auto 16px;
 }
 .modal-title { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
-.modal-sub   { font-size: 13px; color: #94a3b8; margin-bottom: 20px; }
+.modal-sub   { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
 
 .detail-modal {
   padding: 0 20px calc(24px + env(safe-area-inset-bottom));
 }
 .detail-modal-header {
   position: sticky; top: 0; z-index: 5;
-  background: white;
+  background: var(--surface);
   padding: 8px 0 12px;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--hair);
 }
 .detail-modal-header .modal-handle { margin-bottom: 6px; }
 .detail-modal-heading {
@@ -921,96 +904,86 @@ body.large-font .detail-week-note.empty { font-size: 15px; }
 .modal-close {
   flex: 0 0 44px;
   width: 44px; height: 44px;
-  border: 0; border-radius: 50%;
-  background: #f1f5f9; color: #334155;
+  border: 0; border-radius: 999px;
+  background: transparent; color: var(--muted);
   display: inline-flex; align-items: center; justify-content: center;
-  font-size: 28px; font-weight: 400; line-height: 1;
+  font-size: 22px; font-weight: 400; line-height: 1;
   cursor: pointer;
 }
-.modal-close:active { background: #e2e8f0; transform: scale(0.95); }
+.modal-close:hover, .modal-close:active { background: var(--sunken); }
 
-.modal.compact .modal-title  { font-size: 15px; }
+.modal.compact .modal-title  { font-size: 18px; }
 .modal.compact .section-label { font-size: 13px; }
-.modal.compact .status-option { font-size: 13px; padding: 9px; }
-.modal.compact textarea       { font-size: 13px; min-height: 60px; margin-bottom: 10px; }
-.modal.compact .btn-submit    { font-size: 15px; padding: 11px; margin-bottom: 8px; }
-.modal.compact .btn-cancel    { font-size: 13px; padding: 9px; }
-.modal.compact .week-pill     { font-size: 13px; padding: 6px 12px; }
+.modal.compact .status-option { font-size: 15px; padding: 10px; }
+.modal.compact textarea       { font-size: 16px; min-height: 64px; margin-bottom: 10px; }
+.modal.compact .btn-submit    { font-size: 16px; padding: 12px; margin-bottom: 8px; }
+.modal.compact .btn-cancel    { font-size: 15px; padding: 10px; }
+.modal.compact .week-pill     { font-size: 15px; padding: 8px 14px; }
 
 .section-label {
-  font-size: 13px; font-weight: 700; color: #64748b;
-  margin-bottom: 8px; letter-spacing: 0.5px;
+  font-size: 13px; font-weight: 700; color: var(--muted);
+  margin-bottom: 8px;
 }
 .status-grid {
   display: grid; grid-template-columns: 1fr 1fr;
   gap: 8px; margin-bottom: 16px;
 }
 .status-option {
+  min-height: 44px;
   padding: 12px; border-radius: 12px;
-  border: 2px solid #e2e8f0; background: white;
+  border: 1px solid var(--hair-strong); background: var(--surface);
   font-size: 15px; font-weight: 700; text-align: center;
-  cursor: pointer; transition: all 0.15s;
+  cursor: pointer; color: var(--ink);
 }
-.status-option.selected { border-width: 3px; }
-.status-option[data-val="跟進中"].selected   { border-color: #f59e0b; background: #fef9c3; color: #92400e; }
-.status-option[data-val="加入小組"].selected { border-color: #22c55e; background: #dcfce7; color: #14532d; }
-.status-option[data-val="聯絡不上"].selected { border-color: #ef4444; background: #fee2e2; color: #991b1b; }
-.status-option[data-val="沒興趣"].selected   { border-color: #94a3b8; background: #f1f5f9; color: #64748b; }
-.status-option[data-val="其他"].selected     { border-color: #8b5cf6; background: #ede9fe; color: #6b21a8; }
-.status-option[data-val="不跟進"].selected       { border-color: #94a3b8; background: #f1f5f9; color: #475569; }
-.status-option[data-val="轉介其他分堂"].selected { border-color: #3b82f6; background: #dbeafe; color: #1e40af; }
+.status-option.selected { border-width: 2px; }
+.status-option[data-val="跟進中"].selected   { border-color: var(--warn); background: var(--warn-tint); color: var(--warn); }
+.status-option[data-val="加入小組"].selected { border-color: var(--primary); background: var(--primary-tint); color: var(--primary-deep); }
+.status-option[data-val="聯絡不上"].selected { border-color: var(--danger); background: var(--danger-tint); color: var(--danger); }
+.status-option[data-val="沒興趣"].selected   { border-color: var(--muted); background: var(--sunken); color: var(--ink-body); }
+.status-option[data-val="其他"].selected     { border-color: var(--info); background: var(--info-tint); color: var(--info); }
+.status-option[data-val="不跟進"].selected       { border-color: var(--muted); background: var(--sunken); color: var(--ink-body); }
+.status-option[data-val="轉介其他分堂"].selected { border-color: var(--info); background: var(--info-tint); color: var(--info); }
 
 .week-pills { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
 .week-pill {
-  padding: 8px 16px; border-radius: 16px;
-  border: 2px solid #e2e8f0; background: white;
-  font-size: 13px; font-weight: 700; color: #64748b; cursor: pointer;
+  min-height: 44px;
+  padding: 8px 16px; border-radius: 999px;
+  border: 1px solid var(--hair-strong); background: var(--surface);
+  font-size: 15px; font-weight: 700; color: var(--muted); cursor: pointer;
 }
-.week-pill.selected { background: var(--primary); color: white; border-color: var(--primary); }
+.week-pill.selected { background: var(--primary-tint); color: var(--primary-deep); border-color: var(--primary); }
 
 textarea {
-  width: 100%; padding: 12px;
-  border: 2px solid #e2e8f0; border-radius: 12px;
-  font-size: 15px; font-family: inherit;
+  width: 100%; padding: 12px 14px;
+  border: 1px solid var(--hair-strong); border-radius: 12px;
+  font-size: 16px; font-family: inherit;
   resize: none; min-height: 80px;
-  transition: border-color 0.2s; margin-bottom: 16px;
+  margin-bottom: 16px; background: var(--surface); color: var(--ink);
 }
-textarea:focus { outline: none; border-color: var(--primary); }
+textarea:focus { border-color: var(--primary); outline: 2px solid var(--primary); outline-offset: 0; }
 
 input[type="text"] {
-  width: 100%; padding: 12px 14px;
-  border: 2px solid #e2e8f0; border-radius: 12px;
-  font-size: 15px; font-family: inherit;
-  transition: border-color 0.2s; margin-bottom: 16px;
+  width: 100%; min-height: 48px; padding: 12px 14px;
+  border: 1px solid var(--hair-strong); border-radius: 12px;
+  font-size: 16px; font-family: inherit;
+  margin-bottom: 16px; background: var(--surface); color: var(--ink);
 }
-input[type="text"]:focus { outline: none; border-color: var(--primary); }
+input[type="text"]:focus { border-color: var(--primary); outline: 2px solid var(--primary); outline-offset: 0; }
 
 .btn-submit {
-  width: 100%; background: var(--primary); color: white;
-  padding: 14px; border-radius: 12px;
+  width: 100%; min-height: 48px; background: var(--primary); color: var(--on-primary);
+  padding: 12px 24px; border-radius: 12px;
   font-size: 16px; font-weight: 700; margin-bottom: 10px;
 }
+.btn-submit:active { background: var(--primary-pressed); }
 .btn-cancel {
-  width: 100%; background: #f1f5f9; color: #64748b;
-  padding: 12px; border-radius: 12px;
-  font-size: 15px; font-weight: 700;
+  width: 100%; min-height: 48px; background: var(--surface); color: var(--ink-body);
+  border: 1px solid var(--hair-strong);
+  padding: 12px 24px; border-radius: 12px;
+  font-size: 16px; font-weight: 700;
 }
+.btn-cancel:active { background: var(--sunken); }
 
-.toast {
-  position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); left: 50%;
-  transform: translateX(-50%);
-  max-width: calc(100% - 32px); width: max-content;
-  background: #1f2d3d; color: #fff;
-  padding: 12px 16px; border-left: 4px solid #0F6E56; border-radius: 12px;
-  font-size: 15px; line-height: 1.6;
-  z-index: 999;
-  box-shadow: 0 2px 8px rgba(31,45,61,.06);
-  animation: fadeIn 0.2s ease;
-}
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
 .spinner {
   display: inline-block; width: 18px; height: 18px;
   border: 2px solid rgba(255,255,255,0.4);
@@ -1022,24 +995,19 @@ input[type="text"]:focus { outline: none; border-color: var(--primary); }
 
 .empty-hint {
   text-align: center; padding: 40px 20px;
-  color: #94a3b8; font-size: 15px;
+  color: var(--muted); font-size: 15px;
 }
 .empty-hint .icon { font-size: 28px; margin-bottom: 10px; }
 
 .badge-new {
   display: inline-block;
-  background: linear-gradient(135deg, #f97316, #ef4444);
-  color: white; font-size: 13px; font-weight: 700;
-  padding: 2px 7px; border-radius: 16px;
+  background: var(--danger);
+  color: var(--on-primary); font-size: 13px; font-weight: 700;
+  padding: 2px 8px; border-radius: 999px;
   margin-left: 6px; vertical-align: middle;
-  animation: pulse-badge 1.8s ease-in-out infinite;
-}
-@keyframes pulse-badge {
-  0%, 100% { opacity: 1; } 50% { opacity: 0.65; }
 }
 .member-card.new-this-week {
-  border-left-color: #f97316 !important;
-  background: linear-gradient(to right, #fff7ed 0%, white 60px);
+  border-left: 4px solid var(--primary);
 }
 
 @media (min-width: 480px) {
@@ -1106,11 +1074,10 @@ body.large-font .pastor-total-stats .stat-chip .stat-num { font-size: 28px; }
 }
 
 </style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
-<link rel="stylesheet" href="platform-module.css?v=3">
 <script src="service-runtime-config.js"></script>
 <script src="service-config.js"></script>
 <script src="platform-module.js?v=3"></script>
+<script src="progress.js?v=3"></script>
 </head>
 <body class="platform-module-body">
 <header class="platform-module-bar">
@@ -1154,22 +1121,22 @@ body.large-font .pastor-total-stats .stat-chip .stat-num { font-size: 28px; }
       <div class="stat-lbl">我的新人</div>
     </div>
     <div class="stat-chip">
-      <div class="stat-num" id="stat-active" style="color:#f59e0b">—</div>
+      <div class="stat-num" id="stat-active" style="color:var(--warn)">—</div>
       <div class="stat-lbl">跟進中</div>
     </div>
     <div class="stat-chip">
-      <div class="stat-num" id="stat-done" style="color:#22c55e">—</div>
+      <div class="stat-num" id="stat-done" style="color:var(--muted)">—</div>
       <div class="stat-lbl">已結案</div>
     </div>
   </div>
 
-  <div id="unassigned-banner" class="hidden" style="background:linear-gradient(135deg,#fff7ed 0%,#fef2f2 100%);border:2px solid #f97316;border-left:6px solid #ef4444;border-radius:16px;padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 8px rgba(239,68,68,0.12)">
-    <div style="font-size:22px"><i class="ti ti-alert-triangle"></i></div>
+  <div id="unassigned-banner" class="hidden" style="background:var(--danger-tint);border:1px solid var(--danger);border-radius:16px;padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;gap:12px">
+    <div style="font-size:22px;color:var(--danger)"><i class="ti ti-alert-triangle"></i></div>
     <div style="flex:1">
-      <div style="font-size:15px;font-weight:700;color:#991b1b">未分配新人</div>
-      <div style="font-size:13px;color:#b45309;margin-top:2px" id="unassigned-banner-sub">尚未指派跟進小組長</div>
+      <div style="font-size:15px;font-weight:700;color:var(--danger)">未分配新人</div>
+      <div style="font-size:13px;color:var(--ink-body);margin-top:2px" id="unassigned-banner-sub">尚未指派跟進小組長</div>
     </div>
-    <div style="font-size:22px;font-weight:700;color:#ef4444" id="unassigned-banner-count">—</div>
+    <div style="font-size:22px;font-weight:700;color:var(--danger);font-variant-numeric:tabular-nums" id="unassigned-banner-count">—</div>
   </div>
 
   <div class="filter-row" id="main-filter-row">
@@ -1195,10 +1162,10 @@ body.large-font .pastor-total-stats .stat-chip .stat-num { font-size: 28px; }
     <button id="btn-my-members" onclick="switchToMyMembers()" style="margin-top:10px;width:100%;padding:10px;border-radius:12px;background:var(--primary);color:white;font-size:15px;font-weight:700;border:none;cursor:pointer"><i class="ti ti-user"></i> 查看我的新人</button>
   </div>
   <div class="district-stats">
-    <div class="stat-chip"><div class="stat-num" id="d-stat-leaders" style="color:#0F6E56">—</div><div class="stat-lbl">小組長</div></div>
+    <div class="stat-chip"><div class="stat-num" id="d-stat-leaders" style="color:var(--primary)">—</div><div class="stat-lbl">小組長</div></div>
     <div class="stat-chip"><div class="stat-num" id="d-stat-total">—</div><div class="stat-lbl">總新人</div></div>
-    <div class="stat-chip"><div class="stat-num" id="d-stat-active" style="color:#f59e0b">—</div><div class="stat-lbl">跟進中</div></div>
-    <div class="stat-chip"><div class="stat-num" id="d-stat-done" style="color:#22c55e">—</div><div class="stat-lbl">已結案</div></div>
+    <div class="stat-chip"><div class="stat-num" id="d-stat-active" style="color:var(--warn)">—</div><div class="stat-lbl">跟進中</div></div>
+    <div class="stat-chip"><div class="stat-num" id="d-stat-done" style="color:var(--muted)">—</div><div class="stat-lbl">已結案</div></div>
   </div>
 
   <!-- View tab 切換 -->
@@ -1247,10 +1214,10 @@ body.large-font .pastor-total-stats .stat-chip .stat-num { font-size: 28px; }
     <div class="pastor-summary">
       <h2><i class="ti ti-chart-bar"></i> 全教會統計</h2>
       <div class="pastor-total-stats">
-        <div class="stat-chip"><div class="stat-num" id="p-stat-districts" style="color:#0F6E56">—</div><div class="stat-lbl">區數</div></div>
+        <div class="stat-chip"><div class="stat-num" id="p-stat-districts" style="color:var(--primary)">—</div><div class="stat-lbl">區數</div></div>
         <div class="stat-chip"><div class="stat-num" id="p-stat-total">—</div><div class="stat-lbl">總新人</div></div>
-        <div class="stat-chip"><div class="stat-num" id="p-stat-active" style="color:#f59e0b">—</div><div class="stat-lbl">跟進中</div></div>
-        <div class="stat-chip"><div class="stat-num" id="p-stat-done" style="color:#22c55e">—</div><div class="stat-lbl">已結案</div></div>
+        <div class="stat-chip"><div class="stat-num" id="p-stat-active" style="color:var(--warn)">—</div><div class="stat-lbl">跟進中</div></div>
+        <div class="stat-chip"><div class="stat-num" id="p-stat-done" style="color:var(--muted)">—</div><div class="stat-lbl">已結案</div></div>
       </div>
       <button id="btn-pastor-my-members" onclick="switchToMyMembersAsPastor()" style="width:100%;margin-bottom:8px;padding:10px;border-radius:12px;background:var(--primary);color:white;font-size:15px;font-weight:700;border:none;cursor:pointer"><i class="ti ti-user"></i> 查看我的新人 <span id="p-my-count" style="opacity:0.85"></span></button>
     </div>
@@ -1298,7 +1265,7 @@ body.large-font .pastor-total-stats .stat-chip .stat-num { font-size: 28px; }
       <button class="status-option" data-val="跟進中"   onclick="selectStatus(this)"><i class="ti ti-circle-filled" style="color:#b26a00"></i> 跟進中</button>
       <button class="status-option" data-val="加入小組" onclick="selectStatus(this)"><i class="ti ti-circle-check"></i> 加入小組</button>
       <button class="status-option" data-val="聯絡不上" onclick="selectStatus(this)"><i class="ti ti-circle-filled" style="color:#c0392b"></i> 聯絡不上</button>
-      <button class="status-option" data-val="沒興趣"   onclick="selectStatus(this)">⬜ 沒興趣</button>
+      <button class="status-option" data-val="沒興趣"   onclick="selectStatus(this)"><i class="ti ti-circle-off"></i> 沒興趣</button>
       <button class="status-option" data-val="其他"     onclick="selectStatus(this)" style="grid-column:1/-1"><i class="ti ti-notes"></i> 其他</button>
     </div>
     <div class="section-label">備註（選填）</div>
@@ -1317,7 +1284,7 @@ body.large-font .pastor-total-stats .stat-chip .stat-num { font-size: 28px; }
     <div class="section-label">結案狀況</div>
     <div class="status-grid" id="conclude-grid">
       <button class="status-option" data-val="加入小組"     onclick="selectConclude(this)"><i class="ti ti-circle-check"></i> 加入小組</button>
-      <button class="status-option" data-val="不跟進"       onclick="selectConclude(this)">⬜ 不跟進</button>
+      <button class="status-option" data-val="不跟進"       onclick="selectConclude(this)"><i class="ti ti-circle-off"></i> 不跟進</button>
       <button class="status-option" data-val="轉介其他分堂" onclick="selectConclude(this)"><i class="ti ti-arrows-shuffle"></i> 轉介其他分堂</button>
       <button class="status-option" data-val="聯絡不上"     onclick="selectConclude(this)"><i class="ti ti-circle-filled" style="color:#c0392b"></i> 聯絡不上</button>
       <button class="status-option" data-val="其他"         onclick="selectConclude(this)" style="grid-column:1/-1"><i class="ti ti-notes"></i> 其他</button>
@@ -1380,7 +1347,7 @@ body.large-font .pastor-total-stats .stat-chip .stat-num { font-size: 28px; }
     <div class="assign-section">
       <div class="section-label">B. 直接結案(不跟進)</div>
       <div class="status-grid" id="assign-conclude-grid">
-        <button class="status-option" data-val="不跟進"       onclick="selectAssignConclude(this)">⬜ 不跟進</button>
+        <button class="status-option" data-val="不跟進"       onclick="selectAssignConclude(this)"><i class="ti ti-circle-off"></i> 不跟進</button>
         <button class="status-option" data-val="聯絡不上"     onclick="selectAssignConclude(this)"><i class="ti ti-circle-filled" style="color:#c0392b"></i> 聯絡不上</button>
         <button class="status-option" data-val="轉介其他分堂" onclick="selectAssignConclude(this)" style="grid-column:1/-1"><i class="ti ti-arrows-shuffle"></i> 轉介其他分堂</button>
         <button class="status-option" data-val="其他"         onclick="selectAssignConclude(this)" style="grid-column:1/-1"><i class="ti ti-notes"></i> 其他</button>
@@ -1413,7 +1380,7 @@ var LOCAL_PREVIEW = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) &&
 // 核心：把一個後端函式呼叫轉成帶 token 的 fetch，回傳 Promise
 function callBackend(action, args) {
   if (!ID_TOKEN && !SVC_TOKEN) { requireRelogin(); return Promise.reject('AUTH_REDIRECT'); }
-  return fetch(SCRIPT_URL, {
+  var req = fetch(SCRIPT_URL, {
     method: 'POST', redirect: 'follow',
     body: JSON.stringify({ action: action, idToken: ID_TOKEN, sessionToken: SVC_TOKEN, args: args || [] })
   })
@@ -1422,6 +1389,9 @@ function callBackend(action, args) {
     if (res && res.__noauth) { requireRelogin(); throw 'AUTH_REDIRECT'; }
     return res;
   });
+  return window.ChurchProgress
+    ? ChurchProgress.track(req, { write: /submit|save|assign|conclude/i.test(action) })
+    : req;
 }
 
 // google.script.run 替身：讓既有的鏈式呼叫不用改寫，自動轉成 callBackend

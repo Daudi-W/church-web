@@ -5,62 +5,68 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#0F6E56">
   <title>場地登記｜教會服事平台</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="tokens.css?v=1">
+  <link rel="stylesheet" href="platform-module.css?v=4">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: system-ui, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      background: #f4f6f8;
+      font-family: var(--font);
+      background: var(--canvas);
+      color: var(--ink);
       min-height: 100vh;
     }
 
     .container {
-      width: 100%;
-      background: #fff;
-      padding: 28px 20px 56px;
-      min-height: 100vh;
+      width: auto;
+      margin: 16px 16px 32px;
+      background: var(--surface);
+      border: 1px solid var(--hair);
+      border-radius: 16px;
+      padding: 20px 16px 28px;
     }
 
     .header { text-align: center; margin-bottom: 20px; }
-    .header .church-name { font-size: 13px; color: #8fa3b1; letter-spacing: 2px; margin-bottom: 6px; text-transform: uppercase; }
-    .header h1 { font-size: 22px; color: #1f2d3d; font-weight: 700; }
-    .header .subtitle { font-size: 15px; color: #475569; margin-top: 6px; line-height: 1.6; }
-    .divider { height: 1px; background: #edf2f7; margin: 0 0 22px; }
+    .header .church-name { font-size: 13px; color: var(--hint); letter-spacing: 2px; margin-bottom: 6px; text-transform: uppercase; }
+    .header h1 { font-size: 22px; color: var(--ink); font-weight: 700; }
+    .header .subtitle { font-size: 15px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
+    .divider { height: 1px; background: var(--hair); margin: 0 0 22px; }
 
     /* ── 分堂切換(桃園 / 林口) ── */
     .branch-tabs {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      background: #f1f5f9;
-      padding: 4px;
+      gap: 4px;
+      background: var(--sunken);
+      padding: 3px;
       border-radius: 12px;
       margin-bottom: 22px;
     }
     .branch-tab {
-      padding: 12px 8px;
+      min-height: 44px;
+      padding: 10px 8px;
       border: none;
       border-radius: 8px;
       background: transparent;
       font-size: 15px;
-      font-weight: 700;
-      color: #64748b;
+      font-weight: 400;
+      color: var(--muted);
       cursor: pointer;
-      transition: all 0.2s;
       -webkit-tap-highlight-color: transparent;
     }
     .branch-tab.active {
-      background: #fff;
-      color: #1f2d3d;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
     }
 
     .form-group { margin-bottom: 20px; }
     label {
       display: flex; align-items: center; gap: 4px;
-      font-size: 15px; font-weight: 700; color: #4a5568; margin-bottom: 8px;
+      font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 6px;
     }
-    label .required { color: #e53e3e; }
+    label .required { color: var(--danger); }
 
     input[type="text"],
     input[type="date"],
@@ -69,24 +75,24 @@
     input[type="email"],
     select {
       width: 100%;
-      padding: 14px 16px;
-      border: 1.5px solid #e2e8f0;
+      padding: 12px 14px;
+      border: 1px solid var(--hair-strong);
       border-radius: 12px;
       font-size: 16px;
-      color: #1f2d3d;
-      background: #f8fafc;
-      transition: border-color 0.2s, background 0.2s;
+      color: var(--ink);
+      background: var(--surface);
       outline: none;
       -webkit-appearance: none;
-      min-height: 52px;
+      min-height: 48px;
     }
-    input:focus, select:focus { border-color: #0F6E56; background: #fff; box-shadow: 0 0 0 3px rgba(15,110,86,0.12); }
-    input.input-ok    { border-color: #0F6E56; background: #E1F5EE; }
-    input.input-error { border-color: #fc8181; background: #fff5f5; }
+    input:focus, select:focus { border-color: var(--primary); outline: 2px solid var(--primary); outline-offset: 0; }
+    input.input-ok    { border-color: var(--primary); background: var(--primary-tint); }
+    input.input-error { border-color: var(--danger); background: var(--danger-tint); }
+    input[readonly]   { background: var(--sunken); color: var(--muted); cursor: not-allowed; }
 
     .time-row { display: flex; gap: 8px; align-items: center; }
-    .time-row input { flex: 1; min-width: 0; text-align: center; padding: 14px 8px; }
-    .time-sep { color: #a0aec0; font-size: 22px; flex-shrink: 0; }
+    .time-row input { flex: 1; min-width: 0; text-align: center; padding: 12px 8px; font-variant-numeric: tabular-nums; }
+    .time-sep { color: var(--hint); font-size: 22px; flex-shrink: 0; }
 
     .venue-grid {
       display: grid;
@@ -94,16 +100,15 @@
       gap: 10px;
     }
     .venue-btn {
-      padding: 14px 6px;
-      border: 2px solid #e2e8f0;
-      border-radius: 16px;
-      background: #f8fafc;
+      padding: 14px 8px;
+      border: 1px solid var(--hair-strong);
+      border-radius: 12px;
+      background: var(--surface);
       cursor: pointer;
       text-align: center;
       font-size: 15px;
-      color: #4a5568;
+      color: var(--ink-body);
       font-weight: 700;
-      transition: all 0.15s;
       user-select: none;
       min-height: 76px;
       display: flex;
@@ -112,78 +117,75 @@
       justify-content: center;
       -webkit-tap-highlight-color: transparent;
       word-break: keep-all;
-      font-family: inherit;
     }
-    .venue-btn:active { transform: scale(0.96); }
+    .venue-btn:active { background: var(--primary-tint); }
     .venue-btn.selected {
-      border-color: #0F6E56;
-      background: #E1F5EE;
-      color: #085041;
-      box-shadow: 0 0 0 3px rgba(15,110,86,0.15);
+      border: 2px solid var(--primary);
+      background: var(--primary-tint);
+      color: var(--primary-pressed);
     }
     .venue-icon { font-size: 22px; display: block; margin-bottom: 4px; }
 
-    .email-hint { font-size: 15px; color: #64748b; margin-top: 7px; line-height: 1.6; }
+    .email-hint { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.55; }
     .email-status {
       margin-top: 8px; font-size: 13px; line-height: 1.5;
       display: none; padding: 8px 12px; border-radius: 8px;
     }
-    .email-status.checking { background: #ebf8ff; color: #2b6cb0; display: block; }
-    .email-status.ok       { background: #E1F5EE; color: #085041;  display: block; }
-    .email-status.error    { background: #fff5f5; color: #c53030;  display: block; }
+    .email-status.checking { background: var(--info-tint); color: var(--info); display: block; }
+    .email-status.ok       { background: var(--primary-tint); color: var(--primary-pressed); display: block; }
+    .email-status.error    { background: var(--danger-tint); color: var(--danger); display: block; }
 
     .submit-btn {
       width: 100%;
-      padding: 18px;
-      background: #0F6E56;
-      color: white;
+      padding: 12px 24px;
+      background: var(--primary);
+      color: var(--on-primary);
       border: none;
-      border-radius: 16px;
-      font-size: 18px;
+      border-radius: 12px;
+      font-size: 16px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s;
-      min-height: 58px;
+      min-height: 48px;
       margin-top: 8px;
       -webkit-tap-highlight-color: transparent;
     }
-    .submit-btn:active:not(:disabled) { background: #085041; }
-    .submit-btn:disabled { background: #e9eef3; color: #9aa7b4; cursor: not-allowed; box-shadow: none; }
+    .submit-btn:active:not(:disabled) { background: var(--primary-pressed); }
+    .submit-btn:disabled { background: var(--sunken); color: var(--hint); cursor: not-allowed; }
 
-    .loading { display: none; text-align: center; color: #718096; font-size: 15px; margin-top: 14px; }
+    .loading { display: none; text-align: center; color: var(--muted); font-size: 15px; margin-top: 14px; }
     .spinner {
       display: inline-block; width: 16px; height: 16px;
-      border: 2px solid #e2e8f0; border-top-color: #0F6E56;
+      border: 2px solid var(--hair); border-top-color: var(--primary);
       border-radius: 50%; animation: spin 0.7s linear infinite;
       vertical-align: middle; margin-right: 6px;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .result {
-      margin-top: 20px; padding: 16px 18px;
-      border-radius: 16px; font-size: 15px;
-      line-height: 1.8; white-space: pre-line; display: none;
+      margin-top: 20px; padding: 16px;
+      border-radius: 12px; font-size: 15px;
+      line-height: 1.7; white-space: pre-line; display: none;
     }
-    .result.success { background: #E1F5EE; border: 1.5px solid #9ae6b4; color: #22543d; }
-    .result.error   { background: #fff5f5; border: 1.5px solid #feb2b2; color: #742a2a; }
+    .result.success { background: var(--primary-tint); border: 1px solid var(--primary-pale); color: var(--primary-deep); }
+    .result.error   { background: var(--danger-tint); border: 1px solid var(--danger); color: var(--danger); }
 
     /* ════════════════════════════════════════════
        借用情形檢視
        ════════════════════════════════════════════ */
     .calendar-section {
-      margin-top: 40px;
-      padding-top: 28px;
-      border-top: 4px solid #f1f5f9;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--hair);
     }
     .calendar-section h2 {
       font-size: 18px;
-      color: #1f2d3d;
+      color: var(--ink);
       font-weight: 700;
       margin-bottom: 4px;
     }
     .calendar-section .cal-subtitle {
       font-size: 15px;
-      color: #64748b;
+      color: var(--muted);
       margin-bottom: 16px;
       line-height: 1.6;
     }
@@ -192,24 +194,25 @@
     .cal-branch-tabs {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      background: #f1f5f9;
-      padding: 4px;
+      gap: 4px;
+      background: var(--sunken);
+      padding: 3px;
       border-radius: 12px;
       margin-bottom: 14px;
     }
     .cal-branch-tab {
-      padding: 9px 8px;
+      min-height: 44px;
+      padding: 10px 8px;
       border: none;
       border-radius: 8px;
       background: transparent;
       font-size: 15px;
-      font-weight: 700;
-      color: #64748b;
+      font-weight: 400;
+      color: var(--muted);
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
     }
-    .cal-branch-tab.active { background: #fff; color: #1f2d3d; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .cal-branch-tab.active { background: var(--surface); color: var(--ink); font-weight: 700; }
 
     /* 控制列:年月選擇 + 上下月 + 月/週切換 */
     .cal-controls {
@@ -226,71 +229,77 @@
     .cal-controls-row.row-nav { flex: 1; }
     .cal-controls-row.row-tools { justify-content: space-between; }
     .cal-nav-btn {
-      width: 36px; height: 36px;
-      border: 1.5px solid #e2e8f0;
-      background: #fff;
+      width: 44px; height: 44px;
+      border: 1px solid var(--hair-strong);
+      background: var(--surface);
       border-radius: 8px;
-      font-size: 16px;
-      color: #4a5568;
+      font-size: 18px;
+      color: var(--ink-body);
       cursor: pointer;
       flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       -webkit-tap-highlight-color: transparent;
     }
-    .cal-nav-btn:active { background: #edf2f7; }
+    .cal-nav-btn:active { background: var(--sunken); }
     .cal-controls select {
       padding: 8px 10px;
-      min-height: 36px;
-      font-size: 15px;
+      min-height: 44px;
+      font-size: 16px;
       flex: 1;
       min-width: 0;
+      font-variant-numeric: tabular-nums;
     }
     .cal-today-btn {
       padding: 8px 14px;
-      min-height: 36px;
-      border: 1.5px solid #e2e8f0;
-      background: #fff;
+      min-height: 44px;
+      border: 1px solid var(--hair-strong);
+      background: var(--surface);
       border-radius: 8px;
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 700;
-      color: #4a5568;
+      color: var(--ink-body);
       cursor: pointer;
       flex-shrink: 0;
       -webkit-tap-highlight-color: transparent;
     }
-    .cal-today-btn:active { background: #edf2f7; }
+    .cal-today-btn:active { background: var(--sunken); }
     .cal-view-toggle {
       display: flex;
-      background: #f1f5f9;
-      border-radius: 8px;
+      background: var(--sunken);
+      border-radius: 12px;
       padding: 3px;
       flex-shrink: 0;
     }
     .cal-view-toggle button {
-      padding: 6px 14px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 8px 14px;
       border: none;
       border-radius: 8px;
       background: transparent;
-      font-size: 13px;
-      font-weight: 700;
-      color: #64748b;
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--muted);
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
     }
-    .cal-view-toggle button.active { background: #fff; color: #1f2d3d; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+    .cal-view-toggle button.active { background: var(--surface); color: var(--ink); font-weight: 700; }
 
     .cal-loading {
       text-align: center;
       padding: 30px 10px;
-      color: #94a3b8;
-      font-size: 13px;
+      color: var(--muted);
+      font-size: 15px;
     }
     .cal-error {
       padding: 14px;
-      background: #fff5f5;
-      border: 1px solid #feb2b2;
-      color: #c53030;
+      background: var(--danger-tint);
+      border: 1px solid var(--danger);
+      color: var(--danger);
       border-radius: 12px;
-      font-size: 13px;
+      font-size: 15px;
     }
 
     /* ── 月檢視 ── */
@@ -298,60 +307,62 @@
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 1px;
-      background: #e2e8f0;
-      border: 1px solid #e2e8f0;
+      background: var(--hair);
+      border: 1px solid var(--hair);
       border-radius: 12px;
       overflow: hidden;
       font-size: 13px;
     }
     .month-weekday {
-      background: #f8fafc;
+      background: var(--canvas);
       text-align: center;
       padding: 8px 2px;
       font-weight: 700;
-      color: #64748b;
+      color: var(--muted);
       font-size: 13px;
     }
     .month-cell {
-      background: #fff;
+      background: var(--surface);
       min-height: 70px;
       padding: 4px 3px;
       position: relative;
       overflow: hidden;
+      cursor: pointer;
     }
-    .month-cell.other-month { background: #f8fafc; }
+    .month-cell.other-month { background: var(--canvas); }
     .month-cell.today .day-num {
-      background: #0F6E56;
-      color: #fff;
+      background: var(--primary);
+      color: var(--on-primary);
       border-radius: 50%;
-      width: 20px; height: 20px;
-      line-height: 20px;
+      width: 22px; height: 22px;
+      line-height: 22px;
       text-align: center;
       padding: 0;
     }
-    .month-cell.holiday { background: #fefce8; }
+    .month-cell.holiday { background: var(--warn-tint); }
     .month-cell.holiday::before {
       content: '休';
       position: absolute;
       top: 2px; right: 3px;
       font-size: 13px;
-      color: #a16207;
+      color: var(--warn);
       font-weight: 700;
-      background: #fef9c3;
+      background: var(--surface);
       padding: 1px 4px;
       border-radius: 8px;
     }
     .day-num {
       font-size: 13px;
-      color: #1f2d3d;
+      color: var(--ink);
       font-weight: 700;
       margin-bottom: 2px;
       display: inline-block;
-      width: 20px; height: 20px;
-      line-height: 20px;
+      width: 22px; height: 22px;
+      line-height: 22px;
       text-align: center;
+      font-variant-numeric: tabular-nums;
     }
-    .month-cell.other-month .day-num { color: #cbd5e0; }
+    .month-cell.other-month .day-num { color: var(--hint); }
     .booking-pill {
       font-size: 13px;
       line-height: 1.3;
@@ -361,68 +372,68 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      color: #fff;
+      color: var(--on-primary);
     }
     .booking-more {
       font-size: 13px;
-      color: #64748b;
+      color: var(--muted);
       padding: 0 3px;
     }
 
     /* ── 週檢視(資源欄位) ── */
     .week-wrap {
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--hair);
       border-radius: 12px;
       overflow: hidden;
-      background: #fff;
+      background: var(--surface);
     }
     .week-header-row {
       display: grid;
-      background: #f8fafc;
-      border-bottom: 1px solid #e2e8f0;
+      background: var(--canvas);
+      border-bottom: 1px solid var(--hair);
       font-size: 13px;
       font-weight: 700;
-      color: #64748b;
+      color: var(--muted);
     }
     .week-header-row > div {
       padding: 6px 4px 8px;
       text-align: center;
-      border-right: 1px solid #e2e8f0;
+      border-right: 1px solid var(--hair);
     }
     .week-header-row > div:last-child { border-right: none; }
     .wd-cell {
       cursor: pointer;
-      transition: background 0.12s;
       -webkit-tap-highlight-color: transparent;
     }
-    .wd-cell:active { background: #edf2f7; }
+    .wd-cell:active { background: var(--sunken); }
     .wd-name {
       font-size: 13px;
-      color: #64748b;
+      color: var(--muted);
       margin-bottom: 4px;
     }
     .week-header-row .wd-num {
       font-size: 16px;
-      color: #1f2d3d;
+      color: var(--ink);
       display: inline-block;
       width: 26px; height: 26px;
       line-height: 26px;
       text-align: center;
       border-radius: 50%;
+      font-variant-numeric: tabular-nums;
     }
     .week-header-row .wd-today .wd-num {
-      background: #0F6E56;
-      color: #fff;
+      background: var(--primary);
+      color: var(--on-primary);
     }
-    .week-header-row .wd-holiday { background: #fefce8; color: #a16207; }
+    .week-header-row .wd-holiday { background: var(--warn-tint); color: var(--warn); }
 
     .week-body {
       display: grid;
       position: relative;
-      background: #fff;
+      background: var(--surface);
     }
     .week-col {
-      border-right: 1px solid #edf2f7;
+      border-right: 1px solid var(--hair);
       position: relative;
       min-height: 480px;
     }
@@ -430,22 +441,23 @@
     .week-hour-line {
       position: absolute;
       left: 0; right: 0;
-      border-top: 1px dashed #f1f5f9;
+      border-top: 1px dashed var(--hair);
       font-size: 13px;
-      color: #cbd5e0;
+      color: var(--hint);
       padding-left: 3px;
     }
     .week-time-col {
-      border-right: 1px solid #e2e8f0;
-      background: #fafbfc;
+      border-right: 1px solid var(--hair);
+      background: var(--canvas);
       position: relative;
     }
     .week-time-label {
       position: absolute;
       right: 4px;
       font-size: 13px;
-      color: #94a3b8;
+      color: var(--hint);
       transform: translateY(-50%);
+      font-variant-numeric: tabular-nums;
     }
     .week-event {
       position: absolute;
@@ -454,97 +466,87 @@
       padding: 3px 4px;
       font-size: 13px;
       line-height: 1.25;
-      color: #fff;
+      color: var(--on-primary);
       overflow: hidden;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
     }
     .week-event .we-venue { font-weight: 700; }
-    .week-event .we-time  { opacity: 0.9; font-size: 13px; }
+    .week-event .we-time  { opacity: 0.9; font-size: 13px; font-variant-numeric: tabular-nums; }
     .week-holiday-banner {
       position: absolute;
       left: 0; right: 0;
       top: 0;
-      background: #fef9c3;
-      color: #854d0e;
+      background: var(--warn-tint);
+      color: var(--warn);
       font-size: 13px;
       font-weight: 700;
       text-align: center;
       padding: 3px 0;
-      border-bottom: 1px solid #fde68a;
+      border-bottom: 1px solid var(--warn);
       z-index: 2;
     }
 
     /* ── 月檢視:點日展開的彈窗 ── */
-    .month-cell { cursor: pointer; transition: background 0.12s; }
-    .month-cell:active { background: #f1f5f9; }
-    .month-cell.other-month:active { background: #edf2f7; }
-    .month-cell.holiday:active { background: #fef9c3; }
+    .month-cell:active { background: var(--sunken); }
+    .month-cell.other-month:active { background: var(--sunken); }
+    .month-cell.holiday:active { background: var(--warn-tint); }
 
     .day-modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.5);
+      background: var(--scrim);
       z-index: 1000;
       display: none;
       align-items: flex-end;
       justify-content: center;
-      animation: fadeIn 0.18s ease-out;
+      padding: 16px;
     }
     .day-modal-overlay.show { display: flex; }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
 
     .day-modal {
-      background: #fff;
+      background: var(--surface);
       width: 100%;
-      max-height: 80vh;
-      border-radius: 16px 16px 0 0;
-      padding: 8px 0 24px;
-      animation: slideUp 0.22s ease-out;
+      max-width: 580px;
+      max-height: 85vh;
+      border-radius: 16px;
+      padding: 16px 0 20px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
-    .day-modal-handle {
-      width: 40px; height: 4px;
-      background: #cbd5e0;
-      border-radius: 8px;
-      margin: 0 auto 10px;
-      flex-shrink: 0;
-    }
+    .day-modal-handle { display: none; }
     .day-modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 20px 12px;
-      border-bottom: 1px solid #edf2f7;
+      padding: 0 16px 12px 20px;
+      border-bottom: 1px solid var(--hair);
       flex-shrink: 0;
     }
     .day-modal-title {
       font-size: 18px;
       font-weight: 700;
-      color: #1f2d3d;
+      color: var(--ink);
     }
     .day-modal-title .dm-weekday {
       font-size: 13px;
-      color: #64748b;
+      color: var(--muted);
       font-weight: 700;
       margin-left: 6px;
     }
     .day-modal-close {
-      width: 32px; height: 32px;
+      width: 44px; height: 44px;
       border: none;
-      background: #f1f5f9;
-      border-radius: 50%;
-      font-size: 18px;
-      color: #64748b;
+      background: transparent;
+      border-radius: 999px;
+      font-size: 22px;
+      color: var(--muted);
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
     }
-    .day-modal-close:active { background: #e2e8f0; }
+    .day-modal-close:hover, .day-modal-close:active { background: var(--sunken); }
     .day-modal-body {
       padding: 14px 20px 4px;
       overflow-y: auto;
@@ -552,8 +554,8 @@
     }
     .day-holiday-tag {
       display: inline-block;
-      background: #fef9c3;
-      color: #854d0e;
+      background: var(--warn-tint);
+      color: var(--warn);
       font-size: 13px;
       font-weight: 700;
       padding: 4px 10px;
@@ -562,7 +564,7 @@
     }
     .day-empty {
       text-align: center;
-      color: #94a3b8;
+      color: var(--muted);
       font-size: 15px;
       padding: 24px 0;
     }
@@ -571,7 +573,7 @@
       align-items: center;
       gap: 12px;
       padding: 12px 0;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid var(--hair);
     }
     .day-event-item:last-child { border-bottom: none; }
     .day-event-bar {
@@ -583,62 +585,64 @@
     .day-event-info { flex: 1; min-width: 0; }
     .day-event-time {
       font-size: 15px;
-      color: #1f2d3d;
+      color: var(--ink);
       font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
     .day-event-venue {
       font-size: 13px;
-      color: #64748b;
+      color: var(--muted);
       margin-top: 2px;
     }
 
     /* ── 天檢視(彈窗內) ── */
     .day-view {
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--hair);
       border-radius: 12px;
       overflow: hidden;
-      background: #fff;
+      background: var(--surface);
     }
     .day-view-header {
       display: grid;
-      background: #f8fafc;
-      border-bottom: 1px solid #e2e8f0;
+      background: var(--canvas);
+      border-bottom: 1px solid var(--hair);
       font-size: 13px;
       font-weight: 700;
-      color: #64748b;
+      color: var(--muted);
     }
     .day-view-header > div {
       padding: 8px 4px;
       text-align: center;
-      border-right: 1px solid #e2e8f0;
+      border-right: 1px solid var(--hair);
     }
     .day-view-header > div:last-child { border-right: none; }
     .day-view-body {
       display: grid;
       position: relative;
-      background: #fff;
+      background: var(--surface);
     }
     .dv-time-col {
-      border-right: 1px solid #e2e8f0;
-      background: #fafbfc;
+      border-right: 1px solid var(--hair);
+      background: var(--canvas);
       position: relative;
     }
     .dv-time-label {
       position: absolute;
       right: 4px;
       font-size: 13px;
-      color: #94a3b8;
+      color: var(--hint);
       transform: translateY(-50%);
+      font-variant-numeric: tabular-nums;
     }
     .dv-col {
-      border-right: 1px solid #edf2f7;
+      border-right: 1px solid var(--hair);
       position: relative;
     }
     .dv-col:last-child { border-right: none; }
     .dv-hour-line {
       position: absolute;
       left: 0; right: 0;
-      border-top: 1px dashed #f1f5f9;
+      border-top: 1px dashed var(--hair);
     }
     .dv-event {
       position: absolute;
@@ -647,23 +651,22 @@
       padding: 4px 5px;
       font-size: 13px;
       line-height: 1.3;
-      color: #fff;
+      color: var(--on-primary);
       overflow: hidden;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
     }
     .dv-event .dv-venue { font-weight: 700; font-size: 13px; }
-    .dv-event .dv-time { opacity: 0.95; font-size: 13px; }
+    .dv-event .dv-time { opacity: 0.95; font-size: 13px; font-variant-numeric: tabular-nums; }
     .dv-holiday-banner {
       position: absolute;
       left: 0; right: 0;
       top: 0;
-      background: #fef9c3;
-      color: #854d0e;
+      background: var(--warn-tint);
+      color: var(--warn);
       font-size: 13px;
       font-weight: 700;
       text-align: center;
       padding: 4px 0;
-      border-bottom: 1px solid #fde68a;
+      border-bottom: 1px solid var(--warn);
       z-index: 2;
     }
 
@@ -673,23 +676,20 @@
       gap: 10px;
       margin-top: 12px;
       font-size: 13px;
-      color: #64748b;
+      color: var(--muted);
     }
     .legend-item { display: inline-flex; align-items: center; gap: 4px; }
     .legend-dot { width: 10px; height: 10px; border-radius: 8px; display: inline-block; }
 
     /* 桌機版 */
-    @media (min-width: 601px) {
-      body { padding: 40px 16px 60px; }
+    @media (min-width: 600px) {
       .container {
         max-width: 720px;
-        margin: 0 auto;
+        margin: 24px auto 40px;
         border-radius: 16px;
-        padding: 40px 36px 36px;
-        box-shadow: 0 4px 28px rgba(0,0,0,0.09);
-        min-height: unset;
+        padding: 32px 28px;
       }
-      .time-row input { padding: 14px 16px; }
+      .time-row input { padding: 12px 14px; }
       .venue-btn { font-size: 15px; padding: 16px 8px; min-height: 80px; }
       .venue-icon { font-size: 22px; margin-bottom: 5px; }
       .month-grid { font-size: 13px; }
@@ -701,12 +701,10 @@
 
       .day-modal-overlay { align-items: center; }
       .day-modal {
-        max-width: 460px;
-        max-height: 70vh;
+        max-width: 580px;
+        max-height: 85vh;
         border-radius: 16px;
-        padding: 8px 0 20px;
       }
-      .day-modal-handle { display: none; }
 
       /* 桌機上控制列回到單行 */
       .cal-controls { flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 12px; }
@@ -714,11 +712,10 @@
       .cal-controls-row.row-tools { flex: 0 0 auto; gap: 8px; }
     }
   </style>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
-  <link rel="stylesheet" href="platform-module.css?v=3">
   <script src="service-runtime-config.js"></script>
   <script src="service-config.js"></script>
   <script src="platform-module.js?v=3"></script>
+  <script src="progress.js?v=3"></script>
 </head>
 <body class="platform-module-body">
 <header class="platform-module-bar">
@@ -790,8 +787,7 @@
 
     <div class="form-group">
       <label>登記人 Email（平台登入自動帶入）</label>
-      <input type="email" id="emailInput" readonly tabindex="-1"
-             style="background:#f1f3f5;color:#555;cursor:not-allowed;">
+      <input type="email" id="emailInput" readonly tabindex="-1">
       <div class="email-hint">已由平台登入驗證身分，無法手動修改。登記成功後寄送確認信與行事曆邀請。</div>
       <div class="email-status" id="emailStatus" style="display:none;"></div>
     </div>
@@ -807,7 +803,7 @@
   <!-- ════ 借用情形檢視 ════ -->
   <div class="calendar-section">
     <h2><i class="ti ti-calendar"></i> 場地借用情形</h2>
-    <div class="cal-subtitle">為保護同工隱私,僅顯示時段與場地。標示「休」的日期為教會休假日(仍可借用)。</div>
+    <div class="cal-subtitle">為保護同工隱私，僅顯示時段與場地。標示「休」的日期為教會休假日（仍可借用）。</div>
 
     <div class="cal-branch-tabs">
       <button type="button" class="cal-branch-tab active" data-cal-branch="桃園" onclick="selectCalBranch('桃園')">桃園</button>
@@ -1072,12 +1068,12 @@
     var email   = USER_EMAIL;  // 用 Google 登入驗證過的 email
 
     if ((!ID_TOKEN && !SVC_TOKEN) || !email) { requireRelogin(); return; }
-    if (!name)         { showResult(false, '請填寫申請人姓名。'); return; }
-    if (!date)         { showResult(false, '請選擇使用日期。'); return; }
-    if (!start || !end){ showResult(false, '請填寫使用時間。'); return; }
-    if (!venue)        { showResult(false, '請點選要申請的場地!'); return; }
-    if (!purpose)      { showResult(false, '請填寫活動用途。'); return; }
-    if (!people)       { showResult(false, '請填寫預估人數。'); return; }
+    if (!name)         { showToast('請填寫申請人姓名。', true); return; }
+    if (!date)         { showToast('請選擇使用日期。', true); return; }
+    if (!start || !end){ showToast('請填寫使用時間。', true); return; }
+    if (!venue)        { showToast('請點選要申請的場地。', true); return; }
+    if (!purpose)      { showToast('請填寫活動用途。', true); return; }
+    if (!people)       { showToast('請填寫預估人數。', true); return; }
 
     var formData = {
       action: 'book',
@@ -1093,17 +1089,19 @@
     setSubmitting(true);
     document.getElementById('result').style.display = 'none';
 
-    fetch(SCRIPT_URL, {
+    var bookReq = fetch(SCRIPT_URL, {
       method: 'POST',
       body: JSON.stringify(formData),
       redirect: 'follow'
-    })
+    });
+    (window.ChurchProgress ? ChurchProgress.track(bookReq, { write: true, button: document.getElementById('submitBtn') }) : bookReq)
     .then(function(r) { return r.json(); })
     .then(function(res) {
       setSubmitting(false);
       if (res.code === 'NO_AUTH') { requireRelogin(); return; }
       showResult(res.success, res.message);
       if (res.success) {
+        showToast('場地申請已送出');
         document.getElementById('bookingForm').reset();
         document.querySelectorAll('.venue-btn').forEach(function(b) { b.classList.remove('selected'); });
         document.getElementById('emailInput').value = USER_EMAIL || '';  // reset 後補回登入身分
@@ -1114,8 +1112,21 @@
     })
     .catch(function() {
       setSubmitting(false);
-      showResult(false, '系統錯誤,請稍後再試或聯繫管理員。');
+      showResult(false, '系統錯誤，請稍後再試或聯繫管理員。');
     });
+  }
+
+  var toastTimer = null;
+  function showToast(msg, isErr) {
+    var old = document.querySelector('.toast');
+    if (old) old.remove();
+    clearTimeout(toastTimer);
+    var t = document.createElement('div');
+    t.className = 'toast' + (isErr ? ' err' : '');
+    t.setAttribute('role', 'status');
+    t.textContent = msg;
+    document.body.appendChild(t);
+    toastTimer = setTimeout(function() { t.remove(); }, 3000);
   }
 
   function showResult(success, msg) {
@@ -1251,14 +1262,15 @@
       content.innerHTML = '<div class="cal-error">請先登入後再查看借用情形。</div>';
       return;
     }
-    fetch(SCRIPT_URL, {
+    var calReq = fetch(SCRIPT_URL, {
       method: 'POST', redirect: 'follow',
       body: JSON.stringify({
         action: 'getBookings', idToken: ID_TOKEN, sessionToken: SVC_TOKEN,
         branch: calBranch,
         start: rangeStart.toISOString(), end: rangeEnd.toISOString()
       })
-    })
+    });
+    (window.ChurchProgress ? ChurchProgress.track(calReq) : calReq)
     .then(function(r) { return r.json(); })
     .then(function(res) {
       if (res && res.code === 'NO_AUTH') { requireRelogin(); return; }

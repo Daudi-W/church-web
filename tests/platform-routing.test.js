@@ -92,7 +92,8 @@ test('Service Worker 預快取正式入口、兩個模組與同版共用資源',
     'newcomer.html',
     'service-runtime-config.js',
     'service-config.js',
-    'platform-module.css?v=3',
+    'tokens.css?v=1',
+    'platform-module.css?v=4',
     'platform-module.js?v=3'
   ]) {
     assert.ok(sw.includes(`'${asset}'`), `sw.js 缺少 ${asset}`);

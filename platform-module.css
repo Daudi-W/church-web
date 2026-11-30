@@ -1,17 +1,4 @@
-:root {
-  --platform-green-900: #04342c;
-  --platform-green-800: #085041;
-  --platform-green-600: #0f6e56;
-  --platform-green-200: #5dcaa5;
-  --platform-green-100: #9fe1cb;
-  --platform-green-50: #e1f5ee;
-  --platform-ink: #1f2d3d;
-  --platform-muted: #6b7a8d;
-  --platform-bg: #f4f6f8;
-  --platform-line: #e3e9ef;
-  --platform-danger: #c0392b;
-}
-
+/* 教會服事平台 — 共用模組殼層與共用元件樣式（需在 tokens.css 之後載入） */
 [hidden] {
   display: none !important;
 }
@@ -19,11 +6,12 @@
 .platform-module-body {
   margin: 0;
   padding: 0;
-  background: var(--platform-bg);
-  color: var(--platform-ink);
-  font-family: system-ui, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font);
 }
 
+/* 共用子頁頂部列 */
 .platform-module-bar {
   position: sticky;
   top: 0;
@@ -33,8 +21,8 @@
   align-items: center;
   min-height: 56px;
   padding: env(safe-area-inset-top) 12px 0;
-  background: #fff;
-  border-bottom: 1px solid var(--platform-line);
+  background: var(--surface);
+  border-bottom: 1px solid var(--hair);
 }
 
 .platform-module-home {
@@ -42,25 +30,27 @@
   align-items: center;
   justify-self: start;
   min-height: 44px;
+  min-width: 44px;
   padding: 0 8px;
-  border-radius: 10px;
-  color: var(--platform-green-600);
+  border-radius: 8px;
+  color: var(--primary);
   font-size: 15px;
   font-weight: 700;
   text-decoration: none;
+  white-space: nowrap;
   -webkit-tap-highlight-color: transparent;
 }
 
 .platform-module-home:active {
-  background: var(--platform-green-50);
+  background: var(--primary-tint);
 }
 
 .platform-module-title {
   margin: 0;
-  color: var(--platform-ink);
-  font-size: 17px;
+  color: var(--ink);
+  font-size: 18px;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.45;
   text-align: center;
 }
 
@@ -68,32 +58,33 @@
   min-width: 88px;
 }
 
+/* 模組權限門檻與載入狀態 */
 .platform-module-gate {
   display: flex;
   min-height: calc(100vh - 57px - env(safe-area-inset-top));
   padding: 48px 20px;
   align-items: flex-start;
   justify-content: center;
-  background: var(--platform-bg);
+  background: var(--canvas);
 }
 
 .platform-module-state {
   width: min(100%, 380px);
   margin-top: 10vh;
   padding: 28px 24px;
-  border: 1px solid var(--platform-line);
+  border: 1px solid var(--hair);
   border-radius: 16px;
-  background: #fff;
+  background: var(--surface);
   text-align: center;
-  box-shadow: 0 2px 8px rgba(31, 45, 61, 0.06);
+  box-shadow: var(--shadow);
 }
 
 .platform-module-spinner {
   width: 28px;
   height: 28px;
   margin: 0 auto 16px;
-  border: 3px solid var(--platform-green-100);
-  border-top-color: var(--platform-green-600);
+  border: 3px solid var(--primary-pale);
+  border-top-color: var(--primary);
   border-radius: 50%;
   animation: platform-spin 0.75s linear infinite;
 }
@@ -104,14 +95,14 @@
 
 .platform-module-state h2 {
   margin: 0;
-  color: var(--platform-ink);
+  color: var(--ink);
   font-size: 18px;
   font-weight: 700;
 }
 
 .platform-module-state p {
   margin: 8px 0 0;
-  color: var(--platform-muted);
+  color: var(--muted);
   font-size: 15px;
   line-height: 1.65;
 }
@@ -121,7 +112,7 @@
 }
 
 .platform-module-state.is-error h2 {
-  color: var(--platform-danger);
+  color: var(--danger);
 }
 
 .platform-module-actions {
@@ -133,28 +124,111 @@
 .platform-module-action {
   display: inline-flex;
   flex: 1;
-  min-height: 46px;
-  padding: 10px 14px;
+  min-height: 48px;
+  padding: 12px 16px;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--platform-green-600);
+  border: 1px solid var(--primary);
   border-radius: 12px;
-  background: var(--platform-green-600);
-  color: #fff;
+  background: var(--primary);
+  color: var(--on-primary);
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
 }
 
-.platform-module-action.is-secondary {
-  border-color: var(--platform-line);
-  background: #fff;
-  color: var(--platform-green-600);
+.platform-module-action:active {
+  background: var(--primary-pressed);
 }
 
-@media (min-width: 601px) {
+.platform-module-action.is-secondary {
+  border-color: var(--primary-soft);
+  background: var(--surface);
+  color: var(--primary-pressed);
+}
+
+.platform-module-action.is-secondary:active {
+  background: var(--primary-tint);
+}
+
+/* 共用 Toast（全站統一於上方固定顯示，層級高於頂部列與彈窗） */
+.toast {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(420px, calc(100% - 32px));
+  background: var(--ink);
+  color: var(--on-dark);
+  border-left: 4px solid var(--primary);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 15px;
+  line-height: 1.6;
+  box-shadow: var(--shadow);
+  z-index: 10000;
+  white-space: pre-line;
+}
+
+.toast.err {
+  border-left-color: var(--danger);
+}
+
+@media (max-width: 899px) {
+  .toast {
+    max-width: calc(100% - 24px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toast {
+    animation: platform-toast-in 0.2s ease-out;
+  }
+  @keyframes platform-toast-in {
+    from { opacity: 0.6; }
+    to { opacity: 1; }
+  }
+}
+
+/* 共用狀態標籤 */
+.ui-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--sunken);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.ui-tag.is-warn {
+  background: var(--warn-tint);
+  color: var(--warn);
+}
+
+.ui-tag.is-danger {
+  background: var(--danger-tint);
+  color: var(--danger);
+}
+
+.ui-tag.is-info {
+  background: var(--info-tint);
+  color: var(--info);
+}
+
+.ui-tag.is-done {
+  font-weight: 400;
+  background: var(--sunken);
+  color: var(--muted);
+}
+
+@media (min-width: 600px) {
   .platform-module-bar {
     padding-left: 20px;
     padding-right: 20px;

@@ -2,12 +2,12 @@
  * 策略：network-first（永遠先抓最新，離線才用快取），避免版本卡住。
  * 只快取 GET 的同源靜態資源；對 GAS 的 POST API 不攔截。
  */
-const CACHE = 'svc-v15';
+const CACHE = 'svc-v16';
 const SHELL = [
   'service.html', 'venue.html', 'newcomer.html',
-  'files.html', 'files.css?v=6', 'files.js?v=6', 'progress.js?v=2', 'progress.css?v=1', 'files-runtime-config.js',
+  'files.html', 'files.css?v=7', 'files.js?v=6', 'progress.js?v=3', 'progress.css?v=2', 'files-runtime-config.js',
   'service-runtime-config.js', 'service-config.js',
-  'platform-module.css?v=3', 'platform-module.js?v=3',
+  'tokens.css?v=1', 'platform-module.css?v=4', 'platform-module.js?v=3',
   'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'
 ];
 
