@@ -45,6 +45,7 @@ input{font-size:16px;min-width:0}
 .button.quiet:active:not(:disabled){background:var(--sunken)}
 .button.danger{background:var(--surface);border-color:var(--danger);color:var(--danger)}
 .button.danger:active:not(:disabled){background:var(--danger-tint)}
+.button:disabled,.button.primary:disabled,.button.danger:disabled{background:var(--sunken);color:var(--hint);border-color:var(--hair);cursor:not-allowed;opacity:1}
 .toolbar-top>.button{font-size:13px}
 .toolbar{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:20px}
 .search{display:flex;align-items:center;gap:8px;border:1px solid var(--hair-strong);border-radius:12px;padding:0 6px 0 12px;min-width:180px;flex:1;background:var(--surface)}

@@ -17,13 +17,17 @@
 </script>
 </head>
 <body>
+<header class="platform-module-bar">
+  <a class="platform-module-home" id="platformHomeLink" href="sandbox.html" aria-label="回平台">← 回平台</a>
+  <p class="platform-module-title">管理後台（測試）</p>
+  <span class="platform-module-bar-spacer" aria-hidden="true"></span>
+</header>
 <div class="wrap">
   <div class="demo sandbox"><strong>測試環境（沙盒）</strong>　資料是正式表的副本，在這裡怎麼改都不會動到正式資料。</div>
   <section id="login" class="card login" hidden>
     <h1>管理後台</h1>
     <p id="login-msg" class="hint">請用 Google 登入，只有管理者可以使用。</p>
     <div id="gBtn"></div>
-    <a class="back-link" href="sandbox.html">回服事平台</a>
   </section>
   <div id="app" hidden><main id="main"></main></div>
 </div>
@@ -31,6 +35,6 @@
 <div id="modal-root"></div>
 <div id="toast-root"></div>
 <script src="progress.js?v=3"></script>
-<script src="admin-app.sandbox.js?v=5"></script>
+<script src="admin-app.sandbox.js?v=6"></script>
 </body>
 </html>

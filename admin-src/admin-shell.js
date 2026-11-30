@@ -75,4 +75,8 @@ function start(){
     else if (!/SESSION_EXPIRED/.test(e.message)) document.getElementById('main').innerHTML = `<div class="empty"><p>讀取失敗：${esc(e.message)}</p><button class="btn secondary" onclick="start()">再試一次</button></div>`;
   });
 }
-window.addEventListener('load', () => { if (TOKEN) start(); else showLogin(); });
+window.addEventListener('load', () => {
+  const home = document.getElementById('platformHomeLink');
+  if (home && ENV.platformUrl) home.href = ENV.platformUrl;
+  if (TOKEN) start(); else showLogin();
+});

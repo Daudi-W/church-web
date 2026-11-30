@@ -2,7 +2,7 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0F6E56">
 <title>新人跟進｜教會服事平台</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
@@ -38,28 +38,25 @@ button {
 button:active { opacity: 0.85; }
 
 .topbar {
-  background: var(--primary);
-  color: white;
-  padding: 14px 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  position: sticky; top: 0;
-  z-index: 50;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  gap: 8px;
 }
 .topbar-title { font-size: 16px; font-weight: 700; }
-.topbar-sub { font-size: 13px; opacity: 0.8; margin-top: 1px; }
-.topbar-buttons { display: flex; gap: 6px; align-items: center; }
-#btn-back, #btn-font {
-  background: rgba(255,255,255,0.2);
-  color: white;
-  padding: 6px 12px;
-  border-radius: 16px;
-  font-size: 13px;
+.topbar-sub { font-size: 15px; font-weight: 700; color: var(--muted); }
+.topbar-buttons { display: flex; gap: 8px; align-items: center; }
+#btn-back {
+  min-height: 44px;
+  background: var(--surface);
+  color: var(--primary-pressed);
+  border: 1px solid var(--primary-soft);
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 15px;
   font-weight: 700;
 }
-body.large-font #btn-font { background: #0F6E56; color: #fff; }
+#btn-back:active { background: var(--primary-tint); }
 
 #screen-loading {
   display: flex;
@@ -120,7 +117,7 @@ body.large-font #btn-font { background: #0F6E56; color: #fff; }
   align-items: center;
   gap: 4px;
 }
-.filter-btn.active { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.filter-btn.active { background: var(--primary-tint); border-color: var(--primary); color: var(--primary-deep); }
 
 .sort-row {
   display: flex;
@@ -138,12 +135,14 @@ body.large-font #btn-font { background: #0F6E56; color: #fff; }
   gap: 4px;
   min-height: 44px;
   padding: 8px 14px;
-  border-radius: 999px;
+  border-radius: 12px;
+  border: 1px solid var(--primary-soft);
   font-size: 15px;
   font-weight: 700;
-  background: var(--primary);
-  color: var(--on-primary);
+  background: var(--surface);
+  color: var(--primary-pressed);
 }
+.btn-sort:active { background: var(--primary-tint); }
 
 #screen-district { padding: 16px; }
 
@@ -273,10 +272,6 @@ body.large-font #btn-font { background: #0F6E56; color: #fff; }
   font-variant-numeric: tabular-nums;
 }
 .unassigned-arrow { font-size: 22px; color: var(--danger); font-weight: 700; }
-body.large-font .unassigned-text-title { font-size: 18px; }
-body.large-font .unassigned-text-sub   { font-size: 15px; }
-body.large-font .unassigned-count      { font-size: 28px; }
-body.large-font .unassigned-icon       { font-size: 28px; }
 
 /* View 切換 tabs (區長/區牧畫面用) */
 .view-tabs {
@@ -304,7 +299,6 @@ body.large-font .unassigned-icon       { font-size: 28px; }
   color: var(--ink);
   font-weight: 700;
 }
-body.large-font .view-tab { font-size: 18px; padding: 12px 10px; }
 
 /* 「依新人」清單的分群標題(區長視角的小組長橫條) */
 .flat-group {
@@ -333,8 +327,6 @@ body.large-font .view-tab { font-size: 18px; padding: 12px 10px; }
   padding: 2px 8px;
 }
 .flat-group-toggle { font-size: 13px; color: var(--info); margin-left: 2px; font-weight: 700; }
-body.large-font .flat-group-title { font-size: 15px; }
-body.large-font .flat-group-badges .badge { font-size: 13px; padding: 3px 9px; }
 
 /* 「我的小組長」標示 */
 .flat-group-self-tag {
@@ -347,7 +339,6 @@ body.large-font .flat-group-badges .badge { font-size: 13px; padding: 3px 9px; }
   margin-left: 6px;
   vertical-align: middle;
 }
-body.large-font .flat-group-self-tag { font-size: 13px; padding: 3px 10px; }
 
 /* 區的分界(區牧依新人視圖) */
 .district-group {
@@ -401,11 +392,6 @@ body.large-font .flat-group-self-tag { font-size: 13px; padding: 3px 10px; }
 .district-leader-sub-name { color: var(--info); }
 .district-leader-sub-count { color: var(--info); font-weight: 700; margin-left: auto; font-size: 13px; background: var(--surface); padding: 2px 8px; border-radius: 999px; font-variant-numeric: tabular-nums; }
 
-body.large-font .district-group-title { font-size: 18px; }
-body.large-font .district-group-badges .badge { font-size: 13px; padding: 3px 10px; }
-body.large-font .district-group-toggle { font-size: 16px; }
-body.large-font .district-leader-sub { font-size: 15px; }
-body.large-font .district-leader-sub-count { font-size: 15px; }
 
 /* 進入此區按鈕 */
 .btn-enter-district {
@@ -422,7 +408,6 @@ body.large-font .district-leader-sub-count { font-size: 15px; }
   white-space: nowrap;
 }
 .btn-enter-district:active { background: var(--primary-pressed); }
-body.large-font .btn-enter-district { font-size: 15px; padding: 8px 14px; }
 
 /* 「進入 ›」按鈕 */
 .btn-enter-district-inline {
@@ -438,7 +423,6 @@ body.large-font .btn-enter-district { font-size: 15px; padding: 8px 14px; }
   white-space: nowrap;
 }
 .btn-enter-district-inline:active { background: var(--primary-tint); }
-body.large-font .btn-enter-district-inline { font-size: 15px; padding: 6px 11px; }
 
 /* 在依新人卡片上顯示「所屬小組長 / 區」的小標籤 */
 .member-belongs {
@@ -452,7 +436,6 @@ body.large-font .btn-enter-district-inline { font-size: 15px; padding: 6px 11px;
   margin-left: 6px;
   vertical-align: middle;
 }
-body.large-font .member-belongs { font-size: 13px; padding: 3px 10px; }
 
 /* 「依新人」精簡列卡片 */
 .flat-row {
@@ -570,8 +553,6 @@ body.large-font .member-belongs { font-size: 13px; padding: 3px 10px; }
 .flat-row-latest[data-st="其他"]     { background: var(--info-tint); border-left-color: var(--info); }
 .flat-row-latest[data-st="其他"]     .latest-tag { background: var(--surface); color: var(--info); }
 
-body.large-font .flat-row-latest { font-size: 16px; padding: 9px 12px; }
-body.large-font .flat-row-latest .latest-tag { font-size: 13px; padding: 2px 8px; }
 /* 讓 flat 卡片的最新備註框可點擊跳詳細 */
 .flat-row-latest.clickable { cursor: pointer; transition: filter 0.15s; }
 .flat-row-latest.clickable:active { filter: brightness(0.95); }
@@ -589,7 +570,6 @@ body.large-font .flat-row-latest .latest-tag { font-size: 13px; padding: 2px 8px
   border: none; cursor: pointer;
 }
 .btn-assign:active { background: var(--primary-pressed); }
-body.large-font .btn-assign { font-size: 18px; padding: 14px; }
 
 /* 指派 modal 內的選項列 */
 .assign-section { margin-bottom: 14px; }
@@ -623,36 +603,12 @@ body.large-font .btn-assign { font-size: 18px; padding: 14px; }
 }
 .assign-leader-row .lname { font-size: 15px; font-weight: 700; color: var(--ink); }
 .assign-leader-row .lgroup { font-size: 13px; color: var(--muted); margin-top: 2px; }
-body.large-font .assign-chip { font-size: 16px; padding: 9px 16px; }
-body.large-font .assign-leader-row .lname { font-size: 18px; }
-body.large-font .assign-leader-row .lgroup { font-size: 15px; }
 
 .assign-empty {
   text-align: center; padding: 20px;
   color: var(--muted); font-size: 15px;
 }
-body.large-font .flat-row-name { font-size: 18px; }
-body.large-font .flat-row-sub { font-size: 15px; }
-body.large-font .flat-row-mini-dot { width: 28px; height: 28px; font-size: 13px; }
-body.large-font .flat-row-status-mini { font-size: 13px; padding: 3px 10px; }
-body.large-font .flat-row-icon-btn { font-size: 18px; padding: 7px 11px; }
 
-/* 大字模式下:把姓名獨佔一行,進度點/狀態/按鈕換到下一行,避免擠壓 */
-body.large-font .flat-row-top {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 10px;
-}
-body.large-font .flat-row-name {
-  white-space: normal;
-  overflow: visible;
-  text-overflow: clip;
-}
-body.large-font .flat-row-right {
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 6px;
-}
 
 .pastor-district-block {
   background: var(--surface);
@@ -760,7 +716,8 @@ body.large-font .flat-row-right {
   font-size: 15px; font-weight: 700;
   display: flex; align-items: center; justify-content: center; gap: 6px;
 }
-.btn-tel { background: var(--primary); color: var(--on-primary); font-size: 15px; font-weight: 700; }
+.btn-tel { background: var(--surface); color: var(--primary-pressed); border: 1px solid var(--primary-soft); font-size: 15px; font-weight: 700; }
+.btn-tel:active { background: var(--primary-tint); }
 
 .btn-report {
   width: 100%; min-height: 48px; background: var(--primary); color: var(--on-primary);
@@ -856,33 +813,40 @@ body.large-font .flat-row-right {
   font-style: italic;
   font-size: 13px;
 }
-body.large-font .detail-week-label { font-size: 15px; }
-body.large-font .detail-week-status { font-size: 15px; padding: 3px 10px; }
-body.large-font .detail-week-note { font-size: 18px; }
-body.large-font .detail-week-note.empty { font-size: 15px; }
 
 .modal-overlay {
   position: fixed; inset: 0;
   background: var(--scrim);
   z-index: 1000;
   display: flex; align-items: flex-end; justify-content: center;
+  padding: 16px;
+}
+@media (min-width: 600px) {
+  .modal-overlay { align-items: center; }
 }
 .modal {
   background: var(--surface);
-  border-radius: 16px 16px 0 0;
-  padding: 20px 20px 36px;
+  border-radius: 16px;
+  padding: 20px;
   width: 100%; max-width: 580px;
   max-height: 85vh; overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
+  position: relative;
 }
-.modal-handle {
-  width: 40px; height: 4px;
-  background: var(--hair-strong); border-radius: 8px;
-  margin: 0 auto 16px;
+.modal-handle { display: none; }
+.modal-title { font-size: 18px; font-weight: 700; margin-bottom: 4px; padding-right: 48px; }
+.modal-sub   { font-size: 13px; color: var(--muted); margin-bottom: 16px; padding-right: 48px; }
+.modal-close-top {
+  position: absolute; top: 8px; right: 8px;
+  width: 44px; height: 44px;
+  border: 0; border-radius: 999px;
+  background: transparent; color: var(--muted);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 400; line-height: 1;
+  cursor: pointer;
 }
-.modal-title { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
-.modal-sub   { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+.modal-close-top:hover, .modal-close-top:active { background: var(--sunken); }
 
 .detail-modal {
   padding: 0 20px calc(24px + env(safe-area-inset-bottom));
@@ -1010,68 +974,20 @@ input[type="text"]:focus { border-color: var(--primary); outline: 2px solid var(
   border-left: 4px solid var(--primary);
 }
 
-@media (min-width: 480px) {
-  #screen-main, #screen-district, #screen-pastor { max-width: 520px; margin: 0 auto; }
+@media (min-width: 600px) {
+  #screen-main, #screen-district, #screen-pastor, .newcomer-toolbar { max-width: 720px; margin-left: auto; margin-right: auto; }
 }
-
-/* 大字模式 */
-body.large-font .info-item { padding: 14px 16px; }
-body.large-font .info-item .lbl { font-size: 15px; margin-bottom: 6px; }
-body.large-font .info-item .val { font-size: 18px; }
-body.large-font .card-name { font-size: 28px; }
-body.large-font .card-sub { font-size: 18px; }
-body.large-font .status-pill { font-size: 16px; padding: 8px 18px; }
-body.large-font .note-box { font-size: 18px; padding: 16px 18px; line-height: 1.6; }
-body.large-font .note-tag { font-size: 15px; }
-body.large-font .btn-contact { font-size: 18px; padding: 12px 16px; }
-body.large-font .btn-tel { font-size: 18px; font-weight: bold; }
-body.large-font .btn-report, body.large-font .btn-conclude { font-size: 18px; padding: 14px 12px; }
-body.large-font .filter-btn { font-size: 16px; padding: 10px 20px; }
-body.large-font .stat-num { font-size: 28px; }
-body.large-font .stat-lbl { font-size: 15px; }
-body.large-font .detail-item .lbl { font-size: 15px; margin-bottom: 6px; }
-body.large-font .detail-item .val { font-size: 18px; }
-body.large-font .detail-section-title { font-size: 15px; }
-body.large-font .modal-title { font-size: 22px; }
-body.large-font .section-label { font-size: 16px; }
-body.large-font .status-option { font-size: 18px; padding: 16px; }
-body.large-font .week-pill { font-size: 18px; padding: 12px 20px; }
-body.large-font .district-header h2 { font-size: 22px; }
-body.large-font .district-header p { font-size: 16px; }
-body.large-font .district-stats .stat-chip .stat-num { font-size: 28px; }
-body.large-font .leader-name { font-size: 22px; }
-body.large-font .badge { font-size: 15px; padding: 5px 12px; }
-body.large-font .btn-expand { font-size: 18px; padding: 13px; }
-body.large-font .mini-member { padding: 14px 16px; }
-body.large-font .mini-member-left .mini-name { font-size: 18px; }
-body.large-font .mini-member-left .mini-sub { font-size: 15px; margin-top: 4px; }
-body.large-font .mini-dot { width: 30px; height: 30px; font-size: 13px; }
-body.large-font .pastor-district-name { font-size: 22px; }
-body.large-font .pastor-leader-name { font-size: 18px; }
-body.large-font .pastor-summary h2 { font-size: 22px; }
-body.large-font .pastor-total-stats .stat-chip .stat-num { font-size: 28px; }
 
 .platform-module-body .newcomer-toolbar {
-  position: sticky;
-  top: calc(56px + env(safe-area-inset-top));
-  z-index: 50;
-  min-height: 54px;
-  padding: 8px 14px;
-  border-bottom: 1px solid #e3e9ef;
-  background: #fff;
-  color: #1f2d3d;
+  position: static;
+  min-height: 44px;
+  padding: 12px 16px 0;
+  background: transparent;
+  border-bottom: 0;
+  color: var(--ink);
   box-shadow: none;
 }
-.newcomer-toolbar .topbar-sub { color: #6b7a8d; font-size: 15px; font-weight: 700; opacity: 1; }
-.newcomer-toolbar #btn-back,
-.newcomer-toolbar #btn-font {
-  min-height: 44px;
-  padding: 8px 12px !important;
-  border-radius: 12px;
-  background: #E1F5EE;
-  color: #0F6E56;
-  font-size: 15px !important;
-}
+.newcomer-toolbar .topbar-sub { color: var(--muted); font-size: 15px; font-weight: 700; opacity: 1; }
 
 </style>
 <script src="service-runtime-config.js"></script>
@@ -1102,8 +1018,7 @@ body.large-font .pastor-total-stats .stat-chip .stat-num { font-size: 28px; }
 <div class="topbar newcomer-toolbar">
   <div class="topbar-sub" id="topbar-sub">我的跟進清單</div>
   <div class="topbar-buttons">
-    <button id="btn-font" onclick="toggleFontSize()" style="font-size: 22px; padding: 10px 20px; cursor: pointer;"><i class="ti ti-text-size"></i> 大字</button>
-    <button id="btn-back" class="hidden" onclick="goBack()" style="font-size: 22px; padding: 10px 20px; cursor: pointer;">返回上一層</button>
+    <button id="btn-back" class="hidden" onclick="goBack()">返回上一層</button>
   </div>
 </div>
 
@@ -1159,7 +1074,7 @@ body.large-font .pastor-total-stats .stat-chip .stat-num { font-size: 28px; }
   <div class="district-header">
     <h2 id="district-title">我的區</h2>
     <p id="district-sub">載入中⋯</p>
-    <button id="btn-my-members" onclick="switchToMyMembers()" style="margin-top:10px;width:100%;padding:10px;border-radius:12px;background:var(--primary);color:white;font-size:15px;font-weight:700;border:none;cursor:pointer"><i class="ti ti-user"></i> 查看我的新人</button>
+    <button id="btn-my-members" onclick="switchToMyMembers()" style="margin-top:10px;width:100%;min-height:48px;padding:10px;border-radius:12px;background:var(--surface);color:var(--primary-pressed);font-size:15px;font-weight:700;border:1px solid var(--primary-soft);cursor:pointer"><i class="ti ti-user"></i> 查看我的新人</button>
   </div>
   <div class="district-stats">
     <div class="stat-chip"><div class="stat-num" id="d-stat-leaders" style="color:var(--primary)">—</div><div class="stat-lbl">小組長</div></div>
@@ -1219,7 +1134,7 @@ body.large-font .pastor-total-stats .stat-chip .stat-num { font-size: 28px; }
         <div class="stat-chip"><div class="stat-num" id="p-stat-active" style="color:var(--warn)">—</div><div class="stat-lbl">跟進中</div></div>
         <div class="stat-chip"><div class="stat-num" id="p-stat-done" style="color:var(--muted)">—</div><div class="stat-lbl">已結案</div></div>
       </div>
-      <button id="btn-pastor-my-members" onclick="switchToMyMembersAsPastor()" style="width:100%;margin-bottom:8px;padding:10px;border-radius:12px;background:var(--primary);color:white;font-size:15px;font-weight:700;border:none;cursor:pointer"><i class="ti ti-user"></i> 查看我的新人 <span id="p-my-count" style="opacity:0.85"></span></button>
+      <button id="btn-pastor-my-members" onclick="switchToMyMembersAsPastor()" style="width:100%;min-height:48px;margin-bottom:8px;padding:10px;border-radius:12px;background:var(--surface);color:var(--primary-pressed);font-size:15px;font-weight:700;border:1px solid var(--primary-soft);cursor:pointer"><i class="ti ti-user"></i> 查看我的新人 <span id="p-my-count" style="opacity:0.85"></span></button>
     </div>
 
     <!-- View tab 切換 -->
@@ -1255,7 +1170,7 @@ body.large-font .pastor-total-stats .stat-chip .stat-num { font-size: 28px; }
 <!-- 跟進回報 Modal -->
 <div id="modal-report" class="modal-overlay hidden">
   <div class="modal">
-    <div class="modal-handle"></div>
+    <button type="button" class="modal-close-top" onclick="closeModal('modal-report')" aria-label="關閉">×</button>
     <div class="modal-title" id="modal-name"></div>
     <div class="modal-sub"   id="modal-sub"></div>
     <div class="section-label">選擇週次</div>
@@ -1278,7 +1193,7 @@ body.large-font .pastor-total-stats .stat-chip .stat-num { font-size: 28px; }
 <!-- 結案 Modal -->
 <div id="modal-conclude" class="modal-overlay hidden">
   <div class="modal">
-    <div class="modal-handle"></div>
+    <button type="button" class="modal-close-top" onclick="closeModal('modal-conclude')" aria-label="關閉">×</button>
     <div class="modal-title" id="conclude-name"></div>
     <div class="modal-sub">請選擇結案原因</div>
     <div class="section-label">結案狀況</div>
@@ -1319,28 +1234,28 @@ body.large-font .pastor-total-stats .stat-chip .stat-num { font-size: 28px; }
 <!-- 指派小組長 Modal -->
 <div id="modal-assign" class="modal-overlay hidden">
   <div class="modal">
-    <div class="modal-handle"></div>
+    <button type="button" class="modal-close-top" onclick="closeModal('modal-assign')" aria-label="關閉">×</button>
     <div class="modal-title" id="assign-name"></div>
     <div class="modal-sub">為這位新人指派跟進小組長,或直接結案</div>
 
     <!-- A:指派小組長 -->
     <div class="assign-section">
       <div class="section-label">A. 指派小組長</div>
-      <div style="font-size:13px;color:#94a3b8;margin-bottom:6px">① 選擇區</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:6px">① 選擇區</div>
       <div class="assign-district-list" id="assign-district-list">
         <div class="assign-empty">載入中⋯</div>
       </div>
-      <div style="font-size:13px;color:#94a3b8;margin:10px 0 6px">② 選擇小組長</div>
+      <div style="font-size:13px;color:var(--muted);margin:10px 0 6px">② 選擇小組長</div>
       <div class="assign-leader-list" id="assign-leader-list">
         <div class="assign-empty">請先選擇區</div>
       </div>
     </div>
 
     <!-- 中間分隔 -->
-    <div style="display:flex;align-items:center;gap:10px;margin:14px 0;color:#94a3b8;font-size:13px;font-weight:700">
-      <div style="flex:1;height:1px;background:#e2e8f0"></div>
+    <div style="display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--muted);font-size:13px;font-weight:700">
+      <div style="flex:1;height:1px;background:var(--hair)"></div>
       <span>或</span>
-      <div style="flex:1;height:1px;background:#e2e8f0"></div>
+      <div style="flex:1;height:1px;background:var(--hair)"></div>
     </div>
 
     <!-- B:直接結案 -->
@@ -1494,27 +1409,6 @@ function requireRelogin() {
     );
   }
 }
-
-// ================================================================
-// 大字模式
-// ================================================================
-function toggleFontSize() {
-  const isLarge = document.body.classList.toggle('large-font');
-  document.getElementById('btn-font').innerHTML = isLarge ? '<i class="ti ti-check"></i> 大字' : '<i class="ti ti-text-size"></i> 大字';
-  try { localStorage.setItem('largeFont', isLarge ? '1' : '0'); } catch(e) {}
-}
-(function() {
-  try {
-    // 預設大字:除非使用者主動切換成一般模式(存了 '0'),否則都套用大字
-    if (localStorage.getItem('largeFont') !== '0') {
-      document.body.classList.add('large-font');
-      document.addEventListener('DOMContentLoaded', function() {
-        const btn = document.getElementById('btn-font');
-        if (btn) btn.innerHTML = '<i class="ti ti-check"></i> 大字';
-      });
-    }
-  } catch(e) {}
-})();
 
 // ================================================================
 // 全域狀態
@@ -1811,8 +1705,8 @@ function renderPastorAllFlat() {
     return;
   }
 
-  var topHint = anyPending ? '<div style="font-size:13px;color:#94a3b8;text-align:center;padding:6px 0 10px"><i class="ti ti-hourglass"></i> 部分區資料仍在載入中⋯</div>' : '';
-  var headerInfo = '<div style="font-size:13px;color:#64748b;padding:4px 4px 10px;font-weight:700">共 ' + filtered.length + ' 人</div>';
+  var topHint = anyPending ? '<div style="font-size:13px;color:var(--muted);text-align:center;padding:6px 0 10px"><i class="ti ti-hourglass"></i> 部分區資料仍在載入中⋯</div>' : '';
+  var headerInfo = '<div style="font-size:13px;color:var(--muted);padding:4px 4px 10px;font-weight:700">共 ' + filtered.length + ' 人</div>';
 
   container.innerHTML = topHint + headerInfo + filtered.map(function(o) {
     return _renderFlatMemberCard(o.member, o.leaderName, o.district);
@@ -1886,8 +1780,8 @@ function renderDistrictAllFlat() {
     return;
   }
 
-  var topHint = anyPending ? '<div style="font-size:13px;color:#94a3b8;text-align:center;padding:6px 0 10px"><i class="ti ti-hourglass"></i> 部分小組資料仍在載入中⋯</div>' : '';
-  var headerInfo = '<div style="font-size:13px;color:#64748b;padding:4px 4px 10px;font-weight:700">共 ' + filtered.length + ' 人</div>';
+  var topHint = anyPending ? '<div style="font-size:13px;color:var(--muted);text-align:center;padding:6px 0 10px"><i class="ti ti-hourglass"></i> 部分小組資料仍在載入中⋯</div>' : '';
+  var headerInfo = '<div style="font-size:13px;color:var(--muted);padding:4px 4px 10px;font-weight:700">共 ' + filtered.length + ' 人</div>';
 
   container.innerHTML = topHint + headerInfo + filtered.map(function(o) {
     return _renderFlatMemberCard(o.member, o.leaderName);
@@ -2009,9 +1903,9 @@ function renderPastorFlatList() {
     if (!block.leaderRows) {
       anyPending = true;
       return '<div class="district-group">' +
-        '<div class="district-group-header" style="background:#f1f5f9;border-left-color:#94a3b8;color:#64748b">' +
-          '<div class="district-group-title" style="color:#64748b"><i class="ti ti-building-community"></i> ' + esc(d) + '</div>' +
-          '<div style="font-size:13px;color:#94a3b8">載入中⋯</div>' +
+        '<div class="district-group-header" style="background:var(--sunken);color:var(--muted)">' +
+          '<div class="district-group-title" style="color:var(--muted)"><i class="ti ti-building-community"></i> ' + esc(d) + '</div>' +
+          '<div style="font-size:13px;color:var(--muted)">載入中⋯</div>' +
         '</div>' +
       '</div>';
     }
@@ -2045,7 +1939,7 @@ function renderPastorFlatList() {
     var innerHtml = '';
     if (!collapsed) {
       if (visibleGroups.length === 0) {
-        innerHtml = '<div style="font-size:13px;color:#94a3b8;padding:12px;text-align:center">此分類目前沒有資料</div>';
+        innerHtml = '<div style="font-size:13px;color:var(--muted);padding:12px;text-align:center">此分類目前沒有資料</div>';
       } else {
         innerHtml = visibleGroups.map(function(g) {
           if (g.loading) {
@@ -2122,7 +2016,7 @@ function _renderFlatMemberCard(m, leaderName, districtName) {
 
   // 狀態小標(結案 vs 一般狀態)
   var statusBadge = isConcluded
-    ? '<span class="flat-row-status-mini" style="background:#dcfce7;color:#14532d">結案</span>'
+    ? '<span class="flat-row-status-mini" style="background:var(--sunken);color:var(--muted);font-weight:400">結案</span>'
     : '<span class="flat-row-status-mini pill-' + esc(ls) + '">' + esc(ls) + '</span>';
 
   // 按鈕:結案的只有 🔍,未結案的有 ✍️ + 🔍
@@ -2146,7 +2040,7 @@ function _renderFlatMemberCard(m, leaderName, districtName) {
       var st = latest.week.status;
       var noteText = latest.week.note ? _truncate(latest.week.note, 40) : '（無備註）';
       var noteClass = latest.week.note ? 'latest-text' : 'latest-text';
-      var noteStyle = latest.week.note ? '' : 'color:#94a3b8;font-style:italic';
+      var noteStyle = latest.week.note ? '' : 'color:var(--muted);font-style:italic';
       latestHtml = '<div class="flat-row-latest clickable" data-st="' + esc(st) + '" onclick="openDetailFromLatest(' + Number(m.rowIndex || 0) + ')">' +
         '<span class="latest-tag">W' + latest.week.week + '・' + esc(st) + '</span>' +
         '<span class="' + noteClass + '" style="' + noteStyle + '">' + esc(noteText) + '</span>' +
@@ -2295,7 +2189,7 @@ function openUnassignedList() {
   // 顯示載入中狀態
   card.style.pointerEvents = 'none';
   var originalCount = document.getElementById('unassigned-count').textContent;
-  document.getElementById('unassigned-count').innerHTML = '<span class="spinner" style="border-color:rgba(239,68,68,0.3);border-top-color:#ef4444"></span>';
+  document.getElementById('unassigned-count').innerHTML = '<span class="spinner" style="border-color:var(--danger-tint);border-top-color:var(--danger)"></span>';
 
   google.script.run
     .withSuccessHandler(function(res) {
@@ -2532,7 +2426,7 @@ function renderMembers() {
     if (readOnly) {
       if (viewMode === 'unassigned') {
         actionBtns =
-          '<div class="note-box" style="background:#fff7ed;border-left:3px solid #f97316;text-align:center;color:#9a3412;font-weight:700;margin-top:10px"><i class="ti ti-alert-triangle"></i> 尚未指派跟進小組長</div>' +
+          '<div class="note-box" style="background:var(--warn-tint);border-left:3px solid var(--warn);text-align:center;color:var(--warn);font-weight:700;margin-top:10px"><i class="ti ti-alert-triangle"></i> 尚未指派跟進小組長</div>' +
           '<button class="btn-assign" onclick="openAssign(' + idx + ')"><i class="ti ti-user"></i> 指派小組長</button>';
       } else if (isConcluded) {
         actionBtns = '<div class="note-box" style="background:#f0fdf4;text-align:center;color:#15803d;font-weight:700;margin-top:10px"><i class="ti ti-circle-check"></i> 已結案：' + esc(m.conclusion) + (m.groupJoined ? '（' + esc(m.groupJoined) + '）' : '') + '</div>';
@@ -2922,7 +2816,7 @@ function openAssign(idx) {
       .withSuccessHandler(function(res) {
         if (!res.success) {
           document.getElementById('assign-district-list').innerHTML =
-            '<div class="assign-empty" style="color:#ef4444">' + esc(res.error || '載入失敗') + '</div>';
+            '<div class="assign-empty" style="color:var(--danger)">' + esc(res.error || '載入失敗') + '</div>';
           return;
         }
         assignOptions = res;
@@ -2930,7 +2824,7 @@ function openAssign(idx) {
       })
       .withFailureHandler(function() {
         document.getElementById('assign-district-list').innerHTML =
-          '<div class="assign-empty" style="color:#ef4444">網路錯誤</div>';
+          '<div class="assign-empty" style="color:var(--danger)">網路錯誤</div>';
       })
       .getAssignOptionsForFrontend();
   }

@@ -136,14 +136,25 @@
   .btn:active { background: var(--primary-tint); }
   .btn.line { border-color: var(--hair-strong); color: var(--ink-body); }
   .btn.line:active { background: var(--sunken); }
-  /* 底部分頁 */
+  /* 底部分頁（手機貼底橫條＋膠囊，桌機貼齊左側整條側欄，斷點 900px） */
   .tabbar {
     position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface);
-    border-top: 1px solid var(--hair); display: flex; padding: 6px 0 calc(8px + env(safe-area-inset-bottom));
-    max-width: 480px; margin: 0 auto; border-radius: 16px 16px 0 0; box-shadow: var(--shadow);
+    border-top: 1px solid var(--hair); display: flex; padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    z-index: 100;
   }
-  .tabbar button { flex: 1; min-height: 48px; border: none; background: none; cursor: pointer; font-size: 13px; color: var(--hint); padding: 4px 0; position: relative; }
-  .nbadge { position: absolute; top: 0; left: 55%; background: var(--danger); color: var(--on-primary); border-radius: 999px; font-size: 13px; font-weight: 700; padding: 1px 6px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+  .tabbar button {
+    flex: 1; min-height: 56px; border: none; background: transparent; cursor: pointer;
+    font-size: 13px; font-weight: 700; color: var(--muted); padding: 0; position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  }
+  .tabbar button .ni {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 56px; height: 30px; border-radius: 999px;
+  }
+  .tabbar button .ic { display: block; font-size: 20px; line-height: 1; }
+  .tabbar button.on { color: var(--primary); }
+  .tabbar button.on .ni { background: var(--primary-tint); }
+  .nbadge { position: absolute; top: 2px; left: calc(50% + 8px); background: var(--danger); color: var(--on-primary); border-radius: 999px; font-size: 13px; font-weight: 700; min-width: 22px; height: 22px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
   .chg { display: inline-block; background: var(--warn-tint); color: var(--warn); font-size: 13px; font-weight: 700; padding: 1px 6px; border-radius: 8px; margin-left: 6px; }
   .nt { position: relative; background: var(--surface); border: 1px solid var(--hair); border-radius: 12px; padding: 12px 48px 12px 14px; margin-top: 8px; font-size: 15px; }
   .nt .t { color: var(--hint); font-size: 13px; margin-top: 2px; }
@@ -182,27 +193,31 @@
   .embed-bar button { min-height: 44px; border: 1px solid var(--primary-soft); background: var(--surface); color: var(--primary-pressed); border-radius: 8px; padding: 8px 14px; font-size: 15px; font-weight: 700; cursor: pointer; }
   .embed-bar .et { font-weight: 700; font-size: 16px; }
   .embed-bar a { margin-left: auto; min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; color: var(--primary); text-decoration: none; font-weight: 700; }
-  /* 桌面版：左側導覽 + 加寬內容 */
+  /* 桌面版：貼齊左側整條側欄（對齊 admin.css，斷點 900px） */
   @media (min-width: 900px) {
-    .wrap { max-width: 860px; padding: 0 24px 40px 150px; }
+    .wrap { max-width: calc(720px + 208px + 48px); padding: 0 24px 48px calc(208px + 24px); }
     .tabbar {
-      left: calc(50% - 430px); right: auto; top: 110px; bottom: auto;
-      width: 100px; max-width: none; margin: 0; flex-direction: column; gap: 2px;
-      border: 1px solid var(--hair); border-top: 1px solid var(--hair);
-      border-radius: 16px; padding: 12px 0; box-shadow: var(--shadow);
+      top: 0; bottom: 0; left: 0; right: auto;
+      width: 208px; border-top: 0; border-right: 1px solid var(--hair);
+      flex-direction: column; align-items: stretch; justify-content: flex-start;
+      gap: 4px; padding: 24px 12px;
     }
-    .tabbar button { flex: none; padding: 10px 0; font-size: 13px; }
-    .tabbar button .ic { font-size: 22px; }
-    .nbadge { left: 58%; top: 4px; }
-    .hdr { padding-top: 30px; }
+    .tabbar button {
+      flex: none; flex-direction: row; justify-content: flex-start; gap: 10px;
+      font-size: 15px; padding: 0 12px; border-radius: 12px; min-height: 48px;
+    }
+    .tabbar button .ni { width: 24px; height: 24px; }
+    .tabbar button.on { background: var(--primary-tint); color: var(--primary); }
+    .tabbar button.on .ni { background: transparent; }
+    .nbadge { position: static; margin-left: auto; }
+    .hdr { padding-top: 28px; }
     .login-screen { flex-direction: row; align-items: flex-start; justify-content: center; gap: 20px; padding-top: 48px; }
     .login-screen .card { margin-top: 0; }
   }
-  .tabbar button .ic { display: block; font-size: 22px; margin-bottom: 1px; }
-  .tabbar button.on { color: var(--primary); font-weight: 700; }
-  /* 彈窗 */
-  .pk-overlay { position: fixed; inset: 0; background: var(--scrim); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
-  .pk-panel { background: var(--surface); border-radius: 16px; max-width: 420px; width: 100%; max-height: 85vh; overflow: auto; padding: 20px; position: relative; }
+  /* 彈窗（手機底部滑上、>=600px 置中，對齊 admin.css） */
+  .pk-overlay { position: fixed; inset: 0; background: var(--scrim); display: flex; align-items: flex-end; justify-content: center; padding: 16px; z-index: 1000; }
+  @media (min-width: 600px) { .pk-overlay { align-items: center; } }
+  .pk-panel { background: var(--surface); border-radius: 16px; max-width: 580px; width: 100%; max-height: 85vh; overflow: auto; padding: 20px; position: relative; }
   .pk-close { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: none; background: transparent; border-radius: 999px; font-size: 22px; cursor: pointer; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; }
   .pk-close:hover, .pk-close:active { background: var(--sunken); }
   .pk-h { font-weight: 700; font-size: 18px; margin-bottom: 10px; padding-right: 44px; }
@@ -700,7 +715,7 @@
     var tb = document.getElementById('tabbar');
     tb.innerHTML = tabs.map(function (t) {
       var bd = (t.id === 'noti' && res.unseenNoti) ? '<span class="nbadge">' + Number(res.unseenNoti || 0) + '</span>' : '';
-      return '<button data-tab="' + t.id + '">' + bd + '<i class="ti ' + t.ic + ' ic"></i>' + t.lb + '</button>';
+      return '<button data-tab="' + t.id + '"><span class="ni"><i class="ti ' + t.ic + ' ic"></i></span><span>' + t.lb + '</span>' + bd + '</button>';
     }).join('');
     tb.querySelectorAll('button').forEach(function (btn) {
       btn.addEventListener('click', function () { TAB = btn.getAttribute('data-tab'); renderTab(); });

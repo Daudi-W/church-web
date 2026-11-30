@@ -166,14 +166,13 @@ details summary{cursor:pointer;color:var(--primary);font-weight:700;min-height:4
 .count{background:var(--danger);color:#fff;border-radius:999px;font-size:13px;min-width:22px;height:22px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
 .nav .count{position:absolute;top:2px;left:calc(50% + 8px)}
 @media (min-width:900px){
-  body{padding-left:208px}
-  .nav{top:0;right:auto;width:208px;border-top:0;border-right:1px solid var(--hair);grid-template-columns:1fr;align-content:start;gap:4px;padding:24px 12px}
+  .nav{top:calc(56px + env(safe-area-inset-top,0px));right:auto;width:208px;border-top:0;border-right:1px solid var(--hair);grid-template-columns:1fr;align-content:start;gap:4px;padding:24px 12px}
   .nav button{flex-direction:row;justify-content:flex-start;gap:10px;font-size:15px;padding:0 12px;border-radius:12px;min-height:48px}
   .nav .ni{width:24px;height:24px}
   .nav button[aria-current="page"]{background:var(--primary-tint)}
   .nav button[aria-current="page"] .ni{background:transparent}
   .nav .count{position:static;margin-left:auto}
-  .wrap{padding-bottom:48px}
+  .wrap{max-width:calc(720px + 208px + 48px);padding:24px 24px 48px calc(208px + 24px)}
   .selbar{bottom:16px}
 }
 /* 頁面基本設定（原型由 Artifact 外框提供，正式頁自己補） */
