@@ -523,7 +523,6 @@ button:active { opacity: 0.85; }
   border-radius: 8px;
   font-size: 15px;
   line-height: 1.5;
-  border-left: 3px solid var(--hair-strong);
   display: flex;
   gap: 6px;
   align-items: flex-start;
@@ -542,15 +541,15 @@ button:active { opacity: 0.85; }
   flex: 1;
   word-break: break-word;
 }
-.flat-row-latest[data-st="跟進中"]   { background: var(--warn-tint); border-left-color: var(--warn); }
+.flat-row-latest[data-st="跟進中"]   { background: var(--warn-tint); }
 .flat-row-latest[data-st="跟進中"]   .latest-tag { background: var(--surface); color: var(--warn); }
-.flat-row-latest[data-st="聯絡不上"] { background: var(--danger-tint); border-left-color: var(--danger); }
+.flat-row-latest[data-st="聯絡不上"] { background: var(--danger-tint); }
 .flat-row-latest[data-st="聯絡不上"] .latest-tag { background: var(--surface); color: var(--danger); }
-.flat-row-latest[data-st="加入小組"] { background: var(--sunken); border-left-color: var(--muted); }
+.flat-row-latest[data-st="加入小組"] { background: var(--sunken); }
 .flat-row-latest[data-st="加入小組"] .latest-tag { background: var(--surface); color: var(--muted); }
-.flat-row-latest[data-st="沒興趣"]   { background: var(--sunken); border-left-color: var(--muted); }
+.flat-row-latest[data-st="沒興趣"]   { background: var(--sunken); }
 .flat-row-latest[data-st="沒興趣"]   .latest-tag { background: var(--surface); color: var(--muted); }
-.flat-row-latest[data-st="其他"]     { background: var(--info-tint); border-left-color: var(--info); }
+.flat-row-latest[data-st="其他"]     { background: var(--info-tint); }
 .flat-row-latest[data-st="其他"]     .latest-tag { background: var(--surface); color: var(--info); }
 
 /* 讓 flat 卡片的最新備註框可點擊跳詳細 */
@@ -707,8 +706,8 @@ button:active { opacity: 0.85; }
 .info-item { background: var(--canvas); border-radius: 8px; padding: 8px 10px; }
 .info-item .lbl { font-size: 13px; color: var(--muted); font-weight: 700; margin-bottom: 2px; }
 .info-item .val { font-size: 15px; font-weight: 700; color: var(--ink); }
-.note-warn  { background: var(--warn-tint); border-left: 3px solid var(--warn); }
-.note-alert { background: var(--danger-tint); border-left: 3px solid var(--danger); }
+.note-warn  { background: var(--warn-tint); }
+.note-alert { background: var(--danger-tint); }
 
 .btn-contact {
   flex: 1; min-width: 120px; min-height: 44px;
@@ -769,14 +768,13 @@ button:active { opacity: 0.85; }
   background: var(--canvas);
   border-radius: 8px;
   padding: 10px 12px;
-  border-left: 3px solid var(--hair-strong);
 }
-.detail-week-row[data-st="跟進中"]   { background: var(--warn-tint); border-left-color: var(--warn); }
-.detail-week-row[data-st="聯絡不上"] { background: var(--danger-tint); border-left-color: var(--danger); }
-.detail-week-row[data-st="加入小組"] { background: var(--sunken); border-left-color: var(--muted); }
-.detail-week-row[data-st="沒興趣"]   { background: var(--sunken); border-left-color: var(--muted); }
-.detail-week-row[data-st="其他"]     { background: var(--info-tint); border-left-color: var(--info); }
-.detail-week-row[data-st=""]         { background: var(--canvas); border-left-color: var(--hair); border-left-style: dashed; }
+.detail-week-row[data-st="跟進中"]   { background: var(--warn-tint); }
+.detail-week-row[data-st="聯絡不上"] { background: var(--danger-tint); }
+.detail-week-row[data-st="加入小組"] { background: var(--sunken); }
+.detail-week-row[data-st="沒興趣"]   { background: var(--sunken); }
+.detail-week-row[data-st="其他"]     { background: var(--info-tint); }
+.detail-week-row[data-st=""]         { background: var(--canvas); }
 .detail-week-top {
   display: flex;
   align-items: center;
@@ -2426,7 +2424,7 @@ function renderMembers() {
     if (readOnly) {
       if (viewMode === 'unassigned') {
         actionBtns =
-          '<div class="note-box" style="background:var(--warn-tint);border-left:3px solid var(--warn);text-align:center;color:var(--warn);font-weight:700;margin-top:10px"><i class="ti ti-alert-triangle"></i> 尚未指派跟進小組長</div>' +
+          '<div class="note-box" style="background:var(--warn-tint);text-align:center;color:var(--warn);font-weight:700;margin-top:10px"><i class="ti ti-alert-triangle"></i> 尚未指派跟進小組長</div>' +
           '<button class="btn-assign" onclick="openAssign(' + idx + ')"><i class="ti ti-user"></i> 指派小組長</button>';
       } else if (isConcluded) {
         actionBtns = '<div class="note-box" style="background:#f0fdf4;text-align:center;color:#15803d;font-weight:700;margin-top:10px"><i class="ti ti-circle-check"></i> 已結案：' + esc(m.conclusion) + (m.groupJoined ? '（' + esc(m.groupJoined) + '）' : '') + '</div>';
