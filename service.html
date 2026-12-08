@@ -68,7 +68,7 @@
   .hdr .d { font-size: 13px; color: var(--primary); font-weight: 700; }
   .hdr h1 { font-size: 22px; margin: 2px 0 0; }
   .hdr .badge { float: right; margin-top: 4px; }
-  .hdr .rfs { position: absolute; top: 16px; right: 2px; min-height: 44px; border: 1px solid var(--hair-strong); background: var(--surface); color: var(--primary); border-radius: 999px; padding: 0 14px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+  .hdr .rfs { position: absolute; top: 20px; right: 2px; border: 1px solid var(--hair-strong); background: var(--surface); color: var(--primary); border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
   .hdr .rfs:active { background: var(--primary-tint); }
   .hdr .rfs.spin i { animation: rfspin .7s linear infinite; }
   @keyframes rfspin { to { transform: rotate(360deg); } }
@@ -163,7 +163,7 @@
     border: 0; border-radius: 999px; background: transparent; color: var(--hint); font-size: 18px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
   .nt-del:hover, .nt-del:active { background: var(--sunken); color: var(--danger); }
   .noti-head { display: flex; align-items: center; justify-content: space-between; }
-  .noti-clear { border: 0; background: transparent; color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; min-height: 44px; padding: 0 8px; }
+  .noti-clear { border: 0; background: transparent; color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; padding: 2px 4px; }
   .noti-clear:hover, .noti-clear:active { color: var(--danger); }
   .wkh { background: var(--primary-tint); color: var(--primary-pressed); font-weight: 700; font-size: 15px; padding: 6px 10px; border-radius: 8px; margin: 12px 0 2px; }
   .wkh .rng { font-weight: 400; color: var(--primary); }
@@ -186,7 +186,7 @@
   .sv-d.bad { background: var(--muted); color: var(--on-dark); border-color: var(--muted); }
   .sv-d.bad span { color: var(--hair); }
   .pub-links { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .pub-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; color: var(--primary-pressed); border: 1px solid var(--primary-pale); border-radius: 999px; padding: 0 14px; text-decoration: none; }
+  .pub-links a { display: inline-flex; align-items: center; font-size: 13px; color: var(--primary-pressed); border: 1px solid var(--primary-pale); border-radius: 999px; padding: 5px 10px; text-decoration: none; }
   .nt .go { color: var(--primary); font-size: 13px; font-weight: 700; }
   .br-tag { display: inline-block; background: var(--info-tint); color: var(--info); font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 8px; margin-left: 6px; }
   .embed-bar { display: flex; align-items: center; gap: 10px; padding: 8px 14px; background: var(--surface); border-bottom: 1px solid var(--hair); min-height: 56px; }
@@ -229,7 +229,7 @@
   .lv-form { display: flex; flex-direction: column; gap: 12px; margin: 8px 0; }
   .lv-form label { display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 700; color: var(--muted); }
   .lv-form input, .lv-form select { min-height: 48px; padding: 10px 14px; border: 1px solid var(--hair-strong); border-radius: 12px; font-size: 16px; background: var(--surface); color: var(--ink); }
-  .add-day { align-self: flex-start; min-height: 44px; border: 1px dashed var(--primary); background: var(--surface); color: var(--primary); border-radius: 8px; padding: 0 14px; cursor: pointer; font-size: 15px; font-weight: 700; }
+  .add-day { align-self: flex-start; border: 1px dashed var(--primary); background: var(--surface); color: var(--primary); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 13px; font-weight: 700; }
   .draft { width: 100%; min-height: 96px; margin: 8px 0; padding: 12px 14px; border: 1px solid var(--hair-strong); border-radius: 12px; font-size: 16px; font-family: inherit; resize: vertical; background: var(--surface); color: var(--ink); }
   .draft.tall { min-height: 260px; }
   .hint-s { color: var(--muted); font-size: 15px; line-height: 1.6; }
@@ -265,9 +265,12 @@
   #nwTeamsBox { flex-wrap: wrap; }
   #nwTeamsBox span { flex: 0 0 auto; padding: 8px 12px; }
   /* 請假清單（事工團頁） */
-  .lv-act { min-height: 44px; display: inline-flex; align-items: center; border: 1px solid var(--primary); background: var(--primary); color: var(--on-primary); border-radius: 8px; padding: 0 12px; font-size: 15px; font-weight: 700; cursor: pointer; margin: 4px 0 4px 6px; }
+  .lv-act { display: inline-flex; align-items: center; border: 1px solid var(--primary); background: var(--primary); color: var(--on-primary); border-radius: 8px; padding: 4px 10px; font-size: 13px; font-weight: 700; cursor: pointer; margin: 2px 0 2px 6px; }
   .lv-act.line { background: var(--surface); color: var(--primary-pressed); border-color: var(--primary-soft); }
-  .lv-skip { min-height: 44px; display: inline-flex; align-items: center; border: none; background: none; color: var(--muted); font-size: 15px; cursor: pointer; text-decoration: underline; margin-top: 4px; padding: 0 4px; }
+  .lv-skip { display: inline-flex; align-items: center; border: none; background: none; color: var(--muted); font-size: 13px; cursor: pointer; text-decoration: underline; margin-top: 6px; padding: 0; }
+  /* 小按鈕外框維持精簡，44px 觸控範圍用看不見的感應區補 */
+  .lv-act, .lv-skip, .add-day, .pub-links a, .noti-clear { position: relative; }
+  .hdr .rfs::after, .lv-act::after, .lv-skip::after, .add-day::after, .pub-links a::after, .noti-clear::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
 </style>
 </head>
 <body>
