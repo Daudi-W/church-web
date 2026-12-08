@@ -1109,7 +1109,7 @@ input[type="text"]:focus { border-color: var(--primary); outline: 2px solid var(
 
 <!-- 區牧總覽畫面 -->
 <div id="screen-pastor" class="hidden">
-  <div style="padding:14px 14px 0">
+  <div style="padding:0">
     <!-- 未分配新人警示卡片(staff 才看得到) -->
     <div id="unassigned-card" class="unassigned-card hidden" onclick="openUnassignedList()">
       <div class="unassigned-card-left">
@@ -1146,7 +1146,7 @@ input[type="text"]:focus { border-color: var(--primary); outline: 2px solid var(
   </div>
 
   <!-- 篩選列(共用) -->
-  <div style="padding:0 14px">
+  <div style="padding:0">
     <div class="filter-row">
       <button class="filter-btn active" onclick="setFlatFilter(this,'all','pastor')">全部</button>
       <button class="filter-btn"        onclick="setFlatFilter(this,'active','pastor')">跟進中</button>
@@ -1155,12 +1155,12 @@ input[type="text"]:focus { border-color: var(--primary); outline: 2px solid var(
   </div>
 
   <!-- 各區新人(分群) -->
-  <div id="p-byDistrict-view" class="hidden" style="padding:0 14px 14px">
+  <div id="p-byDistrict-view" class="hidden" style="padding:0 0 14px">
     <div id="p-flat-list"></div>
   </div>
 
   <!-- 全部新人(攤平,日期排序) -->
-  <div id="p-allFlat-view" style="padding:0 14px 14px">
+  <div id="p-allFlat-view" style="padding:0 0 14px">
     <div id="p-allflat-list"></div>
   </div>
 </div>
