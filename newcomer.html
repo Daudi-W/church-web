@@ -455,18 +455,6 @@ button:active { opacity: 0.85; }
   justify-content: space-between;
   gap: 8px;
 }
-.flat-row-left {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.flat-row-progress {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
 .flat-row-name {
   font-size: 15px;
   font-weight: 700;
@@ -2060,14 +2048,10 @@ function _renderFlatMemberCard(m, leaderName, districtName) {
 
   return '<div class="flat-row' + (isConcluded ? ' concluded' : '') + newClass + '" data-last="' + esc(ls) + '">' +
     '<div class="flat-row-top">' +
-      '<div class="flat-row-left">' +
-        '<div class="flat-row-name">' + esc(m.name) + newBadge + '</div>' +
-        '<div class="flat-row-progress">' +
-          '<div class="flat-row-mini-dots">' + dotsHtml + '</div>' +
-          statusBadge +
-        '</div>' +
-      '</div>' +
+      '<div class="flat-row-name">' + esc(m.name) + newBadge + '</div>' +
       '<div class="flat-row-right">' +
+        '<div class="flat-row-mini-dots">' + dotsHtml + '</div>' +
+        statusBadge +
         actionBtns +
       '</div>' +
     '</div>' +
