@@ -229,12 +229,10 @@
     .cal-controls-row.row-nav { flex: 1; }
     .cal-controls-row.row-tools { justify-content: space-between; }
     .cal-nav-btn {
-      width: 44px; height: 44px;
-      border: 1px solid var(--hair-strong);
+      width: 36px; height: 36px; border: 1px solid var(--hair-strong);
       background: var(--surface);
       border-radius: 8px;
-      font-size: 18px;
-      color: var(--ink-body);
+      font-size: 16px; color: var(--ink-body);
       cursor: pointer;
       flex-shrink: 0;
       display: inline-flex;
@@ -244,21 +242,18 @@
     }
     .cal-nav-btn:active { background: var(--sunken); }
     .cal-controls select {
-      padding: 8px 10px;
-      min-height: 44px;
-      font-size: 16px;
+      padding: 6px 10px;
+      min-height: 36px; font-size: 16px; line-height: 1.4;
       flex: 1;
       min-width: 0;
       font-variant-numeric: tabular-nums;
     }
     .cal-today-btn {
       padding: 8px 14px;
-      min-height: 44px;
-      border: 1px solid var(--hair-strong);
+      min-height: 36px; border: 1px solid var(--hair-strong);
       background: var(--surface);
       border-radius: 8px;
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 13px; font-weight: 700;
       color: var(--ink-body);
       cursor: pointer;
       flex-shrink: 0;
@@ -273,14 +268,10 @@
       flex-shrink: 0;
     }
     .cal-view-toggle button {
-      min-width: 44px;
-      min-height: 44px;
-      padding: 8px 14px;
-      border: none;
+      padding: 6px 14px; border: none;
       border-radius: 8px;
       background: transparent;
-      font-size: 15px;
-      font-weight: 400;
+      font-size: 13px; font-weight: 400;
       color: var(--muted);
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
@@ -710,6 +701,12 @@
       .cal-controls { flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 12px; }
       .cal-controls-row.row-nav { flex: 1 1 auto; min-width: 0; }
       .cal-controls-row.row-tools { flex: 0 0 auto; gap: 8px; }
+    }
+  
+    /* 小按鈕外框維持精簡，44px 觸控範圍用看不見的感應區補 */
+    .cal-today-btn, .cal-view-toggle button, .cal-nav-btn { position: relative; }
+    .cal-today-btn::after, .cal-view-toggle button::after, .cal-nav-btn::after {
+      content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%);
     }
   </style>
   <script src="service-runtime-config.js"></script>

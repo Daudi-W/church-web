@@ -104,12 +104,9 @@ button:active { opacity: 0.85; }
 }
 .filter-row::-webkit-scrollbar { display: none; }
 .filter-btn {
-  min-height: 44px;
-  padding: 8px 16px;
-  border-radius: 999px;
+  padding: 6px 14px; border-radius: 999px;
   border: 1px solid var(--hair-strong);
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 13px; font-weight: 700;
   white-space: nowrap;
   background: var(--surface);
   color: var(--muted);
@@ -133,12 +130,9 @@ button:active { opacity: 0.85; }
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  min-height: 44px;
-  padding: 8px 14px;
-  border-radius: 12px;
+  padding: 5px 12px; border-radius: 12px;
   border: 1px solid var(--primary-soft);
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 13px; font-weight: 700;
   background: var(--surface);
   color: var(--primary-pressed);
 }
@@ -188,12 +182,9 @@ button:active { opacity: 0.85; }
 
 .btn-expand {
   width: 100%;
-  min-height: 44px;
   margin-top: 10px;
-  padding: 10px;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: 700;
+  padding: 9px; border-radius: 8px;
+  font-size: 13px; font-weight: 700;
   background: var(--sunken);
   color: var(--primary);
   text-align: center;
@@ -399,10 +390,7 @@ button:active { opacity: 0.85; }
   color: var(--on-primary);
   border: none;
   border-radius: 8px;
-  min-height: 44px;
-  padding: 8px 14px;
-  font-size: 15px;
-  font-weight: 700;
+  padding: 6px 12px; font-size: 13px; font-weight: 700;
   cursor: pointer;
   margin-left: 6px;
   white-space: nowrap;
@@ -415,10 +403,7 @@ button:active { opacity: 0.85; }
   color: var(--primary-pressed);
   border: 1px solid var(--primary-soft);
   border-radius: 8px;
-  min-height: 44px;
-  padding: 6px 12px;
-  font-size: 15px;
-  font-weight: 700;
+  padding: 4px 9px; font-size: 13px; font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -578,10 +563,9 @@ button:active { opacity: 0.85; }
   padding: 6px; background: var(--canvas); border-radius: 12px;
 }
 .assign-chip {
-  min-height: 44px;
-  padding: 8px 14px; border-radius: 999px;
+  padding: 7px 13px; border-radius: 999px;
   border: 1px solid var(--hair-strong); background: var(--surface);
-  font-size: 15px; font-weight: 700; color: var(--ink-body);
+  font-size: 13px; font-weight: 700; color: var(--ink-body);
   cursor: pointer;
 }
 .assign-chip.selected {
@@ -908,10 +892,9 @@ button:active { opacity: 0.85; }
 
 .week-pills { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
 .week-pill {
-  min-height: 44px;
   padding: 8px 16px; border-radius: 999px;
   border: 1px solid var(--hair-strong); background: var(--surface);
-  font-size: 15px; font-weight: 700; color: var(--muted); cursor: pointer;
+  font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer;
 }
 .week-pill.selected { background: var(--primary-tint); color: var(--primary-deep); border-color: var(--primary); }
 
@@ -987,6 +970,12 @@ input[type="text"]:focus { border-color: var(--primary); outline: 2px solid var(
 }
 .newcomer-toolbar .topbar-sub { color: var(--muted); font-size: 15px; font-weight: 700; opacity: 1; }
 
+
+/* 小按鈕外框維持精簡，44px 觸控範圍用看不見的感應區補 */
+.filter-btn, .btn-sort, .btn-enter-district, .btn-enter-district-inline, .assign-chip, .week-pill { position: relative; }
+.filter-btn::after, .btn-sort::after, .btn-enter-district::after, .btn-enter-district-inline::after, .assign-chip::after, .week-pill::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%);
+}
 </style>
 <script src="service-runtime-config.js"></script>
 <script src="service-config.js"></script>

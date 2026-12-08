@@ -33,7 +33,7 @@ input:focus,select:focus{border-color:var(--primary);outline:2px solid var(--pri
 .tbar{margin:12px 0 4px}
 .tbar .hint{margin:0}
 .tsort{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.tdir{min-height:44px;min-width:44px;padding:0 12px}
+.tdir{min-height:36px;padding:0 10px}
 .btn{border:1px solid transparent;border-radius:12px;min-height:48px;padding:0 18px;white-space:nowrap;flex-shrink:0;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:16px}
 .btn.sm{min-height:44px;padding:0 14px;font-size:15px}
 .btn.primary{background:var(--primary);color:#fff}
@@ -83,7 +83,7 @@ mark{background:var(--primary-tint);color:var(--primary-deep);border-radius:8px;
 .big{font-size:18px;font-weight:700;margin:0}
 /* 組織 */
 .seg{display:inline-flex;background:var(--sunken);border-radius:12px;padding:3px;gap:2px}
-.seg button{border:0;background:transparent;border-radius:8px;min-height:44px;padding:0 12px;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer}
+.seg button{border:0;background:transparent;border-radius:8px;min-height:36px;padding:0 12px;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--primary);box-shadow:var(--shadow)}
 .seg.big{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;padding:4px}
 .seg.big button{min-height:44px;border-radius:8px}
@@ -112,7 +112,7 @@ mark{background:var(--primary-tint);color:var(--primary-deep);border-radius:8px;
 .trow-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .trow-h .spacer{flex:1}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--hair-strong);background:var(--surface);border-radius:999px;min-height:44px;padding:0 14px;font-size:15px;cursor:pointer}
+.chip{border:1px solid var(--hair-strong);background:var(--surface);border-radius:999px;min-height:36px;padding:0 14px;font-size:15px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--primary-tint);border-color:var(--primary);color:var(--primary-deep);font-weight:700}
 .note{margin:0;font-size:15px;color:var(--ink-body)}
 .note.warn{color:var(--warn)}
@@ -191,3 +191,6 @@ img{max-width:100%}
 .sk-task{height:76px}
 @keyframes sk{0%{background-position:100% 50%}100%{background-position:0 50%}}
 @media (prefers-reduced-motion:reduce){.sk{animation:none}}
+/* 小按鈕外框維持精簡，44px 觸控範圍用看不見的感應區補 */
+.tdir,.seg button,.chip{position:relative}
+.tdir::after,.seg button::after,.chip::after{content:'';position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
