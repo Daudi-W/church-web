@@ -270,7 +270,8 @@
   .lv-skip { display: inline-flex; align-items: center; border: none; background: none; color: var(--muted); font-size: 13px; cursor: pointer; text-decoration: underline; margin-top: 6px; padding: 0; }
   /* 小按鈕外框維持精簡，44px 觸控範圍用看不見的感應區補 */
   .lv-act, .lv-skip, .add-day, .pub-links a, .noti-clear { position: relative; }
-  .hdr .rfs::after, .lv-act::after, .lv-skip::after, .add-day::after, .pub-links a::after, .noti-clear::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
+  .hdr .rfs::after, .lv-act::after, .lv-skip::after, .add-day::after, .noti-clear::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
+  .pub-links a::after { content: ''; position: absolute; left: 0; right: 0; top: -4px; bottom: -4px; } /* 連結會換行，感應區不可蓋到上下排 */
 </style>
 </head>
 <body>
