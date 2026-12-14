@@ -2,11 +2,9 @@
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'ty_recap_2026_passcode';
   var CONCURRENCY = 4;
   var $ = function (id) { return document.getElementById(id); };
   var base = String((window.MinistryFilesConfig || {}).apiBase || '').replace(/\/$/, '');
-  var passcode = '';
   var config = null;
   var months = [];
   var currentEvents = [];
@@ -72,7 +70,7 @@
 
   async function api(path, options) {
     options = options || {};
-    var headers = Object.assign({ 'X-Upload-Passcode': passcode }, options.headers || {});
+    var headers = Object.assign({}, options.headers || {});
     var response;
     try {
       response = await fetch(base + path, Object.assign({}, options, { cache: 'no-store', headers: headers }));
@@ -106,34 +104,28 @@
   }
 
   function showGateError(message) {
+    $('gateTitle').textContent = '目前無法開啟上傳空間';
+    $('gateMessage').hidden = true;
     $('gateError').textContent = message;
     $('gateError').hidden = false;
+    $('gateRetry').hidden = false;
   }
 
-  async function unlockWithPasscode(code) {
-    passcode = String(code || '').trim();
-    if (!passcode) { showGateError('請輸入上傳通關碼。'); return; }
-    $('gateError').hidden = true;
-    $('passcodeSubmit').disabled = true;
-    $('passcodeSubmit').textContent = '驗證中…';
+  async function boot() {
+    if (!base) {
+      showGateError('尚未設定上傳服務網址，請聯繫同工。');
+      return;
+    }
     try {
       config = await api('/api/public-upload/config');
       var res = await api('/api/public-upload/folders');
       months = res.folders || [];
-      try { sessionStorage.setItem(STORAGE_KEY, passcode); } catch (e) { /* ignore */ }
       $('gate').hidden = true;
       $('workspace').hidden = false;
       setMonthCollapsed(false);
       renderMonths();
     } catch (error) {
-      passcode = '';
-      try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
-      $('gate').hidden = false;
-      $('workspace').hidden = true;
-      showGateError(error.message || '通關碼不正確，請再確認一次。');
-    } finally {
-      $('passcodeSubmit').disabled = false;
-      $('passcodeSubmit').textContent = '進入上傳';
+      showGateError(error.message || '連線失敗，請稍後再試一次。');
     }
   }
 
@@ -411,9 +403,8 @@
     }
   }
 
-  $('passcodeForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    unlockWithPasscode($('passcodeInput').value);
+  $('gateRetry').addEventListener('click', function () {
+    location.reload();
   });
 
   $('changeMonthBtn').addEventListener('click', function () {
@@ -495,23 +486,6 @@
       e.returnValue = '';
     }
   });
-
-  function boot() {
-    if (!base) {
-      showGateError('尚未設定上傳服務網址，請聯繫同工。');
-      return;
-    }
-    var hashParams = new URLSearchParams(location.hash.slice(1));
-    var hashCode = hashParams.get('code');
-    if (hashCode) {
-      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ }
-      unlockWithPasscode(hashCode);
-      return;
-    }
-    var saved = '';
-    try { saved = sessionStorage.getItem(STORAGE_KEY) || ''; } catch (e) { /* ignore */ }
-    if (saved) unlockWithPasscode(saved);
-  }
 
   boot();
 })();

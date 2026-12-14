@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="tokens.css?v=1">
   <link rel="stylesheet" href="recap-upload.css?v=5">
   <script src="files-runtime-config.js" defer></script>
-  <script src="recap-upload.js?v=4" defer></script>
+  <script src="recap-upload.js?v=5" defer></script>
 </head>
 <body>
   <header class="top-bar">
@@ -25,14 +25,10 @@
 
   <main class="shell">
     <section id="gate" class="card gate-card">
-      <h2 id="gateTitle">請輸入上傳通關碼</h2>
-      <p id="gateMessage" class="muted">輸入教會群組提供的通關碼，即可開始上傳今年活動的照片與影片。</p>
-      <form id="passcodeForm" class="passcode-form">
-        <label class="sr-only" for="passcodeInput">上傳通關碼</label>
-        <input id="passcodeInput" type="text" inputmode="text" autocomplete="off" autocapitalize="none" placeholder="請輸入通關碼" maxlength="64" required>
-        <button id="passcodeSubmit" type="submit" class="button primary">進入上傳</button>
-      </form>
+      <h2 id="gateTitle">正在準備上傳空間…</h2>
+      <p id="gateMessage" class="muted">請稍候一下，正在讀取今年活動分類。</p>
       <p id="gateError" class="inline-error" role="alert" hidden></p>
+      <button id="gateRetry" type="button" class="button primary" hidden>重新整理</button>
     </section>
 
     <div id="workspace" hidden>
