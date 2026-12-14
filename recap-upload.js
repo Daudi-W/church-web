@@ -50,11 +50,15 @@
     });
   }
 
+  function displayMonthName(name) {
+    return String(name || '').replace(/^00_/, '');
+  }
+
   function setMonthCollapsed(collapsed) {
     $('monthSection').classList.toggle('is-collapsed', collapsed);
     $('monthSummary').hidden = !collapsed;
     $('monthBody').hidden = collapsed;
-    if (collapsed && selectedMonth) $('monthSummaryText').textContent = selectedMonth.name;
+    if (collapsed && selectedMonth) $('monthSummaryText').textContent = displayMonthName(selectedMonth.name);
   }
 
   function setEventCollapsed(collapsed) {
@@ -133,11 +137,24 @@
 
   function renderMonths() {
     $('monthGrid').replaceChildren();
-    months.forEach(function (m) {
+    $('specialMonthWrap').replaceChildren();
+    var regular = months.filter(function (m) { return !/^00_/.test(m.name); });
+    var special = months.filter(function (m) { return /^00_/.test(m.name); });
+
+    regular.forEach(function (m) {
       var btn = el('button', 'month-btn' + (selectedMonth && selectedMonth.id === m.id ? ' active' : ''), m.name);
       btn.type = 'button';
       btn.addEventListener('click', function () { selectMonth(m); });
       $('monthGrid').append(btn);
+    });
+
+    $('specialMonthWrap').hidden = special.length === 0;
+    special.forEach(function (m) {
+      var label = displayMonthName(m.name) + '（樂齡、小組、不確定月份點這裡）';
+      var btn = el('button', 'special-month-btn' + (selectedMonth && selectedMonth.id === m.id ? ' active' : ''), label);
+      btn.type = 'button';
+      btn.addEventListener('click', function () { selectMonth(m); });
+      $('specialMonthWrap').append(btn);
     });
   }
 
@@ -149,7 +166,7 @@
     setMonthCollapsed(true);
     setEventCollapsed(false);
     $('eventSection').hidden = false;
-    $('eventDesc').textContent = '正在讀取「' + month.name + '」的活動分類…';
+    $('eventDesc').textContent = '正在讀取「' + displayMonthName(month.name) + '」的活動分類…';
     $('eventList').replaceChildren();
     scrollToSection($('eventSection'));
 
@@ -163,22 +180,23 @@
   }
 
   function renderEvents(month, events) {
-    $('eventDesc').textContent = '點選「' + month.name + '」的活動，或按最下方新增活動';
+    var mLabel = displayMonthName(month.name);
+    $('eventDesc').textContent = '點選「' + mLabel + '」的分類，或按最下方新增活動';
     $('eventList').replaceChildren();
 
     events.forEach(function (ev) {
       var chip = el('button', 'chip' + (selectedTarget && selectedTarget.id === ev.id ? ' active' : ''), ev.name);
       chip.type = 'button';
       chip.addEventListener('click', function () {
-        selectTarget({ id: ev.id, name: ev.name, label: month.name + ' / ' + ev.name });
+        selectTarget({ id: ev.id, name: ev.name, label: mLabel + ' / ' + ev.name });
       });
       $('eventList').append(chip);
     });
 
-    var generalChip = el('button', 'chip general-chip' + (selectedTarget && selectedTarget.id === month.id ? ' active' : ''), '其他／不確定活動名稱（直接放 ' + month.name + '）');
+    var generalChip = el('button', 'chip general-chip' + (selectedTarget && selectedTarget.id === month.id ? ' active' : ''), '其他／不確定活動名稱（直接放 ' + mLabel + '）');
     generalChip.type = 'button';
     generalChip.addEventListener('click', function () {
-      selectTarget({ id: month.id, name: '直接放 ' + month.name, label: month.name });
+      selectTarget({ id: month.id, name: '直接放 ' + mLabel, label: mLabel });
     });
     $('eventList').append(generalChip);
 
@@ -400,7 +418,7 @@
       var folder = res.folder;
       var listRes = await api('/api/public-upload/folders?folderId=' + encodeURIComponent(selectedMonth.id));
       currentEvents = listRes.folders || [];
-      selectTarget({ id: folder.id, name: folder.name, label: selectedMonth.name + ' / ' + folder.name });
+      selectTarget({ id: folder.id, name: folder.name, label: displayMonthName(selectedMonth.name) + ' / ' + folder.name });
       toast(res.existing ? '已選擇既有活動「' + folder.name + '」。' : '已建立「' + folder.name + '」，可以開始上傳。');
     } catch (error) {
       $('newEventError').textContent = error.message;
