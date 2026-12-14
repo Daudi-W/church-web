@@ -160,7 +160,8 @@
     setMonthCollapsed(true);
     setEventCollapsed(false);
     $('eventSection').hidden = false;
-    $('eventDesc').textContent = '正在讀取「' + displayMonthName(month.name) + '」的活動分類…';
+    $('eventDesc').textContent = '讀取中…';
+    $('eventDesc').hidden = false;
     $('eventList').replaceChildren();
     scrollToSection($('eventSection'));
 
@@ -170,12 +171,13 @@
       renderEvents(month, currentEvents);
     } catch (error) {
       $('eventDesc').textContent = error.message;
+      $('eventDesc').hidden = false;
     }
   }
 
   function renderEvents(month, events) {
     var mLabel = displayMonthName(month.name);
-    $('eventDesc').textContent = '點選「' + mLabel + '」的分類，或按最下方新增活動';
+    $('eventDesc').hidden = true;
     $('eventList').replaceChildren();
 
     events.forEach(function (ev) {
