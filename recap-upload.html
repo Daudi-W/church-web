@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0F6E56">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https: http://127.0.0.1:* http://localhost:*">
+  <title>2026 年度回顧素材上傳｜桃園旌旗教會</title>
+  <link rel="stylesheet" href="tokens.css?v=1">
+  <link rel="stylesheet" href="recap-upload.css?v=1">
+  <script src="files-runtime-config.js" defer></script>
+  <script src="recap-upload.js?v=1" defer></script>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-badge" aria-hidden="true">2026</div>
+      <div>
+        <h1>年度回顧照片與影片上傳</h1>
+        <p class="subtitle">桃園旌旗教會・免登入直接上傳</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="gate" class="card gate-card">
+      <h2 id="gateTitle">請輸入上傳通關碼</h2>
+      <p id="gateMessage" class="muted">輸入教會群組提供的通關碼，即可開始上傳今年活動的照片與影片。</p>
+      <form id="passcodeForm" class="passcode-form">
+        <label class="sr-only" for="passcodeInput">上傳通關碼</label>
+        <input id="passcodeInput" type="text" inputmode="text" autocomplete="off" autocapitalize="none" placeholder="請輸入通關碼" maxlength="64" required>
+        <button id="passcodeSubmit" type="submit" class="button primary">進入上傳</button>
+      </form>
+      <p id="gateError" class="inline-error" role="alert" hidden></p>
+    </section>
+
+    <div id="workspace" hidden>
+      <section class="card step-card">
+        <div class="step-head">
+          <span class="step-num">1</span>
+          <div>
+            <h2>選擇活動月份</h2>
+            <p class="step-desc">點選照片或影片拍攝的月份</p>
+          </div>
+        </div>
+        <div id="monthGrid" class="month-grid" role="group" aria-label="選擇月份"></div>
+      </section>
+
+      <section id="eventSection" class="card step-card" hidden>
+        <div class="step-head">
+          <span class="step-num">2</span>
+          <div>
+            <h2>選擇活動分類</h2>
+            <p id="eventDesc" class="step-desc">選擇既有活動，或新增一個活動資料夾</p>
+          </div>
+        </div>
+        <div id="eventList" class="chip-list" role="group" aria-label="選擇活動"></div>
+        <form id="newEventForm" class="new-event-form" hidden>
+          <label class="sr-only" for="newEventName">新活動名稱</label>
+          <input id="newEventName" type="text" placeholder="輸入活動名稱（例如：社青露營）" maxlength="80" autocomplete="off">
+          <div class="new-event-actions">
+            <button id="cancelNewEvent" type="button" class="button">取消</button>
+            <button id="createEventBtn" type="submit" class="button primary">建立並選擇</button>
+          </div>
+          <p id="newEventError" class="inline-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section id="uploadSection" class="card step-card" hidden>
+        <div class="step-head">
+          <span class="step-num">3</span>
+          <div>
+            <h2>選擇照片與影片上傳</h2>
+            <p class="step-desc">可一次多選多張照片與影片，不佔用你的手機或雲端空間</p>
+          </div>
+        </div>
+        <div class="dest-banner">
+          <span class="dest-label">上傳位置</span>
+          <strong id="destPath"></strong>
+        </div>
+        <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="點選或拖曳照片與影片上傳">
+          <div class="drop-icon" aria-hidden="true">↑</div>
+          <strong>點這裡選擇照片與影片</strong>
+          <p>支援手機相簿多選、電腦拖曳上傳（JPG、PNG、HEIC、MP4、MOV 等）</p>
+          <input id="fileInput" type="file" accept="image/*,video/*" multiple hidden>
+        </div>
+        <div id="uploadSummary" class="upload-summary" hidden></div>
+        <section id="uploads" class="upload-list" aria-label="上傳進度" aria-live="polite" hidden></section>
+      </section>
+
+      <p class="privacy-note">
+        照片與影片會直接存進教會 2026 年度回顧整理空間，本頁僅供上傳，無法瀏覽或刪除他人檔案。
+      </p>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
