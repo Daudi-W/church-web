@@ -1,5 +1,6 @@
 /* 2026 年度回顧素材上傳頁（對齊 tokens.css / DESIGN.md，手機與長輩友善版） */
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body {
   margin: 0;
   font-family: var(--font);
