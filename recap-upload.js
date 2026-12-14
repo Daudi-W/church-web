@@ -1,4 +1,4 @@
-/* 2026 年度回顧素材獨立上傳頁：免登入 Google，通關碼驗證，直傳個人 Drive（失敗自動切後端轉送）。 */
+/* 2026 年度回顧素材獨立上傳頁：免登入 Google、步驟自動收合與捲動、大字大按鈕長輩友善版。 */
 (function () {
   'use strict';
 
@@ -8,6 +8,7 @@
   var passcode = '';
   var config = null;
   var months = [];
+  var currentEvents = [];
   var selectedMonth = null;
   var selectedTarget = null; // { id, name, label }
   var uploadJobs = [];
@@ -39,6 +40,28 @@
     $('toast').textContent = message;
     $('toast').hidden = false;
     toastTimer = setTimeout(function () { $('toast').hidden = true; }, 4500);
+  }
+
+  function scrollToSection(node) {
+    if (!node) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    requestAnimationFrame(function () {
+      node.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    });
+  }
+
+  function setMonthCollapsed(collapsed) {
+    $('monthSection').classList.toggle('is-collapsed', collapsed);
+    $('monthSummary').hidden = !collapsed;
+    $('monthBody').hidden = collapsed;
+    if (collapsed && selectedMonth) $('monthSummaryText').textContent = selectedMonth.name;
+  }
+
+  function setEventCollapsed(collapsed) {
+    $('eventSection').classList.toggle('is-collapsed', collapsed);
+    $('eventSummary').hidden = !collapsed;
+    $('eventBody').hidden = collapsed;
+    if (collapsed && selectedTarget) $('eventSummaryText').textContent = selectedTarget.name;
   }
 
   async function api(path, options) {
@@ -94,6 +117,7 @@
       try { sessionStorage.setItem(STORAGE_KEY, passcode); } catch (e) { /* ignore */ }
       $('gate').hidden = true;
       $('workspace').hidden = false;
+      setMonthCollapsed(false);
       renderMonths();
     } catch (error) {
       passcode = '';
@@ -122,22 +146,24 @@
     selectedTarget = null;
     $('newEventForm').hidden = true;
     $('uploadSection').hidden = true;
-    renderMonths();
-
+    setMonthCollapsed(true);
+    setEventCollapsed(false);
     $('eventSection').hidden = false;
     $('eventDesc').textContent = '正在讀取「' + month.name + '」的活動分類…';
     $('eventList').replaceChildren();
+    scrollToSection($('eventSection'));
 
     try {
       var res = await api('/api/public-upload/folders?folderId=' + encodeURIComponent(month.id));
-      renderEvents(month, res.folders || []);
+      currentEvents = res.folders || [];
+      renderEvents(month, currentEvents);
     } catch (error) {
       $('eventDesc').textContent = error.message;
     }
   }
 
   function renderEvents(month, events) {
-    $('eventDesc').textContent = '選擇「' + month.name + '」的活動，或新增一個活動名稱';
+    $('eventDesc').textContent = '點選「' + month.name + '」的活動，或按最下方新增活動';
     $('eventList').replaceChildren();
 
     events.forEach(function (ev) {
@@ -145,25 +171,24 @@
       chip.type = 'button';
       chip.addEventListener('click', function () {
         selectTarget({ id: ev.id, name: ev.name, label: month.name + ' / ' + ev.name });
-        renderEvents(month, events);
       });
       $('eventList').append(chip);
     });
 
-    var generalChip = el('button', 'chip' + (selectedTarget && selectedTarget.id === month.id ? ' active' : ''), '直接存進「' + month.name + '」');
+    var generalChip = el('button', 'chip general-chip' + (selectedTarget && selectedTarget.id === month.id ? ' active' : ''), '其他／不確定活動名稱（直接放 ' + month.name + '）');
     generalChip.type = 'button';
     generalChip.addEventListener('click', function () {
-      selectTarget({ id: month.id, name: month.name, label: month.name });
-      renderEvents(month, events);
+      selectTarget({ id: month.id, name: '直接放 ' + month.name, label: month.name });
     });
     $('eventList').append(generalChip);
 
-    var addChip = el('button', 'chip add-chip', '＋ 新增其他活動');
+    var addChip = el('button', 'chip add-chip', '＋ 新增其他活動名稱');
     addChip.type = 'button';
     addChip.addEventListener('click', function () {
       $('newEventForm').hidden = false;
       $('newEventError').hidden = true;
       $('newEventName').value = '';
+      scrollToSection($('newEventForm'));
       $('newEventName').focus();
     });
     $('eventList').append(addChip);
@@ -172,23 +197,31 @@
   function selectTarget(target) {
     selectedTarget = target;
     $('newEventForm').hidden = true;
+    setEventCollapsed(true);
     $('destPath').textContent = target.label;
     $('uploadSection').hidden = false;
+    scrollToSection($('uploadSection'));
   }
 
   function renderUploads() {
     if (!uploadJobs.length) {
       $('uploads').hidden = true;
       $('uploadSummary').hidden = true;
+      $('uploadingWarn').hidden = true;
+      $('doneActions').hidden = true;
       return;
     }
     var doneCount = uploadJobs.filter(function (j) { return j.state === 'done'; }).length;
     var errCount = uploadJobs.filter(function (j) { return j.state === 'error'; }).length;
+    var activeCount = uploadJobs.filter(function (j) { return j.state === 'uploading' || j.state === 'waiting'; }).length;
     var allDone = doneCount === uploadJobs.length;
+
+    $('uploadingWarn').hidden = activeCount === 0;
+    $('doneActions').hidden = !allDone;
     $('uploadSummary').hidden = false;
     $('uploadSummary').className = 'upload-summary' + (allDone ? ' all-done' : '');
     $('uploadSummary').textContent = allDone
-      ? '全部上傳完成！（共 ' + doneCount + ' 個檔案，感謝你的分享）'
+      ? '✓ 全部上傳完成！（共 ' + doneCount + ' 個檔案，感謝你的分享）'
       : '上傳進度：已完成 ' + doneCount + ' / ' + uploadJobs.length + ' 個檔案' + (errCount ? '（' + errCount + ' 個失敗可重試）' : '');
 
     $('uploads').hidden = false;
@@ -322,6 +355,7 @@
     });
     if (added) {
       renderUploads();
+      scrollToSection($('uploadSummary'));
       runUploads();
     }
   }
@@ -329,6 +363,21 @@
   $('passcodeForm').addEventListener('submit', function (e) {
     e.preventDefault();
     unlockWithPasscode($('passcodeInput').value);
+  });
+
+  $('changeMonthBtn').addEventListener('click', function () {
+    setMonthCollapsed(false);
+    $('eventSection').hidden = true;
+    $('uploadSection').hidden = true;
+    renderMonths();
+    scrollToSection($('monthSection'));
+  });
+
+  $('changeEventBtn').addEventListener('click', function () {
+    setEventCollapsed(false);
+    $('uploadSection').hidden = true;
+    if (selectedMonth) renderEvents(selectedMonth, currentEvents);
+    scrollToSection($('eventSection'));
   });
 
   $('cancelNewEvent').addEventListener('click', function () {
@@ -350,8 +399,8 @@
       var res = await jsonApi('/api/public-upload/folders', { parentId: selectedMonth.id, name: name });
       var folder = res.folder;
       var listRes = await api('/api/public-upload/folders?folderId=' + encodeURIComponent(selectedMonth.id));
+      currentEvents = listRes.folders || [];
       selectTarget({ id: folder.id, name: folder.name, label: selectedMonth.name + ' / ' + folder.name });
-      renderEvents(selectedMonth, listRes.folders || []);
       toast(res.existing ? '已選擇既有活動「' + folder.name + '」。' : '已建立「' + folder.name + '」，可以開始上傳。');
     } catch (error) {
       $('newEventError').textContent = error.message;
@@ -361,10 +410,16 @@
     }
   });
 
-  $('dropZone').addEventListener('click', function () { $('fileInput').click(); });
-  $('dropZone').addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('fileInput').click(); }
+  $('pickBtn').addEventListener('click', function () { $('fileInput').click(); });
+  $('moreSameBtn').addEventListener('click', function () { $('fileInput').click(); });
+  $('switchNextBtn').addEventListener('click', function () {
+    setMonthCollapsed(false);
+    $('eventSection').hidden = true;
+    $('uploadSection').hidden = true;
+    renderMonths();
+    scrollToSection($('monthSection'));
   });
+
   $('fileInput').addEventListener('change', function () {
     addFiles($('fileInput').files);
     $('fileInput').value = '';

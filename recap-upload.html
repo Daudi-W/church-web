@@ -8,9 +8,9 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https: http://127.0.0.1:* http://localhost:*">
   <title>2026 年度回顧素材上傳｜桃園旌旗教會</title>
   <link rel="stylesheet" href="tokens.css?v=1">
-  <link rel="stylesheet" href="recap-upload.css?v=1">
+  <link rel="stylesheet" href="recap-upload.css?v=2">
   <script src="files-runtime-config.js" defer></script>
-  <script src="recap-upload.js?v=1" defer></script>
+  <script src="recap-upload.js?v=2" defer></script>
 </head>
 <body>
   <header class="top-bar">
@@ -36,56 +36,93 @@
     </section>
 
     <div id="workspace" hidden>
-      <section class="card step-card">
-        <div class="step-head">
-          <span class="step-num">1</span>
-          <div>
-            <h2>選擇活動月份</h2>
-            <p class="step-desc">點選照片或影片拍攝的月份</p>
+      <!-- 步驟 1：選擇月份 -->
+      <section id="monthSection" class="card step-card">
+        <div id="monthSummary" class="collapsed-bar" hidden>
+          <div class="collapsed-info">
+            <span class="step-done-badge" aria-hidden="true">✓</span>
+            <span class="collapsed-label">步驟 1 月份：</span>
+            <strong id="monthSummaryText"></strong>
           </div>
+          <button id="changeMonthBtn" type="button" class="button quiet-btn">重選</button>
         </div>
-        <div id="monthGrid" class="month-grid" role="group" aria-label="選擇月份"></div>
+        <div id="monthBody">
+          <div class="step-head">
+            <span class="step-num">1</span>
+            <div>
+              <h2>選擇活動月份</h2>
+              <p class="step-desc">點一下照片或影片拍攝的月份</p>
+            </div>
+          </div>
+          <div id="monthGrid" class="month-grid" role="group" aria-label="選擇月份"></div>
+        </div>
       </section>
 
+      <!-- 步驟 2：選擇活動 -->
       <section id="eventSection" class="card step-card" hidden>
-        <div class="step-head">
-          <span class="step-num">2</span>
-          <div>
-            <h2>選擇活動分類</h2>
-            <p id="eventDesc" class="step-desc">選擇既有活動，或新增一個活動資料夾</p>
+        <div id="eventSummary" class="collapsed-bar" hidden>
+          <div class="collapsed-info">
+            <span class="step-done-badge" aria-hidden="true">✓</span>
+            <span class="collapsed-label">步驟 2 活動：</span>
+            <strong id="eventSummaryText"></strong>
           </div>
+          <button id="changeEventBtn" type="button" class="button quiet-btn">重選</button>
         </div>
-        <div id="eventList" class="chip-list" role="group" aria-label="選擇活動"></div>
-        <form id="newEventForm" class="new-event-form" hidden>
-          <label class="sr-only" for="newEventName">新活動名稱</label>
-          <input id="newEventName" type="text" placeholder="輸入活動名稱（例如：社青露營）" maxlength="80" autocomplete="off">
-          <div class="new-event-actions">
-            <button id="cancelNewEvent" type="button" class="button">取消</button>
-            <button id="createEventBtn" type="submit" class="button primary">建立並選擇</button>
+        <div id="eventBody">
+          <div class="step-head">
+            <span class="step-num">2</span>
+            <div>
+              <h2>選擇活動分類</h2>
+              <p id="eventDesc" class="step-desc">點選活動名稱，或按下方新增其他活動</p>
+            </div>
           </div>
-          <p id="newEventError" class="inline-error" role="alert" hidden></p>
-        </form>
+          <div id="eventList" class="chip-list" role="group" aria-label="選擇活動"></div>
+          <form id="newEventForm" class="new-event-form" hidden>
+            <label for="newEventName" class="field-label">輸入新的活動名稱</label>
+            <input id="newEventName" type="text" placeholder="例如：社青露營、小組聚餐" maxlength="80" autocomplete="off">
+            <div class="new-event-actions">
+              <button id="cancelNewEvent" type="button" class="button">取消</button>
+              <button id="createEventBtn" type="submit" class="button primary">建立並下一步</button>
+            </div>
+            <p id="newEventError" class="inline-error" role="alert" hidden></p>
+          </form>
+        </div>
       </section>
 
+      <!-- 步驟 3：上傳照片與影片 -->
       <section id="uploadSection" class="card step-card" hidden>
         <div class="step-head">
           <span class="step-num">3</span>
           <div>
             <h2>選擇照片與影片上傳</h2>
-            <p class="step-desc">可一次多選多張照片與影片，不佔用你的手機或雲端空間</p>
+            <p class="step-desc">從手機相簿一次勾選多張照片或影片，選好就會自動開始上傳</p>
           </div>
         </div>
+
         <div class="dest-banner">
-          <span class="dest-label">上傳位置</span>
+          <span class="dest-label">即將存到</span>
           <strong id="destPath"></strong>
         </div>
-        <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="點選或拖曳照片與影片上傳">
-          <div class="drop-icon" aria-hidden="true">↑</div>
-          <strong>點這裡選擇照片與影片</strong>
-          <p>支援手機相簿多選、電腦拖曳上傳（JPG、PNG、HEIC、MP4、MOV 等）</p>
+
+        <div id="dropZone" class="drop-zone">
+          <button id="pickBtn" type="button" class="button primary big-upload-btn">
+            點這裡選照片／影片
+          </button>
+          <p class="drop-hint">可一次多選多張，不佔用你的手機或 Google 空間</p>
           <input id="fileInput" type="file" accept="image/*,video/*" multiple hidden>
         </div>
+
+        <div id="uploadingWarn" class="warn-banner" role="status" hidden>
+          正在上傳中，請保持畫面開啟不要關閉，等全部出現「✓ 上傳完成」再離開。
+        </div>
+
         <div id="uploadSummary" class="upload-summary" hidden></div>
+
+        <div id="doneActions" class="done-actions" hidden>
+          <button id="moreSameBtn" type="button" class="button primary">繼續傳這個活動</button>
+          <button id="switchNextBtn" type="button" class="button">換傳其他月份／活動</button>
+        </div>
+
         <section id="uploads" class="upload-list" aria-label="上傳進度" aria-live="polite" hidden></section>
       </section>
 
