@@ -3,6 +3,7 @@
   'use strict';
 
   var STORAGE_KEY = 'ty_recap_2026_passcode';
+  var CONCURRENCY = 4;
   var $ = function (id) { return document.getElementById(id); };
   var base = String((window.MinistryFilesConfig || {}).apiBase || '').replace(/\/$/, '');
   var passcode = '';
@@ -12,7 +13,8 @@
   var selectedMonth = null;
   var selectedTarget = null; // { id, name, label }
   var uploadJobs = [];
-  var busy = false;
+  var activeWorkers = 0;
+  var wakeLock = null;
   var toastTimer;
 
   function formatBytes(n) {
@@ -258,7 +260,10 @@
         var retry = el('button', 'button', '重新嘗試');
         retry.type = 'button';
         retry.addEventListener('click', function () {
-          if (!busy) { job.state = 'waiting'; runUploads(); }
+          job.state = 'waiting';
+          job.message = '排隊等待重試…';
+          renderUploads();
+          runUploads();
         });
         actions.append(retry);
         item.append(actions);
@@ -267,82 +272,110 @@
     });
   }
 
-  async function runUploads() {
-    if (busy) return;
-    busy = true;
-    for (var i = 0; i < uploadJobs.length; i++) {
-      var job = uploadJobs[i];
-      if (job.state !== 'waiting') continue;
-      job.state = 'uploading';
-      job.message = '準備上傳…';
-      renderUploads();
-      try {
-        if (!job.handle) {
-          var mimeType = (job.file.type && (job.file.type.indexOf('image/') === 0 || job.file.type.indexOf('video/') === 0))
-            ? job.file.type : 'application/octet-stream';
-          var session = await jsonApi('/api/public-upload/uploads/start', {
-            parentId: job.parentId,
-            name: job.file.name,
-            size: job.file.size,
-            mimeType: mimeType
-          });
-          job.handle = session.handle;
-          job.chunk = session.chunkBytes;
-          job.uploadUrl = session.uploadUrl || '';
-        } else {
-          var status = await jsonApi('/api/public-upload/uploads/status', { handle: job.handle });
-          if (status.done) { job.offset = job.file.size; job.state = 'done'; }
-          else job.offset = status.offset;
-        }
-        while (job.state !== 'done' && job.offset < job.file.size) {
-          var range = chunkRange(job.offset, job.file.size, job.chunk);
-          var prevOffset = job.offset;
-          var result;
-          if (job.uploadUrl) {
-            try {
-              await fetch(job.uploadUrl, {
-                method: 'PUT',
-                headers: { 'Content-Range': range.header },
-                body: job.file.slice(range.start, range.end)
-              });
-            } catch (e) {
-              job.uploadUrl = '';
-            }
-            result = await jsonApi('/api/public-upload/uploads/status', { handle: job.handle });
-            if (!job.uploadUrl && !result.done) { job.offset = result.offset; continue; }
-          } else {
-            result = await api('/api/public-upload/uploads/chunk', {
+  async function acquireWakeLock() {
+    if (wakeLock || !navigator.wakeLock || !navigator.wakeLock.request) return;
+    try {
+      wakeLock = await navigator.wakeLock.request('screen');
+      wakeLock.addEventListener('release', function () { wakeLock = null; });
+    } catch (e) { /* 裝置不支援或省電模式時靜默略過 */ }
+  }
+
+  function releaseWakeLock() {
+    if (!wakeLock) return;
+    try { wakeLock.release(); } catch (e) { /* ignore */ }
+    wakeLock = null;
+  }
+
+  async function uploadOne(job) {
+    job.state = 'uploading';
+    job.message = '準備上傳…';
+    renderUploads();
+    try {
+      if (!job.handle) {
+        var mimeType = (job.file.type && (job.file.type.indexOf('image/') === 0 || job.file.type.indexOf('video/') === 0))
+          ? job.file.type : 'application/octet-stream';
+        var session = await jsonApi('/api/public-upload/uploads/start', {
+          parentId: job.parentId,
+          name: job.file.name,
+          size: job.file.size,
+          mimeType: mimeType
+        });
+        job.handle = session.handle;
+        job.chunk = session.chunkBytes;
+        job.uploadUrl = session.uploadUrl || '';
+      } else {
+        var status = await jsonApi('/api/public-upload/uploads/status', { handle: job.handle });
+        if (status.done) { job.offset = job.file.size; job.state = 'done'; }
+        else job.offset = status.offset;
+      }
+      while (job.state !== 'done' && job.offset < job.file.size) {
+        var range = chunkRange(job.offset, job.file.size, job.chunk);
+        var prevOffset = job.offset;
+        var result = null;
+        if (job.uploadUrl) {
+          try {
+            var putRes = await fetch(job.uploadUrl, {
               method: 'PUT',
-              headers: { 'X-Upload-Handle': job.handle, 'Content-Range': range.header },
+              headers: { 'Content-Range': range.header },
               body: job.file.slice(range.start, range.end)
             });
-          }
-          if (result.done) {
-            job.offset = job.file.size;
-            job.state = 'done';
-          } else {
-            job.offset = result.offset;
-            if (job.offset <= prevOffset || job.offset >= job.file.size) {
-              throw new Error('上傳進度尚未確認，請重新嘗試。');
+            if (putRes.status === 200 || putRes.status === 201) {
+              // 直傳成功且 Google 回 200/201 代表整檔完成，免再多問一次後端 status。
+              result = { done: true };
             }
+          } catch (e) {
+            job.uploadUrl = '';
           }
-          var pct = Math.min(100, Math.round(job.offset / job.file.size * 100));
-          job.message = '上傳中・' + pct + '%（' + formatBytes(job.offset) + ' / ' + formatBytes(job.file.size) + '）';
-          renderUploads();
+          if (!result) {
+            result = await jsonApi('/api/public-upload/uploads/status', { handle: job.handle });
+            if (!job.uploadUrl && !result.done) { job.offset = result.offset; continue; }
+          }
+        } else {
+          result = await api('/api/public-upload/uploads/chunk', {
+            method: 'PUT',
+            headers: { 'X-Upload-Handle': job.handle, 'Content-Range': range.header },
+            body: job.file.slice(range.start, range.end)
+          });
         }
-        if (job.state === 'done') {
-          job.message = '✓ 上傳完成（' + formatBytes(job.file.size) + '）';
+        if (result.done) {
+          job.offset = job.file.size;
+          job.state = 'done';
+        } else {
+          job.offset = result.offset;
+          if (job.offset <= prevOffset || job.offset >= job.file.size) {
+            throw new Error('上傳進度尚未確認，請重新嘗試。');
+          }
         }
-      } catch (error) {
-        job.state = 'error';
-        if (error.code === 'BAD_UPLOAD' || error.code === 'NOT_FOUND') {
-          job.handle = ''; job.offset = 0; job.uploadUrl = '';
-        }
-        job.message = (error.message || '上傳失敗') + '，請按「重新嘗試」。';
+        var pct = Math.min(100, Math.round(job.offset / job.file.size * 100));
+        job.message = '上傳中・' + pct + '%（' + formatBytes(job.offset) + ' / ' + formatBytes(job.file.size) + '）';
+        renderUploads();
       }
-      renderUploads();
+      if (job.state === 'done') {
+        job.message = '✓ 上傳完成（' + formatBytes(job.file.size) + '）';
+      }
+    } catch (error) {
+      job.state = 'error';
+      if (error.code === 'BAD_UPLOAD' || error.code === 'NOT_FOUND') {
+        job.handle = ''; job.offset = 0; job.uploadUrl = '';
+      }
+      job.message = (error.message || '上傳失敗') + '，請按「重新嘗試」。';
     }
-    busy = false;
+    renderUploads();
+  }
+
+  function runUploads() {
+    while (activeWorkers < CONCURRENCY) {
+      var next = uploadJobs.find(function (j) { return j.state === 'waiting'; });
+      if (!next) break;
+      next.state = 'uploading';
+      activeWorkers++;
+      acquireWakeLock();
+      uploadOne(next).finally(function () {
+        activeWorkers--;
+        runUploads();
+        if (activeWorkers === 0) releaseWakeLock();
+      });
+    }
   }
 
   function addFiles(files) {
