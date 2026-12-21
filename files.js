@@ -245,7 +245,7 @@
       var actions = el('div', 'row-actions');
       if (canPreview(file.mimeType)) actions.append(button('預覽', 'button quiet', function () { openFile(file, true); }));
       actions.append(button(isFolder ? '開啟 →' : '↓ 下載', 'button quiet', function () { if (isFolder) navigate(file.id); else download(file); }));
-      if (me.admin && !preview) {
+      if (!preview) {
         var menu = el('details'); var summary = el('summary', '', '⋯'); summary.setAttribute('aria-label', '管理「' + file.name + '」'); menu.append(summary);
         var options = el('div', 'menu'); options.append(button('重新命名', '', function () { menu.open = false; openManage('rename', file); }));
         if (!isFolder) options.append(button('移到垃圾桶', 'danger', function () { menu.open = false; openManage('trash', file); }));
