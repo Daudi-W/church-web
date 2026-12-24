@@ -14,7 +14,7 @@ for (const page of ['service.html', 'sandbox.html']) {
     ['Macintosh Chrome/131', false, false]
   ]) {
     test(page + ' login ' + ua, () => {
-      assert.match(html, /id="androidLoginHelp" hidden/);
+      assert.doesNotMatch(html, /androidLoginHelp/);
       const elements = {};
       const document = { getElementById(id) {
         return elements[id] ||= { style: {}, hidden: true };
@@ -35,7 +35,6 @@ for (const page of ['service.html', 'sandbox.html']) {
       assert.equal(options.callback, onGoogleLogin);
       assert.equal(target, elements.gBtn);
       assert.equal(target.style.display === 'none', inApp);
-      assert.equal(document.getElementById('androidLoginHelp').hidden, !android || inApp);
     });
   }
 }
