@@ -285,6 +285,10 @@
     <div id="status">請點上方按鈕，用 Google 登入</div>
     <div id="uArea"></div>
     <div class="first-time" id="firstTime">
+      <details id="androidLoginHelp" hidden style="margin-bottom:10px;line-height:1.6">
+        <summary style="cursor:pointer;font-weight:700">選帳號卻跳到寫信畫面？</summary>
+        不用寄信。按返回鍵回到 Google，試著點帳號頭像或姓名，避開信箱文字。若仍跳到寫信畫面，請用最新版 Chrome 開啟平台，選「使用其他帳戶」並輸入原本的帳號。
+      </details>
       <div class="ft-h"><i class="ti ti-sparkles"></i> 第一次使用？</div>
       <ol>
         <li>用手機瀏覽器開啟，<b>不要用 LINE 開</b></li>
@@ -355,6 +359,7 @@
       try { var cu = new URL(location.href); cu.searchParams.delete('openExternalBrowser'); history.replaceState(null, '', cu.toString()); } catch (e) { }
     }
     var tip = document.getElementById('browserTip');
+    if (!inApp && /Android/i.test(ua)) document.getElementById('androidLoginHelp').hidden = false;
     if (!tip || !inApp) return;
     // App 內建瀏覽器按 Google 登入只會出錯：收起登入鈕，只留改開方式
     ['gBtn', 'status'].forEach(function (id) { var el = document.getElementById(id); if (el) el.style.display = 'none'; });
@@ -380,7 +385,13 @@
       return;
     }
     if (!(window.google && google.accounts && google.accounts.id)) return setTimeout(initGoogleLogin, 100);
-    google.accounts.id.initialize({ client_id: CLIENT_ID, callback: onGoogleLogin, auto_select: false });
+    // Android 優先用瀏覽器的帳號選單，避開網頁中的信箱文字被當成寄信連結。
+    // 舊版或不支援 FedCM 的瀏覽器由 Google SDK 處理相容流程。
+    google.accounts.id.initialize({
+      client_id: CLIENT_ID, callback: onGoogleLogin, auto_select: false,
+      use_fedcm_for_button: /Android/i.test(navigator.userAgent),
+      button_auto_select: false
+    });
     google.accounts.id.renderButton(document.getElementById('gBtn'),
       { theme: 'filled_blue', size: 'large', text: 'signin_with', shape: 'pill' });
   }
