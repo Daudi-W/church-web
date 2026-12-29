@@ -1161,6 +1161,7 @@ input[type="text"]:focus { border-color: var(--primary); outline: 2px solid var(
 .report-stall-item:last-child { padding-bottom: 2px; }
 .report-stall-name { font-size: 15px; font-weight: 700; color: var(--ink); }
 .report-stall-meta { font-size: 13px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+.report-names-export { margin-top: 12px; }
 .report-stall-days { font-size: 13px; font-weight: 700; color: var(--warn); white-space: nowrap; }
 
 .report-bar-row { margin-bottom: 12px; }
@@ -1252,7 +1253,7 @@ input[type="text"]:focus { border-color: var(--primary); outline: 2px solid var(
   #btn-pastor-toggle,
   #p-filter-wrap,
   .report-controls-card,
-  .report-stall-detail-wrap,
+  #p-report-view:not(.is-print-names) .report-stall-detail-wrap,
   .report-stall-toggle,
   .report-screen-only,
   .toast { display: none !important; }
@@ -1275,6 +1276,11 @@ input[type="text"]:focus { border-color: var(--primary); outline: 2px solid var(
   .report-bar-row { margin-bottom: 8px; }
   .report-trend-svg { max-height: 156px; }
   .report-card, .report-kpi-card { break-inside: avoid; page-break-inside: avoid; }
+  /* 含名單版：名單可能很長，允許卡片跨頁，但同一人不切成兩半 */
+  .is-print-names .report-card:has(.report-stall-list) { break-inside: auto; page-break-inside: auto; }
+  .is-print-names .report-stall-item, .is-print-names .report-stall-top { break-inside: avoid; page-break-inside: avoid; }
+  .is-print-names .report-stall-top { break-after: avoid; page-break-after: avoid; }
+  .report-print-privacy.is-names { color: #b26a00 !important; }
   .report-profile-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 14px; }
 }
 </style>
@@ -1282,7 +1288,7 @@ input[type="text"]:focus { border-color: var(--primary); outline: 2px solid var(
 <script src="service-config.js"></script>
 <script src="platform-module.js?v=3"></script>
 <script src="progress.js?v=3"></script>
-<script src="newcomer-report.js?v=2"></script>
+<script src="newcomer-report.js?v=3"></script>
 </head>
 <body class="platform-module-body">
 <header class="platform-module-bar">
@@ -1981,6 +1987,7 @@ let reportState = {
   customStart: '',
   customEnd: '',
   expandedStalls: new Set(),
+  printNames: false,   // 只有按「存 PDF（含名單）」才為 true；其他操作一律回到不含姓名
   bound: false
 };
 
@@ -2012,6 +2019,7 @@ function bindPastorReportEvents() {
 
   el.addEventListener('click', function(e) {
     var rangeBtn = e.target.closest('[data-report-range]');
+    if (e.target.closest('button')) reportState.printNames = false;
     if (rangeBtn) {
       reportState.rangeKey = rangeBtn.getAttribute('data-report-range') || 'quarter';
       if (reportState.rangeKey === 'custom' && reportState.data && !reportState.customEnd) {
@@ -2033,7 +2041,12 @@ function bindPastorReportEvents() {
     if (actionBtn) {
       var act = actionBtn.getAttribute('data-report-action');
       if (act === 'refresh') ensurePastorReportLoaded(true);
-      else if (act === 'print') window.print();
+      else if (act === 'print' || act === 'print-names') {
+        reportState.printNames = act === 'print-names';
+        if (reportState.printNames) ['unassignedOver7', 'notStartedOver7', 'overdueOver35'].forEach(function(k) { reportState.expandedStalls.add(k); });
+        renderPastorReport();
+        window.print();
+      }
     }
   });
 
@@ -2043,6 +2056,7 @@ function bindPastorReportEvents() {
     var side = inp.getAttribute('data-report-custom');
     if (side === 'start') reportState.customStart = inp.value || '';
     if (side === 'end')   reportState.customEnd   = inp.value || '';
+    reportState.printNames = false;
     renderPastorReport();
   });
 }
@@ -2106,11 +2120,13 @@ function renderPastorReport() {
     customStart: reportState.customStart,
     customEnd: reportState.customEnd
   });
+  el.classList.toggle('is-print-names', reportState.printNames);
   el.innerHTML = window.NewcomerReport.renderReportHtml(computed, {
     rangeKey: reportState.rangeKey,
     customStart: reportState.customStart,
     customEnd: reportState.customEnd,
-    expandedStalls: reportState.expandedStalls
+    expandedStalls: reportState.expandedStalls,
+    printNames: reportState.printNames
   });
 }
 
