@@ -972,15 +972,317 @@ input[type="text"]:focus { border-color: var(--primary); outline: 2px solid var(
 
 
 /* 小按鈕外框維持精簡，44px 觸控範圍用看不見的感應區補 */
-.filter-btn, .btn-sort, .btn-enter-district, .btn-enter-district-inline, .assign-chip, .week-pill { position: relative; }
-.filter-btn::after, .btn-sort::after, .btn-enter-district::after, .btn-enter-district-inline::after, .assign-chip::after, .week-pill::after {
+.filter-btn, .btn-sort, .btn-enter-district, .btn-enter-district-inline, .assign-chip, .week-pill, .report-range-btn, .report-stall-toggle { position: relative; }
+.filter-btn::after, .btn-sort::after, .btn-enter-district::after, .btn-enter-district-inline::after, .assign-chip::after, .week-pill::after, .report-range-btn::after, .report-stall-toggle::after {
   content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%);
+}
+
+/* ── 統計報表（僅全職同工／區牧總覽使用） ── */
+.nw { white-space: nowrap; }
+.tnum { font-variant-numeric: tabular-nums; }
+.tnum-r { font-variant-numeric: tabular-nums; text-align: right; }
+
+.report-print-header { display: none; }
+.report-card {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.report-toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.report-period-title { font-size: 16px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+.report-period-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.report-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.report-btn-primary, .report-btn-secondary {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.report-btn-primary { background: var(--primary); color: var(--on-primary); }
+.report-btn-primary:active { background: var(--primary-pressed); }
+.report-btn-secondary { background: var(--surface); color: var(--primary-pressed); border: 1px solid var(--primary-soft); }
+.report-btn-secondary:active { background: var(--primary-tint); }
+
+.report-period-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.report-range-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--hair-strong);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.report-range-btn.active {
+  background: var(--primary-tint);
+  border-color: var(--primary);
+  color: var(--primary-deep);
+}
+.report-custom-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+.report-date-field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.report-date-field input[type="date"] {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--hair-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.report-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.report-kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 16px;
+  padding: 16px;
+}
+.report-kpi-card.is-highlight {
+  background: var(--primary-tint);
+  border-color: var(--primary-pale);
+}
+.report-kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.report-kpi-label { font-size: 13px; font-weight: 700; color: var(--muted); }
+.report-kpi-card.is-highlight .report-kpi-label { color: var(--primary-pressed); }
+.report-kpi-value { font-size: 28px; font-weight: 700; line-height: 1.25; color: var(--ink); }
+.report-kpi-value.is-primary { color: var(--primary-deep); }
+.report-kpi-value.is-warn { color: var(--warn); }
+.report-kpi-unit { font-size: 15px; font-weight: 400; margin-left: 3px; color: var(--muted); }
+.report-kpi-sub { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+.report-kpi-card.is-highlight .report-kpi-sub { color: var(--primary-pressed); }
+
+.report-tag-done {
+  display: inline-block;
+  font-size: 13px; font-weight: 400;
+  padding: 3px 10px; border-radius: 999px;
+  background: var(--sunken); color: var(--muted);
+}
+.report-tag-primary {
+  display: inline-block;
+  font-size: 13px; font-weight: 700;
+  padding: 3px 10px; border-radius: 999px;
+  background: var(--surface); color: var(--primary-pressed);
+}
+.report-badge-warn {
+  display: inline-block;
+  font-size: 13px; font-weight: 700;
+  padding: 3px 10px; border-radius: 999px;
+  background: var(--warn-tint); color: var(--warn);
+}
+.report-badge-danger {
+  display: inline-block;
+  font-size: 13px; font-weight: 700;
+  padding: 3px 10px; border-radius: 999px;
+  background: var(--danger-tint); color: var(--danger);
+}
+
+.report-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.report-section-head h3 { font-size: 16px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+.report-section-sub { font-size: 13px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+
+.report-stall-list { display: flex; flex-direction: column; }
+.report-stall-row { padding: 12px 0; border-top: 1px solid var(--hair); }
+.report-stall-row:first-child { border-top: none; padding-top: 0; }
+.report-stall-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.report-stall-info { flex: 1; min-width: 180px; }
+.report-stall-title { font-size: 15px; font-weight: 700; color: var(--ink); }
+.report-stall-desc { font-size: 13px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+.report-stall-right { display: flex; align-items: center; gap: 8px; }
+.report-stall-toggle {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--primary-soft);
+  color: var(--primary-pressed);
+  font-size: 13px;
+  font-weight: 700;
+}
+.report-stall-toggle:active { background: var(--primary-tint); }
+.report-stall-detail-wrap {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--canvas);
+  border: 1px solid var(--hair);
+}
+.report-stall-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--hair);
+}
+.report-stall-item:first-child { border-top: none; padding-top: 2px; }
+.report-stall-item:last-child { padding-bottom: 2px; }
+.report-stall-name { font-size: 15px; font-weight: 700; color: var(--ink); }
+.report-stall-meta { font-size: 13px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+.report-stall-days { font-size: 13px; font-weight: 700; color: var(--warn); white-space: nowrap; }
+
+.report-bar-row { margin-bottom: 12px; }
+.report-bar-row:last-child { margin-bottom: 0; }
+.report-bar-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: 15px;
+}
+.report-bar-label { color: var(--ink); font-weight: 700; }
+.report-bar-nums { font-size: 13px; color: var(--ink-body); white-space: nowrap; }
+.report-bar-sub { color: var(--muted); }
+.report-bar-track { height: 8px; background: var(--sunken); border-radius: 999px; overflow: hidden; }
+.report-bar-fill { height: 100%; border-radius: 999px; min-width: 0; }
+.report-bar-fill.is-primary { background: var(--primary); }
+.report-bar-fill.is-soft { background: var(--primary-soft); }
+.report-bar-fill.is-danger { background: var(--danger); }
+.report-bar-fill.is-neutral { background: var(--muted); }
+
+.report-legend { display: flex; gap: 12px; align-items: center; font-size: 13px; color: var(--muted); }
+.report-legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 999px; margin-right: 4px; vertical-align: middle; }
+.report-legend-dot.is-soft { background: var(--primary-pale); }
+.report-legend-dot.is-primary { background: var(--primary); }
+.report-trend-svg { width: 100%; height: auto; display: block; }
+
+.report-district-list { display: flex; flex-direction: column; }
+.report-district-head, .report-district-row {
+  display: grid;
+  grid-template-columns: minmax(76px, 1.3fr) 44px 52px minmax(78px, 1.15fr) 44px;
+  gap: 6px;
+  align-items: center;
+  padding: 10px 4px;
+}
+.report-district-head {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  border-bottom: 1px solid var(--hair-strong);
+  padding-top: 0;
+}
+.report-district-row {
+  font-size: 15px;
+  color: var(--ink-body);
+  border-bottom: 1px solid var(--hair);
+}
+.report-district-row:last-child { border-bottom: none; padding-bottom: 2px; }
+.report-district-name { font-weight: 700; color: var(--ink); }
+.report-muted-sm { font-size: 13px; color: var(--muted); }
+
+.report-profile-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+.report-subhead { font-size: 15px; font-weight: 700; color: var(--primary-deep); margin-bottom: 10px; }
+.report-footnote { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.5; max-width: 38em; }
+.report-empty-inline { text-align: center; padding: 24px 12px; font-size: 15px; color: var(--muted); }
+.report-loading-box {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 16px;
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (min-width: 600px) {
+  .report-profile-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+}
+@media (max-width: 420px) {
+  .report-custom-row { grid-template-columns: 1fr; }
+}
+
+@media print {
+  body { background: #ffffff !important; color: #1f2d3d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .platform-module-bar,
+  .topbar,
+  #unassigned-card,
+  .pastor-summary,
+  #screen-pastor .view-tabs,
+  #btn-pastor-toggle,
+  #p-filter-wrap,
+  .report-controls-card,
+  .report-stall-detail-wrap,
+  .report-stall-toggle,
+  .report-screen-only,
+  .toast { display: none !important; }
+  #screen-pastor { padding: 0 !important; }
+  #p-report-view { display: block !important; padding: 0 !important; }
+  .report-print-header {
+    display: block !important;
+    border-bottom: 2px solid #0F6E56;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .report-print-header h1 { font-size: 20px; font-weight: 700; color: #04342C; margin-bottom: 3px; }
+  .report-print-header p { font-size: 13px; color: #34465a; line-height: 1.45; }
+  .report-print-privacy { color: #0F6E56 !important; font-weight: 700; margin-top: 2px; }
+  .report-card { padding: 12px 14px; margin-bottom: 10px; }
+  .report-kpi-card { padding: 12px; }
+  .report-kpi-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 8px; margin-bottom: 10px; }
+  .report-section-head { margin-bottom: 10px; }
+  .report-stall-row { padding: 8px 0; }
+  .report-bar-row { margin-bottom: 8px; }
+  .report-trend-svg { max-height: 156px; }
+  .report-card, .report-kpi-card { break-inside: avoid; page-break-inside: avoid; }
+  .report-profile-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 14px; }
 }
 </style>
 <script src="service-runtime-config.js"></script>
 <script src="service-config.js"></script>
 <script src="platform-module.js?v=3"></script>
 <script src="progress.js?v=3"></script>
+<script src="newcomer-report.js?v=1"></script>
 </head>
 <body class="platform-module-body">
 <header class="platform-module-bar">
@@ -1128,6 +1430,7 @@ input[type="text"]:focus { border-color: var(--primary); outline: 2px solid var(
     <div class="view-tabs">
       <button class="view-tab"        data-view="byDistrict" onclick="setPastorListView('byDistrict')"><i class="ti ti-building-community"></i> 各區新人</button>
       <button class="view-tab active" data-view="allFlat"    onclick="setPastorListView('allFlat')"><i class="ti ti-clipboard-list"></i> 全部新人</button>
+      <button class="view-tab"        data-view="report"     onclick="setPastorListView('report')"><i class="ti ti-chart-bar"></i> 統計報表</button>
     </div>
 
     <!-- 收合全部(只在 byDistrict 時顯示) -->
@@ -1135,7 +1438,7 @@ input[type="text"]:focus { border-color: var(--primary); outline: 2px solid var(
   </div>
 
   <!-- 篩選列(共用) -->
-  <div style="padding:0">
+  <div id="p-filter-wrap" style="padding:0">
     <div class="filter-row">
       <button class="filter-btn active" onclick="setFlatFilter(this,'all','pastor')">全部</button>
       <button class="filter-btn"        onclick="setFlatFilter(this,'active','pastor')">跟進中</button>
@@ -1152,6 +1455,9 @@ input[type="text"]:focus { border-color: var(--primary); outline: 2px solid var(
   <div id="p-allFlat-view" style="padding:0 0 14px">
     <div id="p-allflat-list"></div>
   </div>
+
+  <!-- 統計報表(僅全職同工／區牧可見) -->
+  <div id="p-report-view" class="hidden" style="padding:0 0 24px"></div>
 </div>
 
 <!-- 跟進回報 Modal -->
@@ -1276,8 +1582,9 @@ var ID_TOKEN   = null;   // 保留欄位以維持既有 API 格式；模組模�
 var USER_EMAIL = null;   // 驗證過的 email
 var SVC_TOKEN  = null;   // 服事平台 session（同網域共用，免重登）
 SVC_TOKEN = PlatformModule.getToken();
+var PREVIEW_PARAM = new URLSearchParams(location.search).get('preview');
 var LOCAL_PREVIEW = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) &&
-  new URLSearchParams(location.search).get('preview') === '1';
+  (PREVIEW_PARAM === '1' || PREVIEW_PARAM === 'staff' || PREVIEW_PARAM === 'report');
 
 // 核心：把一個後端函式呼叫轉成帶 token 的 fetch，回傳 Promise
 function callBackend(action, args) {
@@ -1337,6 +1644,23 @@ function showLocalPreview() {
   USER_EMAIL = 'preview@example.com';
   document.getElementById('moduleGate').hidden = true;
   document.getElementById('moduleContent').hidden = false;
+  var previewMode = new URLSearchParams(location.search).get('preview');
+  if (previewMode === 'report' || previewMode === 'staff') {
+    var previewReportData = window.NewcomerReport ? window.NewcomerReport.getPreviewData() : { success: true, today: '2026-12-29', activeDistricts: [], records: [] };
+    reportState.data = previewReportData;
+    bootWithData({
+      success: true,
+      name: '測試同工',
+      role: '全職同工',
+      email: USER_EMAIL,
+      isStaff: true,
+      allDistricts: previewReportData.activeDistricts || [],
+      members: [],
+      unassignedCount: 2
+    });
+    if (previewMode === 'report') setPastorListView('report');
+    return;
+  }
   bootWithData({
     success: true,
     name: '測試小組長',
@@ -1570,6 +1894,16 @@ function initPastorView(unassignedCount) {
 }
 
 function loadAllPastorDistricts() {
+  if (LOCAL_PREVIEW) {
+    if (reportState.data && Array.isArray(reportState.data.records)) {
+      var total = reportState.data.records.length;
+      var done = reportState.data.records.filter(function(r) { return r.conclusion || r.isDirectClosed; }).length;
+      document.getElementById('p-stat-total').textContent = total;
+      document.getElementById('p-stat-active').textContent = total - done;
+      document.getElementById('p-stat-done').textContent = done;
+    }
+    return;
+  }
   allDistricts.forEach(function(districtName) {
     google.script.run
       .withSuccessHandler(function(res) {
@@ -1637,8 +1971,19 @@ function _refreshPastorList() {
   else                              renderPastorFlatList();
 }
 
-// 區牧:View tab 切換(各區新人 vs 全部新人)
-let pastorListView = 'allFlat';   // 'byDistrict' | 'allFlat'
+// 區牧:View tab 切換(各區新人 vs 全部新人 vs 統計報表)
+let pastorListView = 'allFlat';   // 'byDistrict' | 'allFlat' | 'report'
+let reportState = {
+  data: null,
+  loading: false,
+  error: '',
+  rangeKey: 'quarter',
+  customStart: '',
+  customEnd: '',
+  expandedStalls: new Set(),
+  bound: false
+};
+
 function setPastorListView(view) {
   pastorListView = view;
   document.querySelectorAll('#screen-pastor .view-tab').forEach(function(t) {
@@ -1646,12 +1991,127 @@ function setPastorListView(view) {
   });
   document.getElementById('p-byDistrict-view').classList.toggle('hidden', view !== 'byDistrict');
   document.getElementById('p-allFlat-view').classList.toggle('hidden', view !== 'allFlat');
+  var reportEl = document.getElementById('p-report-view');
+  if (reportEl) reportEl.classList.toggle('hidden', view !== 'report');
+  var filterWrap = document.getElementById('p-filter-wrap');
+  if (filterWrap) filterWrap.classList.toggle('hidden', view === 'report');
   // 「收合全部區」按鈕只在 byDistrict 顯示
   document.getElementById('btn-pastor-toggle').style.display = view === 'byDistrict' ? '' : 'none';
 
   // 切換時務必渲染對應清單
   if (view === 'byDistrict') renderPastorFlatList();
-  else                       renderPastorAllFlat();
+  else if (view === 'report') ensurePastorReportLoaded(false);
+  else                        renderPastorAllFlat();
+}
+
+function bindPastorReportEvents() {
+  if (reportState.bound) return;
+  var el = document.getElementById('p-report-view');
+  if (!el) return;
+  reportState.bound = true;
+
+  el.addEventListener('click', function(e) {
+    var rangeBtn = e.target.closest('[data-report-range]');
+    if (rangeBtn) {
+      reportState.rangeKey = rangeBtn.getAttribute('data-report-range') || 'quarter';
+      if (reportState.rangeKey === 'custom' && reportState.data && !reportState.customEnd) {
+        reportState.customEnd = reportState.data.today || '';
+        reportState.customStart = reportState.data.today ? (reportState.data.today.slice(0, 7) + '-01') : '';
+      }
+      renderPastorReport();
+      return;
+    }
+    var stallBtn = e.target.closest('[data-stall-toggle]');
+    if (stallBtn) {
+      var k = stallBtn.getAttribute('data-stall-toggle');
+      if (reportState.expandedStalls.has(k)) reportState.expandedStalls.delete(k);
+      else reportState.expandedStalls.add(k);
+      renderPastorReport();
+      return;
+    }
+    var actionBtn = e.target.closest('[data-report-action]');
+    if (actionBtn) {
+      var act = actionBtn.getAttribute('data-report-action');
+      if (act === 'refresh') ensurePastorReportLoaded(true);
+      else if (act === 'print') window.print();
+    }
+  });
+
+  el.addEventListener('change', function(e) {
+    var inp = e.target.closest('[data-report-custom]');
+    if (!inp) return;
+    var side = inp.getAttribute('data-report-custom');
+    if (side === 'start') reportState.customStart = inp.value || '';
+    if (side === 'end')   reportState.customEnd   = inp.value || '';
+    renderPastorReport();
+  });
+}
+
+function ensurePastorReportLoaded(force) {
+  bindPastorReportEvents();
+  if (reportState.data && !force) {
+    renderPastorReport();
+    return;
+  }
+  if (LOCAL_PREVIEW && window.NewcomerReport) {
+    reportState.data = window.NewcomerReport.getPreviewData();
+    reportState.error = '';
+    renderPastorReport();
+    return;
+  }
+  if (reportState.loading) return;
+  reportState.loading = true;
+  reportState.error = '';
+  renderPastorReport();
+
+  google.script.run
+    .withSuccessHandler(function(res) {
+      reportState.loading = false;
+      if (!res || !res.success) {
+        reportState.error = (res && res.error) || '無法載入統計報表';
+      } else {
+        reportState.data = res;
+        reportState.error = '';
+      }
+      renderPastorReport();
+    })
+    .withFailureHandler(function(err) {
+      reportState.loading = false;
+      reportState.error = (err && err.message) ? err.message : '連線失敗，請稍後再試';
+      renderPastorReport();
+    })
+    .getReportStatsForFrontend();
+}
+
+function renderPastorReport() {
+  var el = document.getElementById('p-report-view');
+  if (!el) return;
+  if (reportState.loading) {
+    el.innerHTML = '<div class="report-loading-box"><div class="big-spinner"></div><span>正在整理新人統計報表⋯</span></div>';
+    return;
+  }
+  if (reportState.error) {
+    el.innerHTML = '<div class="report-loading-box">' +
+      '<div style="color:var(--danger);font-weight:700"><i class="ti ti-alert-circle"></i> ' + esc(reportState.error) + '</div>' +
+      '<button type="button" class="report-btn-secondary" data-report-action="refresh"><i class="ti ti-refresh"></i> 重新嘗試</button>' +
+    '</div>';
+    return;
+  }
+  if (!reportState.data || !window.NewcomerReport) {
+    el.innerHTML = '<div class="report-loading-box"><span>尚未載入報表資料</span></div>';
+    return;
+  }
+  var computed = window.NewcomerReport.computeReport(reportState.data, {
+    rangeKey: reportState.rangeKey,
+    customStart: reportState.customStart,
+    customEnd: reportState.customEnd
+  });
+  el.innerHTML = window.NewcomerReport.renderReportHtml(computed, {
+    rangeKey: reportState.rangeKey,
+    customStart: reportState.customStart,
+    customEnd: reportState.customEnd,
+    expandedStalls: reportState.expandedStalls
+  });
 }
 
 // 區牧:全部新人(完全攤平,日期排序)
@@ -2995,6 +3455,7 @@ function _afterAssignSuccess(target, toastMsg, updateFn) {
   // 從未分配清單移除
   var idx = allMembers.indexOf(target);
   if (idx !== -1) allMembers.splice(idx, 1);
+  if (typeof reportState !== 'undefined') reportState.data = null;
 
   closeModal('modal-assign');
   showToast(toastMsg);
