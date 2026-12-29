@@ -290,18 +290,18 @@
     });
     stalls.total = stalls.unassignedOver7.length + stalls.notStartedOver7.length + stalls.overdueOver35.length;
 
-    // 4. 各區統計（期間內分配到各區的人數與轉換＋即時卡關數）
+    // 4. 各區統計（全部欄位皆依所選區間統計，確保 分派 >= 跟進中 >= 逾期）
     var districtMap = {};
     activeDistricts.forEach(function (dName) {
       if (!dName) return;
-      districtMap[dName] = { name: dName, total: 0, active: 0, closed: 0, joined: 0, stalled: liveStalledByDistrict[dName] || 0 };
+      districtMap[dName] = { name: dName, total: 0, active: 0, closed: 0, joined: 0, stalled: 0 };
     });
 
     scoped.forEach(function (r) {
       if (r.isUnassigned || r.isDirectClosed) return;
       var dName = r.district || '未歸區';
       if (!districtMap[dName]) {
-        districtMap[dName] = { name: dName, total: 0, active: 0, closed: 0, joined: 0, stalled: liveStalledByDistrict[dName] || 0 };
+        districtMap[dName] = { name: dName, total: 0, active: 0, closed: 0, joined: 0, stalled: 0 };
       }
       var bucket = districtMap[dName];
       bucket.total += 1;
@@ -310,13 +310,12 @@
         if (r.conclusion === '加入小組') bucket.joined += 1;
       } else {
         bucket.active += 1;
-      }
-    });
-
-    // 補入「只有卡關但本期間無新分派」的非現役區
-    Object.keys(liveStalledByDistrict).forEach(function (dName) {
-      if (!districtMap[dName]) {
-        districtMap[dName] = { name: dName, total: 0, active: 0, closed: 0, joined: 0, stalled: liveStalledByDistrict[dName] };
+        var refD = r.assignDate || r.fillDate;
+        var daysElapsed = daysBetween(refD, today);
+        var wfCnt = Number(r.weeksFilled) || 0;
+        if (daysElapsed !== null && ((wfCnt === 0 && daysElapsed > 7) || (wfCnt > 0 && daysElapsed > 35))) {
+          bucket.stalled += 1;
+        }
       }
     });
 
@@ -536,7 +535,7 @@
             '<span class="tnum-r nw">分派</span>' +
             '<span class="tnum-r nw">跟進中</span>' +
             '<span class="tnum-r nw">進小組</span>' +
-            '<span class="tnum-r nw">卡關</span>' +
+            '<span class="tnum-r nw">逾期</span>' +
           '</div>' +
           report.districts.map(function (d) {
             var joinLabel = d.closed > 0
@@ -608,16 +607,16 @@
         '</div>' +
       '</div>' +
 
-      // 區塊 2：需要關注的卡關狀況（即時不限區間）
+      // 區塊 2：目前所有逾期未結案（含更早以前的舊案，不限區間）
       '<section class="report-card">' +
         '<div class="report-section-head">' +
-          '<div><h3><i class="ti ti-alert-circle"></i> 目前需要補位的卡關狀況</h3><p class="report-section-sub">即時掃描全部未結案紀錄（不受上方時間區間限制）</p></div>' +
-          '<span class="' + (report.stalls.total > 0 ? 'report-badge-warn' : 'report-tag-done') + ' tnum nw">共 ' + report.stalls.total + ' 人</span>' +
+          '<div><h3><i class="ti ti-alert-circle"></i> 目前所有逾期未結案（含更早以前的舊案）</h3><p class="report-section-sub">不管上方選哪段時間，只要至今還沒結案且逾期都會列在這裡，避免舊案被遺漏</p></div>' +
+          '<span class="' + (report.stalls.total > 0 ? 'report-badge-warn' : 'report-tag-done') + ' tnum nw">歷來共 ' + report.stalls.total + ' 人</span>' +
         '</div>' +
         '<div class="report-stall-list">' +
-          renderStallRow('unassignedOver7', '待分配超過 7 天', '填表後超過一週尚未指派小組長', report.stalls.unassignedOver7, 'danger', expandedStalls) +
+          renderStallRow('unassignedOver7', '待分配逾期（超過 7 天）', '填表後超過一週尚未指派小組長', report.stalls.unassignedOver7, 'danger', expandedStalls) +
           renderStallRow('notStartedOver7', '完全沒開始跟進（分派超過 7 天）', '已指派超過一週，第 1–4 週回報皆空白', report.stalls.notStartedOver7, 'warn', expandedStalls) +
-          renderStallRow('overdueOver35', '有跟進但超過 5 週尚未結案', '已填寫週回報，但指派超過 35 天仍未結案', report.stalls.overdueOver35, 'warn', expandedStalls) +
+          renderStallRow('overdueOver35', '有跟進但逾期未結案（超過 5 週）', '已填寫週回報，但指派超過 35 天仍未結案', report.stalls.overdueOver35, 'warn', expandedStalls) +
         '</div>' +
         '<p class="report-footnote report-screen-only">列印或存成 PDF 時，上方展開的新人姓名明細會自動隱藏，僅保留人數統計。</p>' +
       '</section>' +
@@ -645,7 +644,7 @@
       // 區塊 5：各區跟進概況
       '<section class="report-card">' +
         '<div class="report-section-head">' +
-          '<div><h3><i class="ti ti-building-community"></i> 各區跟進概況</h3><p class="report-section-sub">分派／跟進中／進小組依上方區間統計；即時卡關為目前未結案合計</p></div>' +
+          '<div><h3><i class="ti ti-building-community"></i> 各區跟進概況</h3><p class="report-section-sub">全部欄位皆依上方所選區間統計；逾期為此區間內尚未開始（>7 天）或跟進超過 5 週未結案</p></div>' +
         '</div>' +
         districtRows +
       '</section>' +

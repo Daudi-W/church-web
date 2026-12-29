@@ -41,10 +41,25 @@ test('核心統計、結案口徑、互斥即時卡關與各區資料計算正�
   assert.equal(q4.stalls.overdueOver35[0].days, 39);
   assert.equal(q4.stalls.total, 3);
 
-  // 即使切到「本月」，即時卡關仍須看到 11 月那筆超過 35 天未結案的人
+  // 即使切到「本月」，全歷史逾期提醒仍須看到 11 月那筆超過 35 天未結案的人
   const dec = Report.computeReport(data, { rangeKey: 'month' });
   assert.equal(dec.summary.total, 6);
   assert.equal(dec.stalls.overdueOver35.length, 1);
+
+  // 各區表格所有欄位統一依所選區間統計，保證 逾期 <= 跟進中 <= 分派（不混入 11 月舊案）
+  const youthDec = dec.districts.find(d => d.name === '青年區');
+  assert.equal(youthDec.total, 1);
+  assert.equal(youthDec.active, 1);
+  assert.equal(youthDec.stalled, 1, '12 月青年區只應算 12 月那筆逾期，不混入 11 月舊案');
+  for (const d of dec.districts) {
+    assert.ok(d.stalled <= d.active && d.active <= d.total, `${d.name} 須滿足 逾期 <= 跟進中 <= 分派`);
+  }
+
+  // 介面用語全面採用台灣慣用「逾期」，不出現「卡關」或「超期」
+  const html = Report.renderReportHtml(dec, { rangeKey: 'month' });
+  assert.ok(html.includes('逾期'));
+  assert.ok(!html.includes('卡關'));
+  assert.ok(!html.includes('超期'));
 
   // 近 12 個月固定 12 筆，最後一筆是 2026-12
   assert.equal(q4.monthlyTrend.length, 12);
