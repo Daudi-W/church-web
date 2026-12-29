@@ -53,6 +53,36 @@ test('核心統計、結案口徑、互斥即時卡關與各區資料計算正�
   assert.equal(q4.monthlyTrend[11].joined, 1);
 });
 
+test('分派超過 35 天仍完全沒填跟進者，歸入「完全沒開始跟進」而非「有跟進未結案」', () => {
+  const custom = {
+    today: '2026-12-29',
+    activeDistricts: ['青年區'],
+    records: [
+      {
+        fillDate: '2026-11-01', assignDate: '2026-11-02', service: '週六青年',
+        district: '青年區', leader: '甲組長', group: '光鹽',
+        isUnassigned: false, isDirectClosed: false,
+        weeksFilled: 0, latestWeekStatus: '', conclusion: '',
+        identity: '學生', isChristian: '否', ageGroup: '19–25歲', name: '長拖未動新人'
+      },
+      {
+        fillDate: '2026-11-01', assignDate: '2026-11-02', service: '週六青年',
+        district: '青年區', leader: '甲組長', group: '光鹽',
+        isUnassigned: false, isDirectClosed: false,
+        weeksFilled: 2, latestWeekStatus: '跟進中', conclusion: '',
+        identity: '學生', isChristian: '否', ageGroup: '19–25歲', name: '有跟進未結案新人'
+      }
+    ]
+  };
+  const r = Report.computeReport(custom, { rangeKey: 'quarter' });
+  assert.equal(r.stalls.notStartedOver7.length, 1);
+  assert.equal(r.stalls.notStartedOver7[0].name, '長拖未動新人');
+  assert.equal(r.stalls.notStartedOver7[0].days, 57);
+  assert.equal(r.stalls.overdueOver35.length, 1);
+  assert.equal(r.stalls.overdueOver35[0].name, '有跟進未結案新人');
+  assert.equal(r.stalls.total, 2);
+});
+
 test('動態文字輸出會完整跳脫 HTML，且無資料時顯示友善空狀態', () => {
   const xssData = {
     today: '2026-12-29',

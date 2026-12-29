@@ -261,17 +261,8 @@
       var dAs = daysBetween(refDate, today);
       if (dAs === null) return;
       var distKey = r.district || '未歸區';
-      if (dAs > 35) {
-        stalls.overdueOver35.push({
-          name: r.name || '（未填姓名）',
-          leader: r.leader || '',
-          district: distKey,
-          date: refDate,
-          days: dAs,
-          weeksFilled: Number(r.weeksFilled) || 0
-        });
-        liveStalledByDistrict[distKey] = (liveStalledByDistrict[distKey] || 0) + 1;
-      } else if (dAs > 7 && (Number(r.weeksFilled) || 0) === 0) {
+      var wf = Number(r.weeksFilled) || 0;
+      if (wf === 0 && dAs > 7) {
         stalls.notStartedOver7.push({
           name: r.name || '（未填姓名）',
           leader: r.leader || '',
@@ -279,6 +270,16 @@
           date: refDate,
           days: dAs,
           weeksFilled: 0
+        });
+        liveStalledByDistrict[distKey] = (liveStalledByDistrict[distKey] || 0) + 1;
+      } else if (wf > 0 && dAs > 35) {
+        stalls.overdueOver35.push({
+          name: r.name || '（未填姓名）',
+          leader: r.leader || '',
+          district: distKey,
+          date: refDate,
+          days: dAs,
+          weeksFilled: wf
         });
         liveStalledByDistrict[distKey] = (liveStalledByDistrict[distKey] || 0) + 1;
       }
@@ -615,8 +616,8 @@
         '</div>' +
         '<div class="report-stall-list">' +
           renderStallRow('unassignedOver7', '待分配超過 7 天', '填表後超過一週尚未指派小組長', report.stalls.unassignedOver7, 'danger', expandedStalls) +
-          renderStallRow('notStartedOver7', '已分派超過 7 天尚未開始', '已指派小組長但第 1–4 週回報皆空白', report.stalls.notStartedOver7, 'warn', expandedStalls) +
-          renderStallRow('overdueOver35', '跟進超過 5 週尚未結案', '已指派超過 35 天仍未填結案（可協助收尾）', report.stalls.overdueOver35, 'warn', expandedStalls) +
+          renderStallRow('notStartedOver7', '完全沒開始跟進（分派超過 7 天）', '已指派超過一週，第 1–4 週回報皆空白', report.stalls.notStartedOver7, 'warn', expandedStalls) +
+          renderStallRow('overdueOver35', '有跟進但超過 5 週尚未結案', '已填寫週回報，但指派超過 35 天仍未結案', report.stalls.overdueOver35, 'warn', expandedStalls) +
         '</div>' +
         '<p class="report-footnote report-screen-only">列印或存成 PDF 時，上方展開的新人姓名明細會自動隱藏，僅保留人數統計。</p>' +
       '</section>' +
