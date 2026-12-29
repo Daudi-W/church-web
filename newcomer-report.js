@@ -563,7 +563,9 @@
       '<div class="report-print-header">' +
         '<h1>桃園旌旗教會・新人跟進統計報表</h1>' +
         '<p>統計區間：' + esc(report.range.label) + '｜製表日期：' + esc(formatDisplayDate(report.today)) + '</p>' +
-        '<p class="report-print-privacy">本報表僅含彙總統計，不含新人姓名、電話等個資，可直接用於領袖會議。</p>' +
+        (state.printNames
+          ? '<p class="report-print-privacy is-names">本報表含逾期新人姓名，僅供全職同工跟進使用，請勿轉傳。</p>'
+          : '<p class="report-print-privacy">本報表僅含彙總統計，不含新人姓名、電話等個資，可直接用於領袖會議。</p>') +
       '</div>' +
 
       // 頂部工具列與時間切換（列印時隱藏）
@@ -618,7 +620,12 @@
           renderStallRow('notStartedOver7', '完全沒開始跟進（分派超過 7 天）', '已指派超過一週，第 1–4 週回報皆空白', report.stalls.notStartedOver7, 'warn', expandedStalls) +
           renderStallRow('overdueOver35', '有跟進但逾期未結案（超過 5 週）', '已填寫週回報，但指派超過 35 天仍未結案', report.stalls.overdueOver35, 'warn', expandedStalls) +
         '</div>' +
-        '<p class="report-footnote report-screen-only">列印或存成 PDF 時，上方展開的新人姓名明細會自動隱藏，僅保留人數統計。</p>' +
+        (report.stalls.total > 0
+          ? '<div class="report-names-export report-screen-only">' +
+              '<button type="button" class="report-btn-secondary" data-report-action="print-names"><i class="ti ti-printer"></i> 存 PDF（含名單）</button>' +
+              '<p class="report-footnote">會自動展開三份名單，僅供全職同工使用。最上方的「列印／存 PDF」不含姓名。</p>' +
+            '</div>'
+          : '') +
       '</section>' +
 
       // 區塊 3：結案去向分布

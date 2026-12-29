@@ -121,3 +121,19 @@ test('動態文字輸出會完整跳脫 HTML，且無資料時顯示友善空狀
   assert.ok(emptyHtml.includes('此區間尚無新人資料'));
   assert.ok(emptyHtml.includes('本報表僅含彙總統計，不含新人姓名、電話等個資'));
 });
+
+test('含名單版表頭改標示內含姓名；預設版維持不含個資聲明；無逾期時不顯示含名單按鈕', () => {
+  const r = Report.computeReport(Report.getPreviewData(), { rangeKey: 'quarter' });
+  const plain = Report.renderReportHtml(r, { rangeKey: 'quarter' });
+  assert.ok(plain.includes('不含新人姓名、電話等個資'));
+  assert.ok(plain.includes('data-report-action="print-names"'));
+
+  const all = new Set(['unassignedOver7', 'notStartedOver7', 'overdueOver35']);
+  const named = Report.renderReportHtml(r, { rangeKey: 'quarter', printNames: true, expandedStalls: all });
+  assert.ok(named.includes('本報表含逾期新人姓名'));
+  assert.ok(!named.includes('不含新人姓名、電話等個資'));
+  for (const k of all) for (const it of r.stalls[k]) assert.ok(named.includes(it.name));
+
+  const empty = Report.computeReport({ today: '2026-12-29', activeDistricts: [], records: [] }, { rangeKey: 'month' });
+  assert.ok(!Report.renderReportHtml(empty, { rangeKey: 'month' }).includes('print-names'));
+});
